@@ -1,0 +1,26 @@
+/* Abahiriwe: mobile menu, copy link, print-to-PDF. */
+(function () {
+	var header = document.getElementById('ab-header');
+	var toggle = document.querySelector('.ab-menu-toggle');
+	if (header && toggle) {
+		toggle.addEventListener('click', function () {
+			var open = header.classList.toggle('is-open');
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		});
+	}
+	document.querySelectorAll('[data-ab-copy]').forEach(function (btn) {
+		btn.addEventListener('click', function (e) {
+			e.preventDefault();
+			var url = btn.getAttribute('data-ab-copy');
+			var done = function () {
+				var old = btn.textContent;
+				btn.textContent = (window.abSite && abSite.copied) || 'Copied';
+				setTimeout(function () { btn.textContent = old; }, 1800);
+			};
+			if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done); } else { window.prompt('', url); }
+		});
+	});
+	document.querySelectorAll('[data-ab-print]').forEach(function (btn) {
+		btn.addEventListener('click', function (e) { e.preventDefault(); window.print(); });
+	});
+})();

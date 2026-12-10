@@ -1,0 +1,5 @@
+/* Editor hints so writers see the 7 parts clearly. */
+.editor-styles-wrapper h2.wp-block-heading { border-left: 6px solid #5B2BB5; padding-left: 12px; }
+.editor-styles-wrapper h2.wp-block-heading.is-villain { border-left-color: #B42318; }
+.editor-styles-wrapper h2.wp-block-heading.is-lesson { border-left-color: #F5A300; }
+.editor-styles-wrapper .ab-mission { border: 2px solid #1B1530; border-radius: 12px; padding: 0 12px 12px; }
