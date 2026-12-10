@@ -1,0 +1,168 @@
+<?php
+/**
+ * Abahiriwe theme functions.
+ *
+ * @package Abahiriwe
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'AB_VERSION', '0.1.0' );
+
+require_once __DIR__ . '/inc/i18n.php';
+require_once __DIR__ . '/inc/icons.php';
+require_once __DIR__ . '/inc/setup.php';
+require_once __DIR__ . '/inc/contributors.php';
+require_once __DIR__ . '/inc/story.php';
+
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'align-wide' );
+		add_theme_support( 'editor-styles' );
+		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+		add_image_size( 'ab-card', 640, 400, true );
+		add_image_size( 'ab-wide', 1600, 900, true );
+		register_nav_menus(
+			array(
+				'primary' => 'Main menu',
+				'footer'  => 'Footer menu',
+			)
+		);
+		add_editor_style( 'assets/editor.css' );
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'ab-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap', array(), null );
+		wp_enqueue_style( 'ab-style', get_stylesheet_uri(), array( 'ab-fonts' ), AB_VERSION );
+		wp_enqueue_script( 'ab-site', get_template_directory_uri() . '/assets/site.js', array(), AB_VERSION, true );
+		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ) ) );
+		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+			wp_enqueue_script( 'comment-reply' );
+		}
+	}
+);
+
+/** Ad slots: paste Google AdSense or a sponsor banner as a Custom HTML widget. */
+add_action(
+	'widgets_init',
+	function () {
+		$slots = array(
+			'ad-header'  => 'Ad: below the header (728 × 90)',
+			'ad-sidebar' => 'Ad: story sidebar (300 × 250)',
+			'ad-story'   => 'Ad: inside stories, after part 3',
+			'ad-home'    => 'Ad: homepage, between sections',
+		);
+		foreach ( $slots as $id => $name ) {
+			register_sidebar(
+				array(
+					'id'            => $id,
+					'name'          => $name,
+					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. Leave empty to hide.',
+					'before_widget' => '<div class="ab-ad__item">',
+					'after_widget'  => '</div>',
+				)
+			);
+		}
+	}
+);
+
+/** Print an ad slot if it has content. */
+function ab_ad( $id ) {
+	if ( ! is_active_sidebar( $id ) ) {
+		return;
+	}
+	echo '<div class="ab-ad"><div class="ab-ad__label">' . esc_html( ab_t( 'advertisement' ) ) . '</div>';
+	dynamic_sidebar( $id );
+	echo '</div>';
+}
+
+/** Topic categories with icon and Kinyarwanda name (draft). */
+function ab_topics() {
+	return array(
+		'healthcare'     => array( 'Healthcare', 'Ubuvuzi', 'heart' ),
+		'education'      => array( 'Education', 'Uburezi', 'book' ),
+		'agriculture'    => array( 'Agriculture', 'Ubuhinzi', 'leaf' ),
+		'business'       => array( 'Business', 'Ubucuruzi', 'briefcase' ),
+		'hospitality'    => array( 'Hospitality', 'Kwakira abantu', 'bed' ),
+		'public-service' => array( 'Public Service', 'Serivisi za Leta', 'bank' ),
+		'innovation'     => array( 'Innovation', 'Udushya', 'bulb' ),
+	);
+}
+
+/** Display name of a category in the current language. */
+function ab_cat_name( $term ) {
+	$topics = ab_topics();
+	if ( 'rw' === ab_lang() && isset( $topics[ $term->slug ] ) ) {
+		return $topics[ $term->slug ][1];
+	}
+	return $term->name;
+}
+
+/** First topic category of a post. */
+function ab_post_topic( $post_id = null ) {
+	$cats = get_the_category( $post_id );
+	foreach ( $cats as $c ) {
+		if ( 'uncategorized' !== $c->slug ) {
+			return $c;
+		}
+	}
+	return null;
+}
+
+/** Estimated reading time in minutes. */
+function ab_read_minutes( $post_id = null ) {
+	$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) );
+	return max( 1, (int) round( $words / 200 ) );
+}
+
+/** URL of a page by slug, with a fallback. */
+function ab_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
+}
+
+/** Where "Write a story" goes: the editor if signed in, otherwise the how-to page. */
+function ab_write_url() {
+	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
+		return admin_url( 'post-new.php' );
+	}
+	return ab_page_url( 'write' );
+}
+
+/** Primary nav fallback when no menu is assigned. */
+function ab_nav_fallback() {
+	$posts_page = (int) get_option( 'page_for_posts' );
+	$items      = array(
+		'home'      => home_url( '/' ),
+		'stories'   => $posts_page ? get_permalink( $posts_page ) : home_url( '/stories/' ),
+		'learn'     => ab_page_url( 'learn' ),
+		'community' => ab_page_url( 'community' ),
+		'map'       => ab_page_url( 'map' ),
+		'awards'    => ab_page_url( 'awards' ),
+	);
+	echo '<ul>';
+	foreach ( $items as $key => $url ) {
+		$current = false;
+		if ( 'home' === $key ) {
+			$current = is_front_page();
+		} elseif ( 'stories' === $key ) {
+			$current = is_home() || is_singular( 'post' ) || is_category();
+		} else {
+			$current = is_page( $key );
+		}
+		printf( '<li class="%s"><a href="%s">%s</a></li>', $current ? 'is-current' : '', esc_url( $url ), esc_html( ab_t( $key ) ) );
+	}
+	echo '</ul>';
+}
+
+/** Card for a story in a grid. */
+function ab_card( $post = null ) {
+	get_template_part( 'template-parts/card', null, array( 'post' => get_post( $post ) ) );
+}
