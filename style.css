@@ -3,7 +3,7 @@ Theme Name: Abahiriwe
 Theme URI: https://abahiriwe.com
 Author: Teebah Media Village
 Description: Abahiriwe, The Heroes of Service. News-style theme for hero stories told as a 7-part hero's journey, with contributor accounts and editorial review. English and Kinyarwanda.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.4
 Requires PHP: 7.4
 License: All rights reserved
@@ -11,10 +11,10 @@ Text Domain: abahiriwe
 */
 
 :root {
-	--ab-purple: #5B2BB5;
-	--ab-purple-dark: #3E1A85;
+	--ab-purple: #4B1FA0;
+	--ab-purple-dark: #36157A;
 	--ab-purple-soft: #F0EBFA;
-	--ab-amber: #F5A300;
+	--ab-amber: #F9B208;
 	--ab-amber-soft: #FFF1D6;
 	--ab-ink: #1B1530;
 	--ab-muted: #5A5370;
@@ -54,6 +54,11 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-logo { display: flex; align-items: center; gap: 10px; color: var(--ab-ink); }
 .ab-logo:hover { color: var(--ab-ink); }
 .ab-logo svg { width: 44px; height: 44px; flex: 0 0 44px; }
+.ab-logo__img { display: block; height: 48px; width: auto; }
+.ab-footer__brand { display: flex; flex-direction: column; gap: 8px; }
+.ab-footer__brand .ab-logo__img { height: 44px; }
+.ab-footer__product { font-size: 13px; color: #B9B1D0; }
+@media (max-width: 600px) { .ab-header .ab-logo__img { height: 38px; } }
 .ab-logo__name { display: flex; flex-direction: column; line-height: 1.05; }
 .ab-logo__name b { font-family: var(--ab-head); font-size: 24px; font-weight: 700; }
 .ab-logo__name span { font-size: 12px; color: var(--ab-muted); }

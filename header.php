@@ -18,9 +18,8 @@ defined( 'ABSPATH' ) || exit;
 <a class="screen-reader-text" href="#main">Skip to content</a>
 <header class="ab-header" id="ab-header">
 	<div class="ab-wrap ab-header__in">
-		<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php echo ab_logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<span class="ab-logo__name"><b>Abahiriwe</b><span><?php ab_e( 'tagline' ); ?></span></span>
+		<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php echo ab_logo_img(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</a>
 		<button class="ab-menu-toggle" type="button" aria-controls="ab-header" aria-expanded="false" aria-label="<?php echo esc_attr( ab_t( 'menu' ) ); ?>"><?php echo ab_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		<nav class="ab-nav" aria-label="Main">

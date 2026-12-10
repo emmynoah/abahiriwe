@@ -9,10 +9,12 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <footer class="ab-footer">
 	<div class="ab-wrap ab-footer__in">
-		<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php echo ab_logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<span class="ab-logo__name"><b>Abahiriwe</b><span><?php ab_e( 'teebah' ); ?></span></span>
-		</a>
+		<div class="ab-footer__brand">
+			<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php echo ab_logo_img( 'white' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</a>
+			<span class="ab-footer__product"><?php ab_e( 'teebah' ); ?></span>
+		</div>
 		<nav class="ab-footer__links" aria-label="Footer">
 			<?php
 			if ( has_nav_menu( 'footer' ) ) {

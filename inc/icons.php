@@ -7,9 +7,42 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Heart logo mark (purple + amber heart with a person). */
-function ab_logo_svg() {
-	return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35C8 27 3 20 3 13a8.5 8.5 0 0117-2 8.5 8.5 0 0117 2c0 7-5 14-17 22z" fill="#5B2BB5"/><path d="M20 35c12-8 17-15 17-22a8.5 8.5 0 00-17-2z" fill="#F5A300"/><circle cx="20" cy="15" r="4" fill="#FFFFFF"/><path d="M13 27c1.5-4 4-6 7-6s5.5 2 7 6" fill="#FFFFFF"/></svg>';
+/**
+ * Abahiriwe mark: bulb in a speech cloud, two figures forming a heart.
+ *
+ * @param string $variant "color" (purple + amber) or "white" (for purple or dark backgrounds).
+ */
+function ab_logo_svg( $variant = 'color' ) {
+	$white = ( 'white' === $variant );
+	$p     = $white ? '#FFFFFF' : '#4B1FA0';
+	$a     = $white ? '#FFFFFF' : '#F9B208';
+	$bulb  = $white
+		? 'fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linejoin="round"'
+		: 'fill="' . $a . '"';
+	return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 54 460 460" aria-hidden="true">'
+		. '<path d="M92 382C45 382 20 350 20 309C20 267 51 236 92 232C99 161 157 112 229 112C297 112 352 157 365 221C410 224 448 260 448 306C448 351 415 382 372 382L337 382L337 450L286 382" fill="none" stroke="' . $p . '" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>'
+		. '<path d="M250 78C168 78 112 137 112 213C112 260 135 292 166 323C184 342 193 359 196 380L304 380C307 359 316 342 334 323C365 292 388 260 388 213C388 137 332 78 250 78Z" ' . $bulb . '/>'
+		. '<circle cx="218" cy="211" r="21" fill="' . $p . '"/><circle cx="282" cy="211" r="21" fill="' . $p . '"/>'
+		. '<path d="M178 282C180 248 198 234 218 234C237 234 247 248 250 270C253 248 263 234 282 234C302 234 320 248 322 282C301 294 279 301 250 301C221 301 199 294 178 282Z" fill="' . $p . '"/>'
+		. '<path d="M250 350C233 334 207 316 207 294C207 276 228 269 250 291C272 269 293 276 293 294C293 316 267 334 250 350Z" fill="' . $p . '"/>'
+		. '<path d="M195 395H305V420H195Z" fill="' . $p . '"/><path d="M204 432H296V455H204Z" fill="' . $p . '"/>'
+		. '<path d="M215 468H285L273 490H227Z" fill="' . $a . '"/>'
+		. '</svg>';
+}
+
+/**
+ * Full logo (mark + "Abahiriwe" + tagline) as an image.
+ *
+ * @param string $variant "color" or "white".
+ */
+function ab_logo_img( $variant = 'color' ) {
+	$white = ( 'white' === $variant );
+	return sprintf(
+		'<img class="ab-logo__img" src="%s" width="%d" height="160" alt="%s">',
+		esc_url( get_template_directory_uri() . '/assets/brand/' . ( $white ? 'logo-white.png' : 'logo.png' ) . '?v=' . AB_VERSION ),
+		$white ? 558 : 575,
+		esc_attr__( 'Abahiriwe, The Heroes of Service', 'abahiriwe' )
+	);
 }
 
 /** Stroke icon by name. */
