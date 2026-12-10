@@ -101,6 +101,8 @@ while ( have_posts() ) :
 			?>
 		<?php endforeach; ?>
 
+		<?php get_template_part( 'template-parts/newsletter' ); ?>
+
 		<?php if ( comments_open() || get_comments_number() ) : ?>
 			<section class="ab-box ab-comments">
 				<h2><?php ab_e( 'feedback' ); ?></h2>

@@ -113,6 +113,16 @@ function ab_t( $key ) {
 			'not_found'        => array( 'Page not found', 'Iyi paji ntibonetse' ),
 			'back_home'        => array( 'Back to the homepage', 'Subira ahabanza' ),
 			'topics'           => array( 'Topics', 'Ingingo' ),
+			'nl_kicker'        => array( 'Contributors\' newsletter', 'Ibaruwa y\'abanditsi' ),
+			'nl_title'         => array( 'Become the one who tells the hero\'s story', 'Ba ari wowe uvuga inkuru y\'intwari' ),
+			'nl_text'          => array( 'Writing tips, story ideas, the Heroes Award and new stories from the community, in your inbox. Free, and you can leave any time.', 'Inama zo kwandika, ibitekerezo by\'inkuru, Igihembo cy\'Intwari n\'inkuru nshya z\'umuryango, kuri imeyili yawe. Ni ubuntu, kandi wakwivanaho igihe icyo ari cyo cyose.' ),
+			'nl_name'          => array( 'First name', 'Izina' ),
+			'nl_email'         => array( 'Email address', 'Imeyili' ),
+			'nl_button'        => array( 'Join the newsletter', 'Iyandikishe' ),
+			'nl_small'         => array( 'We will email you a link to confirm.', 'Turakoherereza imeyili yo kwemeza.' ),
+			'nl_ok'            => array( 'Thank you! Check your email to confirm your subscription.', 'Murakoze! Reba imeyili yawe kugira ngo wemeze kwiyandikisha.' ),
+			'nl_err'           => array( 'That did not work. Please check the email address and try again.', 'Ntibyakunze. Reba neza imeyili yawe wongere ugerageze.' ),
+			'nl_register'      => array( 'Send me the contributors\' newsletter', 'Njya mbona ibaruwa y\'abanditsi' ),
 		);
 	}
 	if ( ! isset( $s[ $key ] ) ) {

@@ -3,7 +3,7 @@ Theme Name: Abahiriwe
 Theme URI: https://abahiriwe.com
 Author: Teebah Media Village
 Description: Abahiriwe, The Heroes of Service. News-style theme for hero stories told as a 7-part hero's journey, with contributor accounts and editorial review. English and Kinyarwanda.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.4
 Requires PHP: 7.4
 License: All rights reserved
@@ -155,6 +155,15 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-cta p { margin: 0; color: var(--ab-muted); }
 .ab-cta--amber { background: var(--ab-amber-soft); }
 .ab-cta--purple { background: var(--ab-purple-soft); }
+.ab-newsletter { background: var(--ab-purple); color: #FFFFFF; border-radius: var(--ab-radius); padding: 30px; margin: 32px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; position: relative; }
+.ab-newsletter h2 { color: #FFFFFF; margin: 8px 0; font-size: 26px; }
+.ab-newsletter p { margin: 0; color: #E4DCF5; }
+.ab-newsletter__form { display: flex; flex-wrap: wrap; gap: 10px; }
+.ab-newsletter__form input[type=text], .ab-newsletter__form input[type=email] { flex: 1 1 180px; min-height: 44px; border-radius: 22px; border: 0; padding: 0 16px; font: inherit; }
+.ab-newsletter__form small { flex-basis: 100%; color: #CFC4EA; }
+.ab-newsletter__msg { font-weight: 700; color: #FFFFFF !important; }
+.ab-newsletter__msg--err { flex-basis: 100%; color: #FFD9D4 !important; }
+@media (max-width: 800px) { .ab-newsletter { grid-template-columns: 1fr; } }
 
 .ab-empty { border: 2px dashed #DCD5EC; border-radius: var(--ab-radius); padding: 32px; text-align: center; color: var(--ab-muted); background: #FFFFFF; }
 

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AB_VERSION', '0.2.0' );
+define( 'AB_VERSION', '0.3.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/icons.php';
@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/brand.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/contributors.php';
 require_once __DIR__ . '/inc/story.php';
+require_once __DIR__ . '/inc/newsletter.php';
 
 add_action(
 	'after_setup_theme',
