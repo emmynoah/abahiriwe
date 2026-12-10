@@ -139,12 +139,12 @@ add_action(
 		?>
 		<style>
 			body.login { background: #F5F3FA; font-family: Inter, system-ui, sans-serif; }
-			.login h1 a { background-image: url("<?php echo esc_attr( $logo ); ?>"); background-size: 72px; width: 72px; height: 72px; }
+			.login h1 a { background-image: url("<?php echo esc_attr( $logo ); ?>"); background-size: 84px; width: 84px; height: 84px; }
 			.login form { border-radius: 12px; border: 1px solid #E6E1F2; box-shadow: none; }
-			.wp-core-ui .button-primary { background: #5B2BB5; border-color: #5B2BB5; border-radius: 22px; padding: 0 20px; }
-			.wp-core-ui .button-primary:hover { background: #3E1A85; border-color: #3E1A85; }
-			.login #nav a, .login #backtoblog a { color: #5B2BB5; }
-			.login .message, .login .notice { border-left-color: #F5A300; }
+			.wp-core-ui .button-primary { background: #4B1FA0; border-color: #4B1FA0; border-radius: 22px; padding: 0 20px; }
+			.wp-core-ui .button-primary:hover { background: #36157A; border-color: #36157A; }
+			.login #nav a, .login #backtoblog a { color: #4B1FA0; }
+			.login .message, .login .notice { border-left-color: #F9B208; }
 		</style>
 		<?php
 	}
