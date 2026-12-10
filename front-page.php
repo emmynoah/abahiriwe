@@ -123,6 +123,8 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</div>
 	</section>
 
+	<?php get_template_part( 'template-parts/newsletter' ); ?>
+
 	<section class="ab-ctas">
 		<div class="ab-cta ab-cta--amber">
 			<h2><?php ab_e( 'know_someone' ); ?></h2>

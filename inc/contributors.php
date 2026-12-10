@@ -62,10 +62,17 @@ add_action(
 		if ( 'publish' === $new && in_array( $old, array( 'pending', 'draft' ), true ) ) {
 			$author = get_userdata( $post->post_author );
 			if ( $author && ! user_can( $author, 'publish_posts' ) ) {
+				$link = get_permalink( $post );
+				$name = $author->first_name ? $author->first_name : $author->display_name;
+				$en   = sprintf( "Hello %s,\n\nYour hero story \"%s\" is now live on Abahiriwe:\n%s\n\nThank you for showing the world a hero of service. Send the link to the hero first, then share it with their community, on WhatsApp, Facebook and Instagram. Every share helps the story reach the Abahiriwe Heroes Award.\n\nDo you know another hero? Write the next story: %s\n\nThe Abahiriwe team\nA Teebah Media Village product", $name, $post->post_title, $link, admin_url( 'post-new.php' ) );
+				$rw   = sprintf( "Muraho %s,\n\nInkuru y'intwari wanditse \"%s\" yasohotse kuri Abahiriwe:\n%s\n\nMurakoze kwereka isi intwari mu gutanga serivisi. Banza woherereze intwari ubu buryo, hanyuma uyisangize umuryango wayo kuri WhatsApp, Facebook na Instagram. Buri gusangiza bifasha inkuru kugera ku Gihembo cy'Intwari z'Abahiriwe.\n\nHari indi ntwari uzi? Andika inkuru ikurikira: %s\n\nItsinda rya Abahiriwe\nIgicuruzwa cya Teebah Media Village", $name, $post->post_title, $link, admin_url( 'post-new.php' ) );
+				$rw_first = ( 'rw' === get_user_meta( $author->ID, 'ab_lang', true ) );
 				wp_mail(
 					$author->user_email,
-					sprintf( '[%s] Your story is live: %s', $site, $post->post_title ),
-					sprintf( "Thank you for telling this hero's story. It is now published:\n%s\n\nShare it with the hero and their community.", get_permalink( $post ) )
+					$rw_first
+						? sprintf( '[%s] Inkuru yawe yasohotse / Your story is live: %s', $site, $post->post_title )
+						: sprintf( '[%s] Your story is live / Inkuru yawe yasohotse: %s', $site, $post->post_title ),
+					$rw_first ? $rw . "\n\n----------\n\n" . $en : $en . "\n\n----------\n\n" . $rw
 				);
 			}
 		}
