@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AB_VERSION', '0.2.0' );
+define( 'AB_VERSION', '0.3.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/icons.php';
@@ -42,8 +42,8 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'ab-fonts', 'https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap', array(), null );
-		wp_enqueue_style( 'ab-style', get_stylesheet_uri(), array( 'ab-fonts' ), AB_VERSION );
-		wp_enqueue_script( 'ab-site', get_template_directory_uri() . '/assets/site.js', array(), AB_VERSION, true );
+		wp_enqueue_style( 'ab-style', get_stylesheet_uri(), array( 'ab-fonts' ), AB_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
+		wp_enqueue_script( 'ab-site', get_template_directory_uri() . '/assets/site.js', array(), AB_VERSION . '.' . filemtime( get_template_directory() . '/assets/site.js' ), true );
 		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ) ) );
 		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
