@@ -93,7 +93,7 @@ function ab_story_fields() {
 	return array(
 		'ab_hero'        => array( 'Hero (name and role)', 'e.g. Nurse Aline, medical ward. Only with the hero\'s consent.' ),
 		'ab_place'       => array( 'Place', 'e.g. Huye district' ),
-		'ab_film'        => array( 'Film link (optional)', 'YouTube, Facebook or Instagram link to the story\'s video.' ),
+		'ab_film'        => array( 'Film link (optional)', 'A YouTube link plays at the top of the story. Facebook or Instagram links show a Watch film button.' ),
 		'ab_lang'        => array( 'Story language', '' ),
 		'ab_translation' => array( 'Link to the same story in the other language (optional)', '' ),
 		'ab_consent'     => array( 'The hero agreed to this story and these photos', '' ),

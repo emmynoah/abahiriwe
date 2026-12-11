@@ -29,6 +29,16 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<section class="ab-box">
+			<?php $yt = ab_youtube_id( get_the_ID() ); ?>
+			<?php if ( $yt ) : // Featured video: a light click-to-play poster; the YouTube player loads only on click. ?>
+				<?php $poster = has_post_thumbnail() ? get_the_post_thumbnail_url( null, ab_is_portrait( get_the_ID() ) ? 'large' : 'ab-wide' ) : 'https://i.ytimg.com/vi/' . $yt . '/hqdefault.jpg'; ?>
+				<div class="ab-video">
+					<button type="button" class="ab-video__btn" data-ab-yt="<?php echo esc_attr( $yt ); ?>" aria-label="<?php echo esc_attr( ab_t( 'watch_film' ) . ': ' . $title ); ?>">
+						<img src="<?php echo esc_url( $poster ); ?>" alt="" loading="eager" fetchpriority="high"<?php echo ab_is_portrait( get_the_ID() ) ? ' class="is-portrait"' : ''; ?>>
+						<span class="ab-video__play"><?php echo ab_icon( 'play', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					</button>
+				</div>
+			<?php endif; ?>
 			<nav class="ab-crumbs" aria-label="Breadcrumb">
 				<a href="<?php echo esc_url( $posts_page ? get_permalink( $posts_page ) : home_url( '/' ) ); ?>"><?php ab_e( 'stories' ); ?></a>
 				<?php if ( $topic ) : ?>
@@ -58,7 +68,7 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</div>
 			<div class="ab-actions">
-				<?php if ( $film ) : ?>
+				<?php if ( $film && ! $yt ) : ?>
 					<a class="ab-btn ab-btn--purple" href="<?php echo esc_url( $film ); ?>" target="_blank" rel="noopener"><?php echo ab_icon( 'play', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'watch_film' ); ?></a>
 				<?php endif; ?>
 				<a class="ab-btn ab-btn--line" href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( $title . ' ' . $url ) ); ?>" target="_blank" rel="noopener">WhatsApp</a>
@@ -67,7 +77,7 @@ while ( have_posts() ) :
 				<button class="ab-btn ab-btn--line" type="button" data-ab-copy="<?php echo esc_url( $url ); ?>"><?php ab_e( 'copy_link' ); ?></button>
 				<button class="ab-btn ab-btn--line" type="button" data-ab-print><?php echo ab_icon( 'download', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'download_pdf' ); ?></button>
 			</div>
-			<?php if ( has_post_thumbnail() ) : ?>
+			<?php if ( has_post_thumbnail() && ! $yt ) : ?>
 				<?php if ( ab_is_portrait( get_the_ID() ) ) : // Portrait photos are shown whole, on a blurred copy of themselves, never cut. ?>
 					<div class="ab-cover ab-cover--portrait" style="<?php echo esc_attr( '--ab-bg:url(' . wp_get_attachment_image_url( get_post_thumbnail_id(), 'medium' ) . ')' ); ?>"><?php the_post_thumbnail( 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?></div>
 				<?php else : ?>

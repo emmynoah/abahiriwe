@@ -170,6 +170,15 @@ function ab_card( $post = null ) {
 }
 
 
+/** YouTube video id from a story's film link (ab_film), or '' when it is not a YouTube link. */
+function ab_youtube_id( $post_id ) {
+	$url = trim( (string) get_post_meta( $post_id, 'ab_film', true ) );
+	if ( $url && preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $m ) ) {
+		return $m[1];
+	}
+	return '';
+}
+
 /** True when a story's featured photo is taller than it is wide (a portrait). */
 function ab_is_portrait( $post_id ) {
 	$meta = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
