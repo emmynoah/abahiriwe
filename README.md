@@ -7,9 +7,9 @@ This repository **is the theme**. Hostinger deploys it into `public_html/wp-cont
 ## What it does
 
 - **News-style homepage**: featured story, "Join the community" box, topics bar, latest stories, Heroes Award band, calls to write.
-- **Story page in the wikiHow style**: title card, share buttons (WhatsApp, Facebook, X, copy link), Download PDF (print), "The impossible mission" box, a journey map, and each part of the hero's journey as a numbered card. Part 3 (The Villains) is shown in red; Part 7 (The Lesson) in purple.
+- **Story page in the wikiHow style**: title card, share buttons (WhatsApp, Facebook, X, copy link), Download PDF (print), "The impossible mission" box, a journey map, and each part of the hero's journey as a numbered card. Part 3 (The Obstacles) is shown in red; Part 7 (The Lesson) in purple.
 - **Wikipedia-style accounts**: anyone can sign up and becomes a *Contributor*. Contributors write and add photos, then click **Submit for review**. Editors get an email, review, and publish. The writer gets an email when the story is live.
-- **7-part template**: every new story opens with the 7 parts already in place (The Hero, The Calling, The Villains, The Struggle, How They Do It, The Witness, The Lesson). Each H2 heading becomes a numbered part on the page.
+- **7-part template**: every new story opens with the 7 parts already in place (The Hero, The Calling, The Obstacles, The Struggle, How They Do It, The Witness, The Lesson). Each H2 heading becomes a numbered part on the page.
 - **Hero details box** under the editor: hero name and role, place, film link, story language, link to the other-language version, and a consent checkbox.
 - **English and Kinyarwanda** interface switch (EN | RW). Kinyarwanda strings in `inc/i18n.php` are a first draft for a native speaker to check.
 - **Ad slots** (Appearance → Widgets): header, homepage, story sidebar, inside stories. Paste AdSense or sponsor code in a Custom HTML widget. Empty slots are hidden.

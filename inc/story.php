@@ -16,7 +16,7 @@ function ab_journey_parts() {
 	return array(
 		array( 'The Hero', 'Intwari', 'Who is the hero, what do they do, and where? Why do people notice them?', '' ),
 		array( 'The Calling', 'Umuhamagaro', 'Why do they serve this way? A memory, a promise, a turning point.', '' ),
-		array( 'The Villains', 'Abanzi', 'The impossible mission. List every force against them: at home, at work, the people they serve, missing tools, missing pay. Never name or identify a person.', 'is-villain' ),
+		array( 'The Obstacles', 'Imbogamizi', 'The impossible mission. List every obstacle against them: at home, at work, the people they serve, missing tools, missing pay. Never name or identify a person.', 'is-villain' ),
 		array( 'The Struggle', 'Urugamba', 'One moment when it nearly broke them. What happened, and what did they do next?', '' ),
 		array( 'How They Do It', 'Uko Abigeraho', 'Their method, step by step, with a photo for each step, so others can copy it.', '' ),
 		array( 'The Witness', 'Umuhamya', 'A quote from someone they served, a colleague, or a family member.', '' ),
@@ -31,7 +31,7 @@ function ab_story_template_markup() {
 	$out .= '<!-- wp:heading {"level":3,"className":"ab-mission__title"} --><h3 class="wp-block-heading ab-mission__title">The impossible mission</h3><!-- /wp:heading -->';
 	$out .= '<!-- wp:columns --><div class="wp-block-columns">';
 	foreach ( array( 'Against them', 'What most people do', 'What the hero does' ) as $i => $col ) {
-		$hint = array( 'One line per villain', 'Quit, or stay and stop caring…', 'Keeps serving well by…' )[ $i ];
+		$hint = array( 'One line per obstacle', 'Quit, or stay and stop caring…', 'Keeps serving well by…' )[ $i ];
 		$out .= '<!-- wp:column --><div class="wp-block-column">';
 		$out .= '<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">' . esc_html( $col ) . '</h4><!-- /wp:heading -->';
 		$out .= '<!-- wp:paragraph {"placeholder":"' . esc_attr( $hint ) . '"} --><p></p><!-- /wp:paragraph -->';
@@ -180,7 +180,7 @@ function ab_story_parts( $html ) {
 		$body  = isset( $chunks[ $i + 1 ] ) ? $chunks[ $i + 1 ] : '';
 		$title = trim( wp_strip_all_tags( $h2 ) );
 		$kind  = '';
-		if ( preg_match( '/class="[^"]*\bis-villain\b/', $h2 ) || preg_match( '/\b(villain|abanzi)/i', $title ) ) {
+		if ( preg_match( '/class="[^"]*\bis-villain\b/', $h2 ) || preg_match( '/\b(villain|abanzi|obstacle|imbogamizi)/i', $title ) ) {
 			$kind = 'villain';
 		} elseif ( preg_match( '/class="[^"]*\bis-lesson\b/', $h2 ) || preg_match( '/\b(lesson|isomo)\b/i', $title ) ) {
 			$kind = 'lesson';
