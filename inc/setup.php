@@ -92,5 +92,5 @@ function ab_setup_write_page() {
 
 /** Editorial standards page content. */
 function ab_setup_standards_page() {
-	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>People who make the mission hard are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
+	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>People who make the mission hard are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>Abahiriwe does not profile politicians, office-holders or party figures.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
 }
