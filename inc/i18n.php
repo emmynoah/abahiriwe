@@ -30,7 +30,7 @@ add_action(
 	'init',
 	function () {
 		if ( isset( $_GET['lang'] ) && in_array( $_GET['lang'], array( 'en', 'rw' ), true ) && ! headers_sent() ) { // phpcs:ignore WordPress.Security.NonceVerification
-			setcookie( 'ab_lang', sanitize_key( $_GET['lang'] ), time() + YEAR_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true ); // phpcs:ignore WordPress.Security.NonceVerification
+			setcookie( 'ab_lang', sanitize_key( $_GET['lang'] ), time() + YEAR_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), false ); // phpcs:ignore WordPress.Security.NonceVerification
 		}
 	}
 );

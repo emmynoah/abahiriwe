@@ -1,0 +1,2 @@
+Inter (Rasmus Andersson) and Poppins (Indian Type Foundry), latin subset, from Google Fonts.
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
