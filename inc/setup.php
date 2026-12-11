@@ -87,10 +87,10 @@ function ab_setup_write_page() {
 <!-- wp:heading --><h2>How it works</h2><!-- /wp:heading -->
 <!-- wp:list {"ordered":true,"className":"ab-steps"} --><ol class="ab-steps"><li>Create a free account and sign in.</li><li>Click <strong>Write a hero story</strong>. The editor opens with the 7 parts of the hero\'s journey already in place.</li><li>Fill in each part and add photos. Write in English or Kinyarwanda.</li><li>Click <strong>Submit for review</strong>. Our editors check facts and consent, then publish it with your name as the creator.</li></ol><!-- /wp:list -->
 <!-- wp:heading --><h2>What makes a hero story</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>A hero faces an impossible mission: strong villains stacked against them, the kind that make most people in the same role quit or stop caring. Doing a normal job well is not enough. Villains are never named, and personal details are shared only with the hero\'s consent.</p><!-- /wp:paragraph -->';
+<!-- wp:paragraph --><p>A hero faces an impossible mission: strong obstacles stacked against them, the kind that make most people in the same role quit or stop caring. Doing a normal job well is not enough. People behind the obstacles are never named, and personal details are shared only with the hero\'s consent.</p><!-- /wp:paragraph -->';
 }
 
 /** Editorial standards page content. */
 function ab_setup_standards_page() {
-	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>Villains (people who make the mission hard) are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
+	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>People who make the mission hard are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
 }
