@@ -33,7 +33,8 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		<?php if ( $featured ) : ?>
 			<article class="ab-feature<?php echo has_post_thumbnail( $featured ) ? ' has-media' : ''; ?>">
 				<?php if ( has_post_thumbnail( $featured ) ) : ?>
-					<a class="ab-feature__media" href="<?php echo esc_url( get_permalink( $featured ) ); ?>" tabindex="-1" aria-hidden="true">
+					<?php $focus = get_post_meta( $featured->ID, 'ab_focus', true ); ?>
+					<a class="ab-feature__media" href="<?php echo esc_url( get_permalink( $featured ) ); ?>" tabindex="-1" aria-hidden="true"<?php echo $focus ? ' style="--ab-pos:' . esc_attr( $focus ) . '"' : ''; ?>>
 						<?php echo get_the_post_thumbnail( $featured, 'large', array( 'class' => 'ab-feature__img', 'alt' => '' ) ); ?>
 					</a>
 				<?php endif; ?>

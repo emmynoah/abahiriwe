@@ -98,7 +98,10 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-feature { position: relative; border-radius: var(--ab-radius); overflow: hidden; min-height: 420px; background: linear-gradient(135deg, #2A1366 0%, var(--ab-ink) 100%); color: #FFFFFF; display: grid; grid-template-columns: 1fr; align-items: stretch; }
 .ab-feature.has-media { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .ab-feature__media { grid-column: 2; grid-row: 1; position: relative; display: block; min-height: 100%; }
-.ab-feature__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.ab-feature__media { overflow: hidden; }
+/* Zoom in a little from below so the subject fills the frame and the empty space above the head is cropped.
+   Override per story with a custom field "ab_focus" (CSS object-position, e.g. "60% 30%"). */
+.ab-feature__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ab-pos, 60% 30%); transform: scale(var(--ab-zoom, 1.3)); transform-origin: 60% 90%; }
 .ab-feature__body { grid-column: 1; grid-row: 1; position: relative; z-index: 1; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .ab-feature__body h1, .ab-feature__body h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; margin: 0; color: #FFFFFF; }
 .ab-feature__body h2 a { color: #FFFFFF; }
@@ -178,6 +181,7 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
 .ab-actions .ab-btn { border-radius: 8px; min-height: 40px; font-size: 14px; padding: 0 16px; }
 .ab-cover { margin-top: 18px; border-radius: 10px; overflow: hidden; }
+.ab-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--ab-pos, 50% 70%); }
 .ab-intro { font-size: 17px; line-height: 1.7; }
 
 .ab-toc { background: #FFFFFF; border-radius: var(--ab-radius); padding: 18px 24px; }
