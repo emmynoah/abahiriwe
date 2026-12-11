@@ -183,6 +183,10 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-actions .ab-btn { border-radius: 8px; min-height: 40px; font-size: 14px; padding: 0 16px; }
 .ab-cover { margin-top: 18px; border-radius: 10px; overflow: hidden; }
 .ab-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--ab-pos, 50% 20%); }
+.ab-cover--portrait { position: relative; background: var(--ab-ink, #1A1C1E); aspect-ratio: 16 / 9; }
+.ab-cover--portrait::before { content: ""; position: absolute; inset: -30px; background: var(--ab-bg) center / cover no-repeat; filter: blur(28px) brightness(.7); }
+.ab-cover--portrait img { position: relative; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; object-position: 50% 50%; }
+.ab-card__img img.is-portrait { object-position: 50% 15%; }
 .ab-intro { font-size: 17px; line-height: 1.7; }
 
 .ab-toc { background: #FFFFFF; border-radius: var(--ab-radius); padding: 18px 24px; }
