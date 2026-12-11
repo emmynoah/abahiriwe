@@ -168,3 +168,18 @@ function ab_nav_fallback() {
 function ab_card( $post = null ) {
 	get_template_part( 'template-parts/card', null, array( 'post' => get_post( $post ) ) );
 }
+
+
+/** Inline style with per-story photo crop: custom fields ab_focus (object-position) and ab_zoom (e.g. 1.3). */
+function ab_crop_style( $post_id ) {
+	$vars  = array();
+	$focus = trim( (string) get_post_meta( $post_id, 'ab_focus', true ) );
+	if ( $focus && preg_match( '/^[0-9.]+%? [0-9.]+%?$/', $focus ) ) {
+		$vars[] = '--ab-pos:' . $focus;
+	}
+	$zoom = (float) get_post_meta( $post_id, 'ab_zoom', true );
+	if ( $zoom >= 1 && $zoom <= 2 ) {
+		$vars[] = '--ab-zoom:' . $zoom;
+	}
+	return $vars ? ' style="' . esc_attr( implode( ';', $vars ) ) . '"' : '';
+}
