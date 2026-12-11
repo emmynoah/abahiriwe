@@ -68,7 +68,7 @@ add_action(
 					'name'          => $name,
 					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. Leave empty to hide.',
 					'before_widget' => '<div class="ab-ad__item">',
-					'after_widget'  => '</div>',
+					'after_widget'  => '</div><!--/ab-ad__item-->',
 				)
 			);
 		}
@@ -80,9 +80,26 @@ function ab_ad( $id ) {
 	if ( ! is_active_sidebar( $id ) ) {
 		return;
 	}
-	echo '<div class="ab-ad"><div class="ab-ad__label">' . esc_html( ab_t( 'advertisement' ) ) . '</div>';
+	ob_start();
 	dynamic_sidebar( $id );
-	echo '</div>';
+	$html = (string) ob_get_clean();
+	// WordPress drops its default widgets (search, recent posts, recent comments...) into the first
+	// widget area. They are not ads, so skip them; show the slot and its label only when a real ad is left.
+	$skip  = '/wp-block-search|widget_search|wp-block-latest-posts|widget_recent_entries|wp-block-latest-comments|widget_recent_comments|wp-block-archives|widget_archive|wp-block-categories|widget_categories|widget_meta/';
+	$items = array();
+	foreach ( explode( '<!--/ab-ad__item-->', $html ) as $item ) {
+		if ( '' === trim( wp_strip_all_tags( $item ) ) && ! preg_match( '/<(img|iframe|ins|script|video)\b/i', $item ) ) {
+			continue;
+		}
+		if ( preg_match( $skip, $item ) ) {
+			continue;
+		}
+		$items[] = $item;
+	}
+	if ( ! $items ) {
+		return;
+	}
+	echo '<div class="ab-ad"><div class="ab-ad__label">' . esc_html( ab_t( 'advertisement' ) ) . '</div>' . implode( '', $items ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 /** Topic categories with icon and Kinyarwanda name (draft). */

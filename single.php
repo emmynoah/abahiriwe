@@ -128,24 +128,34 @@ while ( have_posts() ) :
 		<?php
 		$related = get_posts(
 			array(
-				'numberposts'  => 5,
+				'numberposts'  => 4,
 				'exclude'      => array( get_the_ID() ),
 				'category__in' => $topic ? array( $topic->term_id ) : array(),
 			)
 		);
-		if ( ! $related ) {
-			$related = get_posts( array( 'numberposts' => 5, 'exclude' => array( get_the_ID() ) ) );
+		if ( count( $related ) < 4 ) {
+			$more    = get_posts( array( 'numberposts' => 4 - count( $related ), 'exclude' => array_merge( array( get_the_ID() ), wp_list_pluck( $related, 'ID' ) ) ) );
+			$related = array_merge( $related, $more );
 		}
 		?>
 		<?php if ( $related ) : ?>
-			<div class="ab-box">
+			<section class="ab-more" aria-label="<?php echo esc_attr( ab_t( 'more_stories' ) ); ?>">
 				<h3><?php ab_e( 'more_stories' ); ?></h3>
-				<ul class="ab-related">
-					<?php foreach ( $related as $r ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $r ) ); ?>"><?php echo esc_html( get_the_title( $r ) ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
+				<?php foreach ( $related as $r ) : ?>
+					<?php $rtopic = ab_post_topic( $r->ID ); ?>
+					<a class="ab-more__item" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
+						<?php if ( has_post_thumbnail( $r ) ) : ?>
+							<span class="ab-more__img"<?php echo ab_crop_style( $r->ID ); ?>>
+								<?php echo ab_is_portrait( $r->ID ) ? get_the_post_thumbnail( $r, 'medium_large', array( 'loading' => 'lazy', 'alt' => '', 'class' => 'is-portrait' ) ) : get_the_post_thumbnail( $r, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+							</span>
+						<?php endif; ?>
+						<?php if ( $rtopic ) : ?>
+							<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $rtopic ) ); ?></span>
+						<?php endif; ?>
+						<strong class="ab-more__title"><?php echo esc_html( get_the_title( $r ) ); ?></strong>
+					</a>
+				<?php endforeach; ?>
+			</section>
 		<?php endif; ?>
 		<div class="ab-box ab-cta--amber">
 			<h3><?php ab_e( 'know_someone' ); ?></h3>
