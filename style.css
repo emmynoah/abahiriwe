@@ -256,6 +256,17 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-byline__author img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 
 .ab-aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 96px; }
+@media (max-width: 960px) { .ab-aside { position: static; } }
+/* More hero stories: image cards, Entrepreneur-style. */
+.ab-more h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--ab-muted); margin: 0 0 4px; }
+.ab-more__item { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--ab-line); color: var(--ab-ink); }
+.ab-more__item:hover .ab-more__title { color: var(--ab-purple); }
+.ab-more__img { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--ab-purple-soft); }
+.ab-more__img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ab-pos, 50% 20%); display: block; transition: transform .25s; }
+.ab-more__img img.is-portrait { object-position: 50% 15%; }
+.ab-more__item:hover .ab-more__img img { transform: scale(1.03); }
+.ab-more__title { font-family: var(--ab-head); font-size: 17px; line-height: 1.3; font-weight: 700; }
+@media (min-width: 600px) and (max-width: 960px) { .ab-more { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .ab-more h3 { grid-column: 1 / -1; } }
 .ab-aside .ab-box { padding: 20px; }
 .ab-aside h3 { font-size: 17px; }
 .ab-related { list-style: none; margin: 0; padding: 0; }
