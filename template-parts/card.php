@@ -14,7 +14,7 @@ $film  = get_post_meta( $p->ID, 'ab_film', true );
 <a class="ab-card" href="<?php echo esc_url( get_permalink( $p ) ); ?>">
 	<div class="ab-card__img">
 		<?php if ( has_post_thumbnail( $p ) ) : ?>
-			<?php echo get_the_post_thumbnail( $p, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
+			<?php echo ( ab_is_portrait( $p->ID ) ? get_the_post_thumbnail( $p, 'medium_large', array( 'loading' => 'lazy', 'alt' => '', 'class' => 'is-portrait' ) ) : get_the_post_thumbnail( $p, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ) ); ?>
 		<?php else : ?>
 			<span class="ab-noimg"><?php echo ab_logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 		<?php endif; ?>
