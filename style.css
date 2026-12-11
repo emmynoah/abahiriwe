@@ -211,6 +211,11 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-part__body blockquote { margin: 20px 0; padding: 0 0 0 20px; font-family: var(--ab-head); font-size: 21px; line-height: 1.45; color: var(--ab-ink); border: 0; position: relative; }
 .ab-part__body blockquote::before { content: "\201C"; position: absolute; left: -6px; top: -14px; font-size: 54px; color: var(--ab-amber); }
 .ab-part__body blockquote cite { display: block; margin-top: 8px; font-family: var(--ab-body); font-size: 14px; color: var(--ab-muted); font-style: normal; }
+/* Source links inside the story (Entrepreneur-style inline citations) */
+.ab-intro a, .ab-part__body a { color: var(--ab-purple); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ab-amber); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ab-intro a:hover, .ab-part__body a:hover { color: var(--ab-purple-dark); text-decoration-color: var(--ab-purple); }
+.ab-part--lesson .ab-part__body a { color: #FFFFFF; text-decoration-color: var(--ab-amber); }
+.ab-part--lesson .ab-part__body a:hover { color: var(--ab-amber); }
 .ab-part--villain { border: 2px solid var(--ab-red); }
 .ab-part--villain .ab-part__num { background: var(--ab-red); }
 .ab-part--villain .ab-part__body ol > li::before { color: var(--ab-red); }

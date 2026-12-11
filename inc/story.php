@@ -170,6 +170,12 @@ add_action(
  * @return array{intro:string, parts:array<int, array{title:string, id:string, kind:string, body:string}>}
  */
 function ab_story_parts( $html ) {
+	// Stories written with numbered h3 headings ("1. The hero") still become Part cards.
+	if ( ! preg_match( '/<h2\b/i', $html ) ) {
+		$html = preg_replace( '/<h3\b([^>]*)>\s*\d+\s*[.)]\s*(.*?)<\/h3>/is', '<h2$1>$2</h2>', $html );
+	}
+	// The theme numbers each part itself, so drop a typed "3." in front of a heading.
+	$html   = preg_replace( '/(<h2\b[^>]*>)\s*\d+\s*[.)]\s+/i', '$1', $html );
 	$chunks = preg_split( '/(<h2\b[^>]*>.*?<\/h2>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$intro  = array_shift( $chunks );
 	$parts  = array();
