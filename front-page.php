@@ -31,9 +31,11 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 <main id="main" class="ab-wrap">
 	<section class="ab-top">
 		<?php if ( $featured ) : ?>
-			<article class="ab-feature">
+			<article class="ab-feature<?php echo has_post_thumbnail( $featured ) ? ' has-media' : ''; ?>">
 				<?php if ( has_post_thumbnail( $featured ) ) : ?>
-					<?php echo get_the_post_thumbnail( $featured, 'ab-wide', array( 'class' => 'ab-feature__img', 'alt' => '' ) ); ?>
+					<a class="ab-feature__media" href="<?php echo esc_url( get_permalink( $featured ) ); ?>" tabindex="-1" aria-hidden="true">
+						<?php echo get_the_post_thumbnail( $featured, 'large', array( 'class' => 'ab-feature__img', 'alt' => '' ) ); ?>
+					</a>
 				<?php endif; ?>
 				<div class="ab-feature__body">
 					<span class="ab-pill"><?php ab_e( 'featured' ); ?></span>
