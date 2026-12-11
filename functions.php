@@ -170,6 +170,12 @@ function ab_card( $post = null ) {
 }
 
 
+/** True when a story's featured photo is taller than it is wide (a portrait). */
+function ab_is_portrait( $post_id ) {
+	$meta = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
+	return is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['height'] > $meta['width'];
+}
+
 /** Inline style with per-story photo crop: custom fields ab_focus (object-position) and ab_zoom (e.g. 1.3). */
 function ab_crop_style( $post_id ) {
 	$vars  = array();
