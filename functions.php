@@ -112,6 +112,8 @@ function ab_topics() {
 		'hospitality'    => array( 'Hospitality', 'Kwakira abantu', 'bed' ),
 		'public-service' => array( 'Public Service', 'Serivisi za Leta', 'bank' ),
 		'innovation'     => array( 'Innovation', 'Udushya', 'bulb' ),
+		'sport'          => array( 'Sport', 'Imikino', 'ball' ),
+		'media'          => array( 'Media', 'Itangazamakuru', 'mic' ),
 	);
 }
 
@@ -128,7 +130,7 @@ function ab_cat_name( $term ) {
 function ab_post_topic( $post_id = null ) {
 	$cats = get_the_category( $post_id );
 	foreach ( $cats as $c ) {
-		if ( 'uncategorized' !== $c->slug ) {
+		if ( ! in_array( $c->slug, array( 'uncategorized', 'blog' ), true ) ) {
 			return $c;
 		}
 	}
