@@ -1,5 +1,10 @@
-/* Abahiriwe: mobile menu, copy link, print-to-PDF. */
+/* Abahiriwe: mobile menu, copy link, print-to-PDF, language memory. */
 (function () {
+	// Remember EN/RW in the browser too: a cached page cannot set the cookie from the server.
+	var m = /[?&]lang=(en|rw)\b/.exec(location.search);
+	if (m) {
+		document.cookie = 'ab_lang=' + m[1] + ';path=/;max-age=31536000;samesite=lax' + (location.protocol === 'https:' ? ';secure' : '');
+	}
 	var header = document.getElementById('ab-header');
 	var toggle = document.querySelector('.ab-menu-toggle');
 	if (header && toggle) {

@@ -68,7 +68,7 @@ while ( have_posts() ) :
 				<button class="ab-btn ab-btn--line" type="button" data-ab-print><?php echo ab_icon( 'download', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'download_pdf' ); ?></button>
 			</div>
 			<?php if ( has_post_thumbnail() ) : ?>
-				<div class="ab-cover"<?php echo ab_crop_style( get_the_ID() ); ?>><?php the_post_thumbnail( 'ab-wide' ); ?></div>
+				<div class="ab-cover"<?php echo ab_crop_style( get_the_ID() ); ?>><?php the_post_thumbnail( 'ab-wide', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?></div>
 			<?php endif; ?>
 			<?php if ( trim( wp_strip_all_tags( $split['intro'], true ) ) || false !== strpos( $split['intro'], '<img' ) ) : ?>
 				<div class="ab-intro"><?php echo $split['intro']; // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
