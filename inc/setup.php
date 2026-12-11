@@ -44,7 +44,7 @@ function ab_run_setup() {
 		'community'           => array( 'Community', '<!-- wp:paragraph --><p>Groups for nurses, teachers, drivers, hospitality teams and creators are coming. Create a free account now and you will be first in.</p><!-- /wp:paragraph -->' ),
 		'map'                 => array( 'Map', '<!-- wp:paragraph --><p>The Abahiriwe Map will show heroes and great services across Rwanda, district by district. Coming soon.</p><!-- /wp:paragraph -->' ),
 		'awards'              => array( 'Abahiriwe Heroes Award', '<!-- wp:paragraph --><p>Every year readers choose their favourite hero story. The story, the creator who told it and the hero in it are honoured together. Nominations and voting dates will be announced here.</p><!-- /wp:paragraph -->' ),
-		'about'               => array( 'About Abahiriwe', '<!-- wp:paragraph --><p>Abahiriwe, The Heroes of Service, is a Teebah Media Village platform that discovers, documents and celebrates people who keep serving well against all odds.</p><!-- /wp:paragraph -->' ),
+		'about'               => array( 'About Abahiriwe', '<!-- wp:paragraph --><p>Abahiriwe, The Heroes of Service, is a Teebah Media Village platform that discovers, documents and celebrates people who keep serving well against all odds.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Abahiriwe is a place for inspiration, not debate. We celebrate people who serve, not people who govern: professionals, entrepreneurs, frontline workers and volunteers who serve others with excellence. We do not profile politicians, office-holders or party figures, so that every story stays a lesson anyone can learn.</p><!-- /wp:paragraph -->' ),
 		'editorial-standards' => array( 'Editorial standards', ab_setup_standards_page() ),
 		'privacy'             => array( 'Privacy', '<!-- wp:paragraph --><p>[Privacy policy to be written before launch: what we collect at sign-up, how we use it, and how to delete your account.]</p><!-- /wp:paragraph -->' ),
 		'advertise'           => array( 'Advertise with us', '<!-- wp:paragraph --><p>Reach people who care about great service. Contact us for sponsored stories and banner placements: [CONTACT EMAIL].</p><!-- /wp:paragraph -->' ),
@@ -92,5 +92,5 @@ function ab_setup_write_page() {
 
 /** Editorial standards page content. */
 function ab_setup_standards_page() {
-	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>People who make the mission hard are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
+	return '<!-- wp:list --><ul><li>Every story is reviewed by an editor before it is published.</li><li>The hero agrees to the story and the photos.</li><li>People who make the mission hard are never named or identifiable.</li><li>Facts are checked with the hero and, where possible, a witness.</li><li>We do not profile politicians, office-holders or party figures.</li><li>Sponsored content is always labelled.</li></ul><!-- /wp:list -->';
 }
