@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/brand.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/contributors.php';
 require_once __DIR__ . '/inc/story.php';
+require_once __DIR__ . '/inc/avatar.php';
 
 add_action(
 	'after_setup_theme',
