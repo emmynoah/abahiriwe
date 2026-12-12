@@ -431,3 +431,14 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 	.ab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
 	.ab-card h3 { font-size: 16px; }
 }
+
+/* ---------- Hero identity: nationality flag + name (and a second flag for the country where they serve) ---------- */
+.ab-country { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ab-country__item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ab-ink); background: #FFFFFF; border: 1px solid #DCD5EC; border-radius: 14px; padding: 2px 9px 2px 4px; line-height: 1.5; white-space: nowrap; }
+.ab-flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); flex: none; }
+.ab-meta { align-items: center; }
+.ab-more__item .ab-meta { gap: 4px 10px; }
+.ab-country--dark .ab-country__item { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .35); color: #FFFFFF; }
+.ab-country--big { margin: 2px 0 12px; gap: 8px; }
+.ab-country--big .ab-country__item { font-size: 14px; padding: 4px 12px 4px 5px; gap: 8px; border-radius: 16px; }
+.ab-country--big .ab-flag { width: 28px; height: 21px; }

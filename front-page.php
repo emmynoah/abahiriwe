@@ -81,6 +81,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 									<?php if ( $topic ) : ?>
 										<span class="ab-pill"><?php echo esc_html( ab_cat_name( $topic ) ); ?></span>
 									<?php endif; ?>
+									<?php echo ab_country_tag( $s, 'dark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 									<span class="ab-slide__count"><?php echo esc_html( sprintf( ab_t( 'top_story_n_of' ), $i + 1, $n ) ); ?></span>
 								</div>
 								<h2><a href="<?php echo esc_url( get_permalink( $s ) ); ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( get_the_title( $s ) ); ?></a></h2>
