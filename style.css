@@ -215,6 +215,11 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-video__btn { padding: 0; margin: 0; background: transparent; cursor: pointer; display: block; }
 .ab-video__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ab-video__btn img.is-portrait { object-fit: contain; }
+/* Portrait poster: shown whole on a blurred copy of itself, same as portrait story covers. */
+.ab-video__btn--portrait { overflow: hidden; background: var(--ab-ink); }
+.ab-video__btn--portrait::before { content: ""; position: absolute; inset: -30px; background: var(--ab-bg) center / cover no-repeat; filter: blur(28px) brightness(.7); }
+.ab-video__btn--portrait img { position: relative; }
+.ab-video__btn--portrait .ab-video__play { top: 78%; } /* keep the hero's face clear */
 .ab-video__play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--ab-amber); color: var(--ab-ink); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .15s; }
 .ab-video__btn:hover .ab-video__play, .ab-video__btn:focus-visible .ab-video__play { transform: scale(1.08); }
 .ab-video__end { position: absolute; inset: 0; z-index: 2; background: rgba(26,28,30,.94); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; }
