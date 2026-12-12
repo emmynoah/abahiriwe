@@ -25,7 +25,7 @@ fieldset.ab-step { margin: 0 0 16px; min-width: 0; }
 .ab-q__req { color: var(--ab-red); }
 .ab-q__opt { font-weight: 400; color: var(--ab-muted); font-size: 14px; }
 .ab-q__help { margin: -2px 0 8px; font-size: 14px; color: var(--ab-muted); line-height: 1.45; }
-.ab-q input[type=text], .ab-q input[type=url], .ab-q textarea {
+.ab-q input[type=text], .ab-q input[type=url], .ab-q input[type=email], .ab-q input[type=tel], .ab-q input[type=password], .ab-q textarea {
 	width: 100%; font: inherit; font-size: 16px; color: var(--ab-ink); background: #FFFFFF;
 	border: 1px solid #CFC7E3; border-radius: 10px; padding: 12px 14px; min-height: 48px; transition: border-color .15s, box-shadow .15s;
 }
@@ -94,3 +94,26 @@ fieldset.ab-step { margin: 0 0 16px; min-width: 0; }
 	.ab-step__head h2 { font-size: 20px; }
 	.ab-step__nav [data-go="next"], .ab-step__nav .ab-form__send { flex: 1 1 auto; }
 }
+
+/* Signed-in line */
+.ab-form__who { font-size: 14px; color: var(--ab-muted); margin: 0 0 14px; padding: 0 4px; }
+.ab-form__welcome { color: var(--ab-purple); font-size: 15px; }
+
+/* Create account / Sign in */
+.ab-gate { padding-top: 8px; }
+.ab-gate__tabs { display: flex; border-bottom: 1px solid var(--ab-line); margin: 0 -24px 20px; padding: 0 24px; gap: 4px; }
+.ab-gate__tabs a { padding: 12px 14px; font-weight: 600; color: var(--ab-muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.ab-gate__tabs a.is-on { color: var(--ab-purple); border-bottom-color: var(--ab-amber); }
+.ab-gate__form h2 { font-size: 22px; margin-bottom: 16px; }
+.ab-gate__submit { width: 100%; justify-content: center; min-height: 50px; font-size: 16px; margin-top: 16px; }
+.ab-gate__switch { text-align: center; font-size: 14px; color: var(--ab-muted); margin: 14px 0 0; }
+.ab-editions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ab-edition { position: relative; cursor: pointer; }
+.ab-edition input { position: absolute; opacity: 0; }
+.ab-edition span { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid #CFC7E3; border-radius: 10px; height: 100%; }
+.ab-edition b { font-family: var(--ab-head); font-size: 16px; }
+.ab-edition small { color: var(--ab-muted); font-size: 13px; }
+.ab-edition input:checked + span { border: 2px solid var(--ab-purple); background: var(--ab-purple-soft); padding: 13px; }
+.ab-edition input:focus-visible + span { box-shadow: 0 0 0 3px rgba(75, 31, 160, .25); }
+@media (max-width: 600px) { .ab-gate__tabs { margin: 0 -16px 18px; padding: 0 16px; } }
+.ab-check__links { display: block; margin-top: 4px; font-size: 13px; }

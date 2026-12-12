@@ -2,7 +2,8 @@
 /**
  * "Share a hero story": a simple step-by-step form at /write/.
  *
- * Contributors never see wp-admin. They answer a few plain questions, add one
+ * Contributors first create an account on the same page (inc/accounts.php),
+ * then never see wp-admin. They answer a few plain questions, add one
  * photo (and a film link if they have one) and press Send. The answers become a
  * story in the 7-part template with status "pending", so nothing goes live until
  * an editor publishes it. The admin and editors get an email with the details.
@@ -25,7 +26,7 @@ function ab_ft( $key ) {
 	if ( null === $s ) {
 		$s = array(
 			'title'          => array( 'Share a hero story', 'Sangiza inkuru y\'intwari' ),
-			'lead'           => array( 'Do you know someone who keeps serving well when most people would give up? Tell us in 4 short steps. No account needed. Our editors write it up with you before anything is published.', 'Hari uwo uzi ukomeza gutanga serivisi nziza aho abandi benshi bacika intege? Bitubwire mu ntambwe 4 ngufi. Ntukeneye konti. Abanditsi bacu bazayitunganya nawe mbere y\'uko isohoka.' ),
+			'lead'           => array( 'Do you know someone who keeps serving well when most people would give up? Tell us in 4 short steps. Our editors write it up with you before anything is published.', 'Hari uwo uzi ukomeza gutanga serivisi nziza aho abandi benshi bacika intege? Bitubwire mu ntambwe 4 ngufi. Abanditsi bacu bazayitunganya nawe mbere y\'uko isohoka.' ),
 			'time'           => array( 'About 5 minutes', 'Iminota nka 5' ),
 			'step'           => array( 'Step', 'Intambwe' ),
 			'of'             => array( 'of', 'kuri' ),
@@ -94,8 +95,9 @@ function ab_ft( $key ) {
 			'thanks_text'    => array( 'An Abahiriwe editor will read it and contact you, usually within a few days. When it is published, you will be credited as the person who told it.', 'Umwanditsi w\'Abahiriwe azayisoma akubwire, akenshi mu minsi mike. Nisohoka, uzashimirwa nk\'uwayanditse.' ),
 			'another'        => array( 'Share another hero', 'Sangiza indi ntwari' ),
 			'read_stories'   => array( 'Read hero stories', 'Soma inkuru z\'intwari' ),
-			'editor_link'    => array( 'Already a writer with an account? Use the full editor.', 'Usanzwe ufite konti y\'umwanditsi? Koresha porogaramu yuzuye.' ),
+			'editor_link'    => array( 'Editors: open the full WordPress editor.', 'Abanditsi bakuru: fungura porogaramu yuzuye ya WordPress.' ),
 
+			'e_login'        => array( 'Please sign in or create your account first.', 'Banza winjire cyangwa ufungure konti yawe.' ),
 			'e_generic'      => array( 'Something went wrong. Please check the form and send it again.', 'Habaye ikibazo. Ongera urebe ifishi, uyohereze bundi bushya.' ),
 			'e_missing'      => array( 'Please fill in every required answer.', 'Uzuza ibisubizo byose bisabwa.' ),
 			'e_photo'        => array( 'Please add a photo of the hero (JPG, PNG or WebP, up to 10 MB).', 'Ongeramo ifoto y\'intwari (JPG, PNG cyangwa WebP, kugeza kuri MB 10).' ),
@@ -182,7 +184,14 @@ add_action(
 		do_action( 'litespeed_control_set_nocache', 'Abahiriwe story form' ); // phpcs:ignore WordPress.NamingConventions.ValidHookName
 
 		if ( 'POST' === ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$GLOBALS['ab_form_state'] = ab_form_handle();
+			$action = isset( $_POST['ab_action'] ) ? sanitize_key( $_POST['ab_action'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( 'signup' === $action ) {
+				$GLOBALS['ab_form_state'] = ab_account_signup();
+			} elseif ( 'signin' === $action ) {
+				$GLOBALS['ab_form_state'] = ab_account_signin();
+			} else {
+				$GLOBALS['ab_form_state'] = ab_form_handle();
+			}
 		}
 	},
 	5
@@ -235,6 +244,10 @@ function ab_form_handle() {
 	// A POST bigger than the server allows arrives empty.
 	if ( empty( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return array( 'ok' => false, 'error' => 'e_big', 'values' => array() );
+	}
+	// Only signed-in contributors can send a story.
+	if ( ! is_user_logged_in() || ! current_user_can( 'edit_posts' ) ) {
+		return array( 'ok' => false, 'error' => 'e_login', 'values' => array() );
 	}
 	$values = array();
 	foreach ( ab_form_fields() as $key => $f ) {
@@ -429,20 +442,9 @@ function ab_form_save_photo( $file, $post_id, $alt ) {
 	return $id;
 }
 
-/** Who a form story belongs to in WordPress: the signed-in writer, or the first administrator. */
+/** A form story belongs to the signed-in contributor who sent it. */
 function ab_form_author() {
-	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
-		return get_current_user_id();
-	}
-	$admins = get_users(
-		array(
-			'role'    => 'administrator',
-			'number'  => 1,
-			'orderby' => 'ID',
-			'fields'  => 'ID',
-		)
-	);
-	return $admins ? (int) $admins[0] : 1;
+	return get_current_user_id();
 }
 
 /** Create the pending story from the answers, in the 7-part template. */

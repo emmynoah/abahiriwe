@@ -74,19 +74,6 @@ add_action(
 	3
 );
 
-/** After sign-in, writers go to their stories; admins to the dashboard. */
-add_filter(
-	'login_redirect',
-	function ( $redirect_to, $requested, $user ) {
-		if ( $user instanceof WP_User && ! user_can( $user, 'edit_others_posts' ) && ( ! $requested || admin_url() === $requested ) ) {
-			return admin_url( 'edit.php?author=' . $user->ID );
-		}
-		return $redirect_to;
-	},
-	10,
-	3
-);
-
 /** Simple dashboard for contributors. */
 add_action(
 	'wp_dashboard_setup',

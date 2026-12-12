@@ -49,9 +49,9 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 			<div class="ab-account">
 				<?php if ( is_user_logged_in() ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'edit.php?author=' . get_current_user_id() ) ); ?>" title="<?php echo esc_attr( ab_t( 'my_stories' ) ); ?>"><?php echo get_avatar( get_current_user_id(), 36, '', '' ); ?></a>
+					<a href="<?php echo esc_url( ab_is_staff() ? admin_url( 'edit.php?author=' . get_current_user_id() ) : ab_page_url( 'write' ) ); ?>" title="<?php echo esc_attr( ab_is_staff() ? ab_t( 'my_stories' ) : ab_t( 'write_story' ) ); ?>"><?php echo get_avatar( get_current_user_id(), 36, '', '' ); ?></a>
 				<?php else : ?>
-					<a href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>"><?php ab_e( 'sign_in' ); ?></a>
+					<a href="<?php echo esc_url( add_query_arg( 'tab', 'in', ab_page_url( 'write' ) ) ); ?>"><?php ab_e( 'sign_in' ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>
