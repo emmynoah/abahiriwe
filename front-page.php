@@ -57,45 +57,10 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 			</article>
 		<?php endif; ?>
 
-		<div class="ab-side">
-			<?php if ( ! is_user_logged_in() ) : ?>
-				<div class="ab-join">
-					<div class="ab-join__head"><?php echo ab_icon( 'people', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'join_title' ); ?></div>
-					<div class="ab-join__body">
-						<p><?php ab_e( 'join_text' ); ?></p>
-						<a class="ab-btn ab-btn--amber" href="<?php echo esc_url( wp_registration_url() ); ?>"><?php ab_e( 'create_account' ); ?> <?php echo ab_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
-					</div>
-				</div>
-			<?php endif; ?>
-			<div class="ab-now">
-				<h3><?php ab_e( 'happening' ); ?></h3>
-				<ul>
-					<li><a href="<?php echo esc_url( ab_page_url( 'awards' ) ); ?>"><?php echo ab_icon( 'trophy', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php ab_e( 'nominate' ); ?></span></a></li>
-					<li><a href="<?php echo esc_url( ab_page_url( 'learn' ) ); ?>"><?php echo ab_icon( 'check', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php ab_e( 'take_test' ); ?></span></a></li>
-					<li><a href="<?php echo esc_url( ab_write_url() ); ?>"><?php echo ab_icon( 'pen', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php ab_e( 'share_story' ); ?></span></a></li>
-				</ul>
-			</div>
-			<?php $side_stories = array_slice( $latest, 0, 4 ); // Filled automatically: newest hero stories, featured one left out. ?>
-			<?php if ( $side_stories ) : ?>
-				<section class="ab-now ab-side-stories" aria-label="<?php echo esc_attr( ab_t( 'more_stories' ) ); ?>">
-					<h3><?php ab_e( 'more_stories' ); ?></h3>
-					<?php foreach ( $side_stories as $s ) : ?>
-						<?php $stopic = ab_post_topic( $s->ID ); ?>
-						<a class="ab-side-story" href="<?php echo esc_url( get_permalink( $s ) ); ?>">
-							<?php if ( has_post_thumbnail( $s ) ) : ?>
-								<span class="ab-side-story__img"<?php echo ab_crop_style( $s->ID ); ?>><?php echo get_the_post_thumbnail( $s, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-							<?php endif; ?>
-							<span class="ab-side-story__text">
-								<?php if ( $stopic ) : ?>
-									<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $stopic ) ); ?></span>
-								<?php endif; ?>
-								<strong><?php echo esc_html( get_the_title( $s ) ); ?></strong>
-							</span>
-						</a>
-					<?php endforeach; ?>
-				</section>
-			<?php endif; ?>
-		</div>
+		<aside class="ab-side">
+			<?php ab_ad( 'ad-sidebar' ); // Same standard sidebar as story pages: ad on top (house ads for voting, awards...), then stories. ?>
+			<?php get_template_part( 'template-parts/more-stories', null, array( 'posts' => array_slice( $latest, 0, 2 ) ) ); ?>
+		</aside>
 	</section>
 
 	<nav class="ab-topics" aria-label="<?php echo esc_attr( ab_t( 'topics' ) ); ?>">

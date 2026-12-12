@@ -1,0 +1,31 @@
+<?php
+/**
+ * Standard sidebar list: More hero stories, large image cards. Used on story pages and the homepage.
+ * Args: posts (array of WP_Post).
+ *
+ * @package Abahiriwe
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$more_posts = isset( $args['posts'] ) ? (array) $args['posts'] : array();
+?>
+<?php if ( $more_posts ) : ?>
+	<section class="ab-more" aria-label="<?php echo esc_attr( ab_t( 'more_stories' ) ); ?>">
+		<h3><?php ab_e( 'more_stories' ); ?></h3>
+		<?php foreach ( $more_posts as $r ) : ?>
+			<?php $rtopic = ab_post_topic( $r->ID ); ?>
+			<a class="ab-more__item" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
+				<?php if ( has_post_thumbnail( $r ) ) : ?>
+					<span class="ab-more__img"<?php echo ab_crop_style( $r->ID ); ?>>
+						<?php echo ab_is_portrait( $r->ID ) ? get_the_post_thumbnail( $r, 'medium_large', array( 'loading' => 'lazy', 'alt' => '', 'class' => 'is-portrait' ) ) : get_the_post_thumbnail( $r, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					</span>
+				<?php endif; ?>
+				<?php if ( $rtopic ) : ?>
+					<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $rtopic ) ); ?></span>
+				<?php endif; ?>
+				<strong class="ab-more__title"><?php echo esc_html( get_the_title( $r ) ); ?></strong>
+			</a>
+		<?php endforeach; ?>
+	</section>
+<?php endif; ?>
