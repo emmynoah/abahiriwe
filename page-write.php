@@ -1,7 +1,8 @@
 <?php
 /**
  * "Share a hero story" (/write/): the simple step-by-step story form.
- * Logic lives in inc/submit.php.
+ * People who are not signed in first see "Create account / Sign in" (inc/accounts.php).
+ * Story logic lives in inc/submit.php.
  *
  * @package Abahiriwe
  */
@@ -13,12 +14,15 @@ $sent   = isset( $_GET['sent'] ) || ( $state && ! empty( $state['ok'] ) ); // ph
 $values = ( $state && isset( $state['values'] ) ) ? $state['values'] : array();
 $error  = ( $state && ! empty( $state['error'] ) ) ? $state['error'] : '';
 
-// Signed-in writers: fill in their name and email for them.
-if ( ! $values && is_user_logged_in() ) {
+$tab = ( $state && isset( $state['tab'] ) ) ? $state['tab'] : ( isset( $_GET['tab'] ) && 'in' === $_GET['tab'] ? 'in' : 'new' ); // phpcs:ignore WordPress.Security.NonceVerification
+
+// Signed-in writers: fill in their name and WhatsApp number (or email) from the account.
+if ( is_user_logged_in() && ( ! $values || isset( $state['tab'] ) ) ) {
 	$me     = wp_get_current_user();
+	$phone  = (string) get_user_meta( $me->ID, 'ab_phone', true );
 	$values = array(
 		'your_name' => $me->display_name,
-		'contact'   => $me->user_email,
+		'contact'   => $phone ? $phone : $me->user_email,
 	);
 }
 
@@ -96,13 +100,17 @@ get_header();
 	<div class="ab-form">
 		<header class="ab-form__intro">
 			<h1><?php ab_fe( 'title' ); ?></h1>
-			<?php if ( ! $sent ) : ?>
+			<?php if ( ! is_user_logged_in() ) : ?>
+				<p><?php ab_ae( 'gate_lead' ); ?></p>
+			<?php elseif ( ! $sent ) : ?>
 				<p><?php ab_fe( 'lead' ); ?></p>
 				<p class="ab-form__meta"><?php echo ab_icon( 'clock', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_fe( 'time' ); ?> · <span class="ab-q__req">*</span> <?php ab_fe( 'required' ); ?></p>
 			<?php endif; ?>
 		</header>
 
-		<?php if ( $sent ) : ?>
+		<?php if ( ! is_user_logged_in() ) : ?>
+			<?php get_template_part( 'template-parts/account-gate', null, array( 'state' => $state, 'tab' => $tab ) ); ?>
+		<?php elseif ( $sent ) : ?>
 			<section class="ab-card ab-form__thanks" role="status">
 				<div class="ab-form__tick" aria-hidden="true">✓</div>
 				<h2><?php ab_fe( 'thanks_title' ); ?></h2>
@@ -113,6 +121,13 @@ get_header();
 				</p>
 			</section>
 		<?php else : ?>
+
+			<p class="ab-form__who">
+				<?php if ( isset( $_GET['welcome'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+					<strong class="ab-form__welcome"><?php ab_ae( 'welcome' ); ?></strong><br>
+				<?php endif; ?>
+				<?php ab_ae( 'signed_in_as' ); ?> <strong><?php echo esc_html( wp_get_current_user()->display_name ); ?></strong> · <a href="<?php echo esc_url( wp_logout_url( get_permalink() ) ); ?>"><?php ab_ae( 'sign_out' ); ?></a>
+			</p>
 
 			<?php if ( $error ) : ?>
 				<div class="ab-form__error" role="alert">
@@ -216,8 +231,8 @@ get_header();
 				</fieldset>
 			</form>
 
-			<?php if ( ! is_user_logged_in() || current_user_can( 'edit_posts' ) ) : ?>
-				<p class="ab-form__alt"><a href="<?php echo esc_url( is_user_logged_in() ? admin_url( 'post-new.php' ) : wp_login_url( admin_url( 'post-new.php' ) ) ); ?>"><?php ab_fe( 'editor_link' ); ?></a></p>
+			<?php if ( ab_is_staff() ) : ?>
+				<p class="ab-form__alt"><a href="<?php echo esc_url( admin_url( 'post-new.php' ) ); ?>"><?php ab_fe( 'editor_link' ); ?></a></p>
 			<?php endif; ?>
 		<?php endif; ?>
 	</div>
