@@ -20,6 +20,7 @@ require_once __DIR__ . '/inc/speed.php';
 require_once __DIR__ . '/inc/submit.php';
 require_once __DIR__ . '/inc/ads.php';
 require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/slider-admin.php';
 
 add_action(
 	'after_setup_theme',
@@ -295,6 +296,13 @@ function ab_slide_zoom( $post ) {
  */
 function ab_slide_image( $post ) {
 	$post = get_post( $post );
+	$id   = (int) get_post_meta( $post->ID, 'ab_slide_image_id', true ); // Chosen in the "Homepage slider photo" box.
+	if ( $id ) {
+		$src = wp_get_attachment_image_url( $id, 'large' );
+		if ( $src ) {
+			return $src;
+		}
+	}
 	$url  = trim( (string) get_post_meta( $post->ID, 'ab_slide_image', true ) );
 	if ( $url && preg_match( '#^https?://#', $url ) ) {
 		return $url;
