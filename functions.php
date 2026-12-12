@@ -240,6 +240,32 @@ function ab_top_stories( $max = 5 ) {
 	return array_values( $picked );
 }
 
+/**
+ * Photo framing in the homepage slider (CSS object-position): the custom field "ab_slide_focus" (e.g. "50% 30%"),
+ * else a tuned value for the first published heroes, else top-centre so heads are never cut.
+ * Rule (Emmanuel): full head with a little headroom, never cut, never lots of empty sky.
+ */
+function ab_slide_focus( $post ) {
+	$post  = get_post( $post );
+	$focus = trim( (string) get_post_meta( $post->ID, 'ab_slide_focus', true ) );
+	if ( $focus && preg_match( '/^[0-9.]+% [0-9.]+%$/', $focus ) ) {
+		return $focus;
+	}
+	$tuned = array(
+		'wode-maya' => '50% 38%',
+		'gatete'    => '50% 0%',
+		'salima'    => '62% 30%',
+		'gael'      => '50% 0%',
+		'scovia'    => '50% 0%',
+	);
+	foreach ( $tuned as $needle => $pos ) {
+		if ( false !== strpos( $post->post_name, $needle ) ) {
+			return $pos;
+		}
+	}
+	return '50% 12%';
+}
+
 /** Short label for a slider tab: the hero's name before the colon in the title ("Wode Maya"), else the first words. */
 function ab_short_title( $post ) {
 	$title = get_the_title( $post );
