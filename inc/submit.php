@@ -25,7 +25,7 @@ function ab_ft( $key ) {
 	if ( null === $s ) {
 		$s = array(
 			'title'          => array( 'Share a hero story', 'Sangiza inkuru y\'intwari' ),
-			'lead'           => array( 'Do you know someone who keeps serving well when most people would give up? Tell us in 4 short steps. No account needed. Our editors write it up with you before anything is published.', 'Hari uwo uzi ukomeza gutanga serivisi nziza aho abandi benshi bacika intege? Bitubwire mu ntambwe 4 ngufi. Ntukeneye konti. Abanditsi bacu bazayitunganya nawe mbere y\'uko isohoka.' ),
+			'lead'           => array( 'Do you know someone who keeps serving well when most people would give up? Tell us in 4 short steps. Our editors write it up with you before anything is published.', 'Hari uwo uzi ukomeza gutanga serivisi nziza aho abandi benshi bacika intege? Bitubwire mu ntambwe 4 ngufi. Abanditsi bacu bazayitunganya nawe mbere y\'uko isohoka.' ),
 			'time'           => array( 'About 5 minutes', 'Iminota nka 5' ),
 			'step'           => array( 'Step', 'Intambwe' ),
 			'of'             => array( 'of', 'kuri' ),
