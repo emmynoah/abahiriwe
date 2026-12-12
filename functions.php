@@ -252,11 +252,11 @@ function ab_slide_focus( $post ) {
 		return $focus;
 	}
 	$tuned = array(
-		'wode-maya' => '50% 38%',
+		'wode-maya' => '50% 58%',
 		'gatete'    => '50% 0%',
 		'salima'    => '62% 30%',
 		'gael'      => '50% 0%',
-		'scovia'    => '50% 0%',
+		'scovia'    => '50% 22%',
 	);
 	foreach ( $tuned as $needle => $pos ) {
 		if ( false !== strpos( $post->post_name, $needle ) ) {
@@ -264,6 +264,20 @@ function ab_slide_focus( $post ) {
 		}
 	}
 	return '50% 12%';
+}
+
+/**
+ * Extra headroom for a slide whose photo starts right at the top of the head:
+ * the sharp photo starts this far down and fades in, so the blurred copy shows above the head.
+ * Custom field ab_slide_top (e.g. "10%") wins; else tuned defaults; else none.
+ */
+function ab_slide_top( $post ) {
+	$post = get_post( $post );
+	$top  = trim( (string) get_post_meta( $post->ID, 'ab_slide_top', true ) );
+	if ( $top && preg_match( '/^[0-9.]+%$/', $top ) ) {
+		return $top;
+	}
+	return ( false !== strpos( $post->post_name, 'gatete' ) ) ? '11%' : '0%';
 }
 
 /** Short label for a slider tab: the hero's name before the colon in the title ("Wode Maya"), else the first words. */
