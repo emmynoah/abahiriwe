@@ -13,7 +13,7 @@ This repository **is the theme**. Hostinger deploys it into `public_html/wp-cont
 - **7-part template**: every new story opens with the 7 parts already in place (The Hero, The Calling, The Obstacles, The Struggle, How They Do It, The Witness, The Lesson). Each H2 heading becomes a numbered part on the page.
 - **Hero details box** under the editor: hero name and role, place, film link, story language, link to the other-language version, and a consent checkbox.
 - **English and Kinyarwanda** interface switch (EN | RW). Kinyarwanda strings in `inc/i18n.php` are a first draft for a native speaker to check.
-- **Ad slots** (Appearance → Widgets): header, homepage, story sidebar, inside stories. Paste AdSense or sponsor code in a Custom HTML widget. Empty slots are hidden.
+- **Ad slots** (Appearance → Widgets): header, homepage, story sidebar, inside stories. Paste AdSense or sponsor code in a Custom HTML widget. While a slot is empty, our own house ad fills it (Wamenta: video in the story sidebar and on the homepage, a still card inside stories); a real ad always takes priority. House ads live in `inc/ads.php` and `assets/ads/`. Empty slots with no house ad are hidden.
 - **Publishing from other apps (e.g. Wamenta)**: stories can be sent with the WordPress REST API (`POST /wp-json/wp/v2/posts`) signed in as the writer with an Application Password. Contributors can only create stories "pending review". Hero details are writable as `meta` fields, plus `ab_source_url` for the original link.
 - **Old Creators competition page** is kept unchanged in `creators/index.html` and served at `abahiriwe.com/creators`.
 

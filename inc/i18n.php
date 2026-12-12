@@ -111,6 +111,8 @@ function ab_t( $key ) {
 			'creators'         => array( 'Abahiriwe Creators', 'Abahanzi b\'Abahiriwe' ),
 			'teebah'           => array( 'A Teebah Media Village product · Create to transform', 'Igicuruzwa cya Teebah Media Village · Create to transform' ),
 			'advertisement'    => array( 'Advertisement', 'Kwamamaza' ),
+			'pause_ad'         => array( 'Pause the advert video', 'Hagarika amashusho y\'iyamamaza' ),
+			'play_ad'          => array( 'Play the advert video', 'Kina amashusho y\'iyamamaza' ),
 			'not_found'        => array( 'Page not found', 'Iyi paji ntibonetse' ),
 			'back_home'        => array( 'Back to the homepage', 'Subira ahabanza' ),
 			'topics'           => array( 'Topics', 'Ingingo' ),
