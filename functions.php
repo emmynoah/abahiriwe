@@ -211,6 +211,44 @@ function ab_feature_dek( $post ) {
 	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), 30 );
 }
 
+/**
+ * Stories for the homepage top slider: pinned (sticky) stories first, newest pinned first,
+ * then the newest stories until there are $max.
+ */
+function ab_top_stories( $max = 5 ) {
+	$picked = array();
+	$sticky = array_filter( array_map( 'intval', (array) get_option( 'sticky_posts' ) ) );
+	if ( $sticky ) {
+		$picked = get_posts(
+			array(
+				'post__in'            => $sticky,
+				'numberposts'         => $max,
+				'ignore_sticky_posts' => true,
+			)
+		);
+	}
+	if ( count( $picked ) < $max ) {
+		$more   = get_posts(
+			array(
+				'numberposts' => $max - count( $picked ),
+				'exclude'     => wp_list_pluck( $picked, 'ID' ),
+			)
+		);
+		$picked = array_merge( $picked, $more );
+	}
+	return array_values( $picked );
+}
+
+/** Short label for a slider tab: the hero's name before the colon in the title ("Wode Maya"), else the first words. */
+function ab_short_title( $post ) {
+	$title = get_the_title( $post );
+	$pos   = strpos( $title, ':' );
+	if ( false !== $pos && $pos > 0 && $pos <= 48 ) {
+		return trim( substr( $title, 0, $pos ) );
+	}
+	return wp_trim_words( $title, 6 );
+}
+
 /** YouTube video id from a story's film link (ab_film), or '' when it is not a YouTube link. */
 function ab_youtube_id( $post_id ) {
 	$url = trim( (string) get_post_meta( $post_id, 'ab_film', true ) );
