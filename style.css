@@ -150,6 +150,13 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-now li a span { flex: 1; }
 .ab-now li a::after { content: "›"; color: var(--ab-purple); font-size: 22px; }
 .ab-now svg { flex: 0 0 28px; color: var(--ab-amber); }
+.ab-side-story { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ab-line); color: var(--ab-ink); }
+.ab-side-stories h3 + .ab-side-story { border-top: 0; }
+.ab-side-story__img { flex: 0 0 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--ab-purple-soft); }
+.ab-side-story__img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ab-pos, 50% 20%); display: block; }
+.ab-side-story__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ab-side-story__text strong { font-family: var(--ab-head); font-size: 15px; line-height: 1.3; }
+.ab-side-story:hover strong { color: var(--ab-purple); }
 
 .ab-topics { display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 6px; scrollbar-width: thin; }
 .ab-topics a { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 104px; padding: 12px 10px; border-radius: 10px; color: var(--ab-ink); font-size: 13px; font-weight: 600; background: #FFFFFF; border: 1px solid var(--ab-line); }
