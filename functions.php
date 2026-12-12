@@ -201,6 +201,16 @@ function ab_card( $post = null ) {
 }
 
 
+/** Short teaser for the featured story: the manual excerpt, or the first words of the story without its Part headings ("The hero"...). */
+function ab_feature_dek( $post ) {
+	$post = get_post( $post );
+	if ( has_excerpt( $post ) ) {
+		return wp_trim_words( get_the_excerpt( $post ), 30 );
+	}
+	$text = preg_replace( '~<h[1-6][^>]*>.*?</h[1-6]>~is', ' ', (string) $post->post_content );
+	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), 30 );
+}
+
 /** YouTube video id from a story's film link (ab_film), or '' when it is not a YouTube link. */
 function ab_youtube_id( $post_id ) {
 	$url = trim( (string) get_post_meta( $post_id, 'ab_film', true ) );

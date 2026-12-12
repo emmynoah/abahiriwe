@@ -40,13 +40,9 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 				<div class="ab-feature__body">
 					<span class="ab-pill"><?php ab_e( 'featured' ); ?></span>
 					<h2><a href="<?php echo esc_url( get_permalink( $featured ) ); ?>"><?php echo esc_html( get_the_title( $featured ) ); ?></a></h2>
-					<p><?php echo esc_html( wp_trim_words( get_the_excerpt( $featured ), 30 ) ); ?></p>
+					<p><?php echo esc_html( ab_feature_dek( $featured ) ); ?></p>
 					<div class="ab-feature__cta">
 						<a class="ab-btn ab-btn--amber" href="<?php echo esc_url( get_permalink( $featured ) ); ?>"><?php ab_e( 'read_full' ); ?> <?php echo ab_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
-						<?php $film = get_post_meta( $featured->ID, 'ab_film', true ); ?>
-						<?php if ( $film ) : ?>
-							<a class="ab-btn ab-btn--ghost" href="<?php echo esc_url( $film ); ?>" target="_blank" rel="noopener"><?php echo ab_icon( 'play', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php ab_e( 'watch_film' ); ?></a>
-						<?php endif; ?>
 					</div>
 				</div>
 			</article>
