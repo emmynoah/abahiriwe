@@ -56,8 +56,11 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 							<?php if ( has_post_thumbnail( $s ) ) : // Blurred copy of the photo fills the whole slide behind the text. ?>
 								<span class="ab-slide__bg" aria-hidden="true"><?php echo get_the_post_thumbnail( $s, 'medium', array( 'alt' => '', 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); ?></span>
 							<?php endif; ?>
-							<a class="ab-slide__media" href="<?php echo esc_url( get_permalink( $s ) ); ?>" tabindex="-1" aria-hidden="true" style="--ab-slide-pos: <?php echo esc_attr( ab_slide_focus( $s ) ); ?>; --ab-slide-top: <?php echo esc_attr( ab_slide_top( $s ) ); ?>">
-								<?php if ( has_post_thumbnail( $s ) ) : ?>
+							<a class="ab-slide__media" href="<?php echo esc_url( get_permalink( $s ) ); ?>" tabindex="-1" aria-hidden="true" style="--ab-slide-pos: <?php echo esc_attr( ab_slide_focus( $s ) ); ?>; --ab-slide-zoom: <?php echo esc_attr( ab_slide_zoom( $s ) ); ?>">
+								<?php $slide_img = ab_slide_image( $s ); ?>
+								<?php if ( $slide_img ) : ?>
+									<img class="ab-slide__img" src="<?php echo esc_url( $slide_img ); ?>" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async">
+								<?php elseif ( has_post_thumbnail( $s ) ) : ?>
 									<?php
 									echo get_the_post_thumbnail(
 										$s,
