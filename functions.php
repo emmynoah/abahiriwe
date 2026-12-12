@@ -357,10 +357,11 @@ function ab_youtube_start( $post_id ) {
 	return $secs;
 }
 
-/** True when a story's featured photo is taller than it is wide (a portrait). */
+/** True when a story's featured photo is a portrait or near-square (shown whole on a blurred copy, never hard-cropped). */
 function ab_is_portrait( $post_id ) {
 	$meta = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
-	return is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['height'] > $meta['width'];
+	// Tall AND square-ish photos (height at least 90% of width) count: a hard 16:9 crop of a square headshot cuts the head off.
+	return is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['height'] * 10 >= $meta['width'] * 9;
 }
 
 /** Inline style with per-story photo crop: custom fields ab_focus (object-position) and ab_zoom (e.g. 1.3). */
