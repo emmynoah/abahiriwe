@@ -36,7 +36,7 @@ a:hover { color: var(--ab-purple-dark); }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em; }
 .screen-reader-text { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.ab-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.ab-wrap { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 2.5vw, 40px); }
 .ab-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 22px; font-weight: 700; font-size: 15px; border: 0; cursor: pointer; font-family: var(--ab-body); }
 .ab-btn--amber { background: var(--ab-amber); color: var(--ab-ink); }
 .ab-btn--amber:hover { background: #E09500; color: var(--ab-ink); }
@@ -114,7 +114,8 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-banner__pause:focus-visible { outline: 2px solid #1A73E8; outline-offset: 2px; }
 
 /* ---------- Homepage ---------- */
-.ab-top { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 24px; padding-top: 24px; }
+.ab-top { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; padding-top: 24px; }
+@media (max-width: 1100px) { .ab-top { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; } }
 @media (max-width: 900px) { .ab-top { grid-template-columns: minmax(0, 1fr); } }
 /* Featured story: text on a solid panel (left), photo beside it (right). The text never sits on the photo. */
 .ab-feature { position: relative; border-radius: var(--ab-radius); overflow: hidden; min-height: 420px; background: linear-gradient(135deg, #2A1366 0%, var(--ab-ink) 100%); color: #FFFFFF; display: grid; grid-template-columns: 1fr; align-items: stretch; }
@@ -139,7 +140,7 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 
 /* Top stories slider (Igihe-style): photo with the headline on a dark scrim, numbered headline tabs below. */
 .ab-slider { min-width: 0; border-radius: var(--ab-radius); overflow: hidden; border: 1px solid var(--ab-line); background: #FFFFFF; }
-.ab-slider__stage { position: relative; height: clamp(380px, 38vw, 470px); background: var(--ab-ink); }
+.ab-slider__stage { position: relative; height: clamp(380px, 34vw, 540px); background: var(--ab-ink); }
 .ab-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
 .ab-slide.is-on { opacity: 1; visibility: visible; transition: opacity .5s ease; z-index: 1; }
 .ab-slide__media { position: absolute; inset: 0; display: block; overflow: hidden; }
@@ -243,7 +244,7 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-empty { border: 2px dashed #DCD5EC; border-radius: var(--ab-radius); padding: 32px; text-align: center; color: var(--ab-muted); background: #FFFFFF; }
 
 /* ---------- Story page (wikiHow-style hero's journey) ---------- */
-.ab-story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; padding-top: 24px; padding-bottom: 48px; align-items: start; }
+.ab-story { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; padding-top: 24px; padding-bottom: 48px; align-items: start; }
 @media (max-width: 960px) { .ab-story { grid-template-columns: 1fr; } }
 .ab-story__main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .ab-box { background: #FFFFFF; border-radius: var(--ab-radius); padding: 28px 32px; }
@@ -301,6 +302,9 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-part__num b { font-family: var(--ab-head); font-size: 26px; line-height: 1; }
 .ab-part__head h2 { margin: 0; padding: 16px 24px; font-size: 24px; align-self: center; }
 .ab-part__body { padding: 8px 32px 28px; font-size: 16px; line-height: 1.75; color: #2E2745; }
+/* Comfortable reading width on wide screens: text lines stop at ~75 characters; photos keep the full width. */
+.ab-part__body > p, .ab-part__body > ul, .ab-part__body > ol, .ab-part__body > blockquote, .ab-part__body > h3, .ab-part__body > h4 { max-width: 780px; }
+.ab-dek { max-width: 900px; }
 @media (max-width: 600px) { .ab-part__body { padding: 8px 20px 22px; } }
 .ab-part__body > figure, .ab-part__body > .wp-block-image { margin: 20px -32px; }
 @media (max-width: 600px) { .ab-part__body > figure, .ab-part__body > .wp-block-image { margin: 16px -20px; } }
