@@ -162,7 +162,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</aside>
 	</section>
 
-	<?php ab_ad( 'ad-home' ); ?>
+	<?php // No 970x250 band (ad-home) on the homepage on purpose: the top leaderboard and sidebar ads are enough. The slot stays registered. ?>
 
 	<section class="ab-award">
 		<div>
