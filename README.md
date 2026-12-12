@@ -8,6 +8,7 @@ This repository **is the theme**. Hostinger deploys it into `public_html/wp-cont
 
 - **News-style homepage**: featured story, "Join the community" box, topics bar, latest stories, Heroes Award band, calls to write.
 - **Story page in the wikiHow style**: title card, share buttons (WhatsApp, Facebook, X, copy link), Download PDF (print), "The impossible mission" box, a journey map, and each part of the hero's journey as a numbered card. Part 3 (The Obstacles) is shown in red; Part 7 (The Lesson) in purple.
+- **Simple story form at `/write/` (no account, no wp-admin)**: a Google-Form-like page in 4 short steps, in English or Kinyarwanda, made for phones. 1) Who is the hero (name, job, district, area of service, one required photo). 2) The impossible mission (what is against them, what most people do, what the hero does). 3) Tell us more, all optional (YouTube film link, up to 4 more photos, calling, struggle, how they do it, a witness quote, the lesson). 4) About you (name, WhatsApp number or email, optional title, three consent boxes). Big phone photos are made smaller in the browser before sending; the server also accepts only real JPG/PNG/WebP up to 10 MB. Answers are kept on the phone until sent. Each submission becomes a **pending** story already laid out in the 7-part template, with the photo as featured image, the film link in the Film link field, the topic set, and "Told by" showing the sender's name. Admin and editors get an email with the sender's contact (WhatsApp link for phone numbers) and a review link. If the sender gave an email, they are thanked when the story is published. Spam protection: hidden honeypot field, signed time token (forms sent in under 8 seconds are refused), 3 stories per hour per connection and 40 per day in total. The page is never cached. Form code: `inc/submit.php`, `page-write.php`, `assets/submit.css`, `assets/submit.js`.
 - **Wikipedia-style accounts**: anyone can sign up and becomes a *Contributor*. Contributors write and add photos, then click **Submit for review**. Editors get an email, review, and publish. The writer gets an email when the story is live.
 - **7-part template**: every new story opens with the 7 parts already in place (The Hero, The Calling, The Obstacles, The Struggle, How They Do It, The Witness, The Lesson). Each H2 heading becomes a numbered part on the page.
 - **Hero details box** under the editor: hero name and role, place, film link, story language, link to the other-language version, and a consent checkbox.
@@ -32,6 +33,7 @@ After that, every push to `main` updates the theme on the live site.
 - `inc/setup.php`: one-time setup on activation
 - `inc/contributors.php`: sign-up, review emails, contributor dashboard, branded login
 - `inc/story.php`: 7-part template, hero details, REST fields, splitting a story into parts
+- `inc/submit.php`, `page-write.php`, `assets/submit.*`: the simple story form at /write/
 - `inc/i18n.php`: English and Kinyarwanda interface strings
 - `front-page.php`, `single.php`, `index.php`, `page.php`, `page-creators.php`, `404.php`
 - `creators/index.html`: the previous Abahiriwe Creators site

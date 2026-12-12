@@ -264,6 +264,7 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-byline { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--ab-muted); }
 .ab-byline__author { display: inline-flex; align-items: center; gap: 8px; }
 .ab-byline__author img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.ab-byline__initial { width: 32px; height: 32px; border-radius: 50%; background: var(--ab-purple-soft); color: var(--ab-purple); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--ab-head); }
 
 .ab-aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 96px; }
 @media (max-width: 960px) { .ab-aside { position: static; } }

@@ -42,7 +42,7 @@ add_action(
 			return;
 		}
 		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-		if ( 'pending' === $new ) {
+		if ( 'pending' === $new && apply_filters( 'ab_send_pending_email', true, $post ) ) {
 			$author = get_userdata( $post->post_author );
 			$to     = array( get_option( 'admin_email' ) );
 			foreach ( get_users( array( 'role__in' => array( 'editor' ), 'fields' => array( 'user_email' ) ) ) as $u ) {

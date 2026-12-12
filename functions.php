@@ -17,6 +17,7 @@ require_once __DIR__ . '/inc/contributors.php';
 require_once __DIR__ . '/inc/story.php';
 require_once __DIR__ . '/inc/avatar.php';
 require_once __DIR__ . '/inc/speed.php';
+require_once __DIR__ . '/inc/submit.php';
 
 add_action(
 	'after_setup_theme',
@@ -149,9 +150,9 @@ function ab_page_url( $slug ) {
 	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
-/** Where "Write a story" goes: the editor if signed in, otherwise the how-to page. */
+/** Where "Write a story" goes: the full editor for editors, the simple story form for everyone else. */
 function ab_write_url() {
-	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
+	if ( is_user_logged_in() && current_user_can( 'edit_others_posts' ) ) {
 		return admin_url( 'post-new.php' );
 	}
 	return ab_page_url( 'write' );
