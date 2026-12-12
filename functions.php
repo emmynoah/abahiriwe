@@ -252,11 +252,11 @@ function ab_slide_focus( $post ) {
 		return $focus;
 	}
 	$tuned = array(
-		'wode-maya' => '50% 58%',
-		'gatete'    => '50% 0%',
+		'wode-maya' => '50% 70%',
+		'gatete'    => '50% 5%',
 		'salima'    => '62% 30%',
 		'gael'      => '50% 0%',
-		'scovia'    => '50% 22%',
+		'scovia'    => '50% 85%',
 	);
 	foreach ( $tuned as $needle => $pos ) {
 		if ( false !== strpos( $post->post_name, $needle ) ) {
@@ -267,17 +267,47 @@ function ab_slide_focus( $post ) {
 }
 
 /**
- * Extra headroom for a slide whose photo starts right at the top of the head:
- * the sharp photo starts this far down and fades in, so the blurred copy shows above the head.
- * Custom field ab_slide_top (e.g. "10%") wins; else tuned defaults; else none.
+ * Zoom for a slide photo, kept centred on its focus point (ab_slide_focus). Wide photos fill the box
+ * left to right, so moving the focus alone cannot remove empty space above a head: zooming in does.
+ * Custom field ab_slide_zoom (1 to 2, e.g. "1.3") wins; else tuned defaults; else 1.
  */
-function ab_slide_top( $post ) {
+function ab_slide_zoom( $post ) {
 	$post = get_post( $post );
-	$top  = trim( (string) get_post_meta( $post->ID, 'ab_slide_top', true ) );
-	if ( $top && preg_match( '/^[0-9.]+%$/', $top ) ) {
-		return $top;
+	$zoom = (float) get_post_meta( $post->ID, 'ab_slide_zoom', true );
+	if ( $zoom >= 1 && $zoom <= 2 ) {
+		return (string) $zoom;
 	}
-	return ( false !== strpos( $post->post_name, 'gatete' ) ) ? '11%' : '0%';
+	$tuned = array(
+		'scovia' => '1.4',
+	);
+	foreach ( $tuned as $needle => $z ) {
+		if ( false !== strpos( $post->post_name, $needle ) ) {
+			return $z;
+		}
+	}
+	return '1';
+}
+
+/**
+ * A slider-only photo, when the story photo has no room above the head.
+ * Custom field ab_slide_image (an image URL) wins; else a tuned copy shipped in assets/slides/; else ''.
+ * Gatete: his photo is cut at the top of his head, so the slider copy extends the blurred stadium background upwards.
+ */
+function ab_slide_image( $post ) {
+	$post = get_post( $post );
+	$url  = trim( (string) get_post_meta( $post->ID, 'ab_slide_image', true ) );
+	if ( $url && preg_match( '#^https?://#', $url ) ) {
+		return $url;
+	}
+	$tuned = array(
+		'gatete' => 'gatete.jpg',
+	);
+	foreach ( $tuned as $needle => $file ) {
+		if ( false !== strpos( $post->post_name, $needle ) ) {
+			return get_template_directory_uri() . '/assets/slides/' . $file . '?v=' . filemtime( get_template_directory() . '/assets/slides/' . $file );
+		}
+	}
+	return '';
 }
 
 /** Short label for a slider tab: the hero's name before the colon in the title ("Wode Maya"), else the first words. */

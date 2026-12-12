@@ -149,7 +149,7 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-slide__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(27,21,48,.82) 0%, rgba(27,21,48,.6) 50%, rgba(27,21,48,.25) 100%); }
 .ab-slide__media { grid-column: 2; grid-row: 1; position: relative; z-index: 1; display: block; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%); mask-image: linear-gradient(90deg, transparent 0, #000 10%); }
 /* Framing per story: custom field "ab_slide_focus" (CSS object-position, e.g. "50% 30%"); see ab_slide_focus(). */
-.ab-slide__img { position: absolute; left: 0; right: 0; bottom: 0; top: var(--ab-slide-top, 0%); width: 100%; height: calc(100% - var(--ab-slide-top, 0%)); object-fit: cover; object-position: var(--ab-slide-pos, 50% 12%); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--ab-slide-top, 0%)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--ab-slide-top, 0%)); }
+.ab-slide__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ab-slide-pos, 50% 12%); transform: scale(var(--ab-slide-zoom, 1)); transform-origin: var(--ab-slide-pos, 50% 12%); }
 .ab-slide__body { grid-column: 1; grid-row: 1; position: relative; z-index: 1; padding: 36px 36px 96px; display: flex; flex-direction: column; justify-content: center; gap: 14px; align-items: flex-start; min-width: 0; }
 .ab-slide__meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .ab-slide__count { color: #D9D3EA; font-size: 13px; }

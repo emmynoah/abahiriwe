@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 					)
 				);
 			} else {
-				foreach ( array( 'about', 'editorial-standards' => 'editorial', 'creators', 'advertise', 'privacy' ) as $slug => $key ) {
+				foreach ( array( 'about', 'editorial-standards' => 'editorial', 'write' => 'creators', 'advertise', 'privacy' ) as $slug => $key ) {
 					$slug = is_int( $slug ) ? $key : $slug;
 					printf( '<a href="%s">%s</a>', esc_url( ab_page_url( $slug ) ), esc_html( ab_t( $key ) ) );
 				}
