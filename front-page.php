@@ -1,6 +1,7 @@
 <?php
 /**
- * Homepage: top stories slider, community box, topics, latest stories, award, calls to action.
+ * Homepage (news-site layout): left column = top stories slider, topics, latest stories, topic sections;
+ * right = the standard sidebar (ad, then More hero stories). Then the award and calls to action.
  *
  * @package Abahiriwe
  */
@@ -13,7 +14,7 @@ get_header();
 $slides = ab_top_stories( 5 );
 $latest = get_posts(
 	array(
-		'numberposts' => 8,
+		'numberposts' => 6,
 		'exclude'     => $slides ? array( $slides[0]->ID ) : array(),
 	)
 );
@@ -21,11 +22,30 @@ $latest = get_posts(
 $slide_ids = wp_list_pluck( $slides, 'ID' );
 $side      = array_values( array_filter( $latest, function ( $p ) use ( $slide_ids ) { return ! in_array( $p->ID, $slide_ids, true ); } ) );
 $side      = array_slice( count( $side ) >= 2 ? $side : $latest, 0, 2 );
+// Latest grid shows full rows of 3 only (3 or 6 stories), so it never ends on a lonely card.
+if ( count( $latest ) > 3 ) {
+	$latest = array_slice( $latest, 0, (int) ( floor( count( $latest ) / 3 ) * 3 ) );
+}
+// Topic sections under the latest stories (news-site style): topics with at least 3 stories, newest first, one full row each.
+$topic_secs = array();
+foreach ( ab_topics() as $slug => $t ) {
+	$term = get_category_by_slug( $slug );
+	if ( ! $term || ! $term->count ) {
+		continue;
+	}
+	$tp = get_posts( array( 'numberposts' => 3, 'category' => $term->term_id ) );
+	if ( count( $tp ) >= 3 ) {
+		$topic_secs[] = array( 'term' => $term, 'posts' => $tp, 'newest' => strtotime( $tp[0]->post_date_gmt ) );
+	}
+}
+usort( $topic_secs, function ( $a, $b ) { return $b['newest'] - $a['newest']; } );
+$topic_secs = array_slice( $topic_secs, 0, 4 );
 $posts_page = (int) get_option( 'page_for_posts' );
 $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 ?>
 <main id="main" class="ab-wrap">
 	<section class="ab-top">
+		<div class="ab-maincol">
 		<?php if ( $slides ) : ?>
 			<?php $n = count( $slides ); ?>
 			<section class="ab-slider" aria-roledescription="carousel" aria-label="<?php echo esc_attr( ab_t( 'top_stories' ) ); ?>" data-ab-slider>
@@ -36,9 +56,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 							<a class="ab-slide__media" href="<?php echo esc_url( get_permalink( $s ) ); ?>" tabindex="-1" aria-hidden="true"<?php echo ab_crop_style( $s->ID ); ?>>
 								<?php if ( has_post_thumbnail( $s ) ) : ?>
 									<?php $portrait = ab_is_portrait( $s->ID ); ?>
-									<?php if ( $portrait ) : // Tall photo: shown whole on the right, over a blurred copy of itself, so heads are never cut. ?>
-										<?php echo get_the_post_thumbnail( $s, 'medium', array( 'class' => 'ab-slide__blur', 'alt' => '', 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); ?>
-									<?php endif; ?>
 									<?php
 									echo get_the_post_thumbnail(
 										$s,
@@ -95,37 +112,52 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 			</article>
 		<?php endif; ?>
 
+		<nav class="ab-topics" aria-label="<?php echo esc_attr( ab_t( 'topics' ) ); ?>">
+			<a class="is-on" href="<?php echo esc_url( $stories_url ); ?>"><?php echo ab_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'all_stories' ); ?></a>
+			<?php foreach ( ab_topics() as $slug => $t ) : ?>
+				<?php $term = get_category_by_slug( $slug ); ?>
+				<?php if ( $term ) : ?>
+					<a href="<?php echo esc_url( get_category_link( $term ) ); ?>"><?php echo ab_icon( $t[2] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( ab_cat_name( $term ) ); ?></a>
+				<?php endif; ?>
+			<?php endforeach; ?>
+			<a href="<?php echo esc_url( ab_page_url( 'community' ) ); ?>"><?php echo ab_icon( 'people' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'community' ); ?></a>
+		</nav>
+
+		<section class="ab-sec">
+			<div class="ab-sec__head">
+				<h2><?php ab_e( 'latest' ); ?></h2>
+				<a href="<?php echo esc_url( $stories_url ); ?>"><?php ab_e( 'view_all' ); ?> &rarr;</a>
+			</div>
+			<?php if ( $latest ) : ?>
+				<div class="ab-grid ab-grid--col">
+					<?php foreach ( $latest as $p ) : ?>
+						<?php ab_card( $p ); ?>
+					<?php endforeach; ?>
+				</div>
+			<?php else : ?>
+				<div class="ab-empty"><?php ab_e( 'no_stories' ); ?></div>
+			<?php endif; ?>
+		</section>
+
+		<?php foreach ( $topic_secs as $ts ) : ?>
+			<section class="ab-sec">
+				<div class="ab-sec__head">
+					<h2><?php echo esc_html( ab_cat_name( $ts['term'] ) ); ?></h2>
+					<a href="<?php echo esc_url( get_category_link( $ts['term'] ) ); ?>"><?php ab_e( 'view_all' ); ?> &rarr;</a>
+				</div>
+				<div class="ab-grid ab-grid--col">
+					<?php foreach ( $ts['posts'] as $p ) : ?>
+						<?php ab_card( $p ); ?>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endforeach; ?>
+		</div>
+
 		<aside class="ab-side">
 			<?php ab_ad( 'ad-sidebar' ); // Same standard sidebar as story pages: ad on top (house ads for voting, awards...), then stories. ?>
 			<?php get_template_part( 'template-parts/more-stories', null, array( 'posts' => $side ) ); ?>
 		</aside>
-	</section>
-
-	<nav class="ab-topics" aria-label="<?php echo esc_attr( ab_t( 'topics' ) ); ?>">
-		<a class="is-on" href="<?php echo esc_url( $stories_url ); ?>"><?php echo ab_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'all_stories' ); ?></a>
-		<?php foreach ( ab_topics() as $slug => $t ) : ?>
-			<?php $term = get_category_by_slug( $slug ); ?>
-			<?php if ( $term ) : ?>
-				<a href="<?php echo esc_url( get_category_link( $term ) ); ?>"><?php echo ab_icon( $t[2] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( ab_cat_name( $term ) ); ?></a>
-			<?php endif; ?>
-		<?php endforeach; ?>
-		<a href="<?php echo esc_url( ab_page_url( 'community' ) ); ?>"><?php echo ab_icon( 'people' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'community' ); ?></a>
-	</nav>
-
-	<section class="ab-sec">
-		<div class="ab-sec__head">
-			<h2><?php ab_e( 'latest' ); ?></h2>
-			<a href="<?php echo esc_url( $stories_url ); ?>"><?php ab_e( 'view_all' ); ?> &rarr;</a>
-		</div>
-		<?php if ( $latest ) : ?>
-			<div class="ab-grid">
-				<?php foreach ( $latest as $p ) : ?>
-					<?php ab_card( $p ); ?>
-				<?php endforeach; ?>
-			</div>
-		<?php else : ?>
-			<div class="ab-empty"><?php ab_e( 'no_stories' ); ?></div>
-		<?php endif; ?>
 	</section>
 
 	<?php ab_ad( 'ad-home' ); ?>
