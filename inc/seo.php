@@ -11,8 +11,24 @@ defined( 'ABSPATH' ) || exit;
 
 /** The site's one-line description for search results and link previews (EN; no Kinyarwanda version yet). */
 function ab_site_line() {
-	return 'Heroes of Service: role models based in Africa, and how they serve in what they do.';
+	return 'Stories of people based in Africa who serve well in what they do.';
 }
+
+/** The homepage title in search results, browser tabs and link previews (his final wording, 2026-12-12). */
+function ab_home_title() {
+	return "Abahiriwe: Africa's Role Models, Heroes of Service";
+}
+
+/** Homepage <title>; other pages keep WordPress's own titles. Steps aside for SEO plugins like the tags below. */
+add_filter(
+	'pre_get_document_title',
+	function ( $title ) {
+		if ( ! ab_seo_plugin_active() && ( is_front_page() || ( is_home() && ! is_paged() ) ) ) {
+			return ab_home_title();
+		}
+		return $title;
+	}
+);
 
 /** True when an SEO plugin already prints these tags. */
 function ab_seo_plugin_active() {
@@ -34,7 +50,8 @@ add_action(
 		$card  = 'summary';
 
 		if ( is_front_page() || is_home() ) {
-			$url = home_url( '/' );
+			$url   = home_url( '/' );
+			$title = ab_home_title();
 		} elseif ( is_singular() ) {
 			$post  = get_queried_object();
 			$title = get_the_title( $post );
