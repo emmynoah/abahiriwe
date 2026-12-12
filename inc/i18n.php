@@ -61,6 +61,7 @@ function ab_t( $key ) {
 			'featured'         => array( 'Featured story', 'Inkuru yihariye' ),
 			'read_full'        => array( 'Read the full story', 'Soma inkuru yose' ),
 			'watch_film'       => array( 'Watch the film', 'Reba filime' ),
+			'watch_again'      => array( 'Watch again', 'Ongera urebe' ),
 			'join_title'       => array( 'Join the Abahiriwe Community', 'Injira mu muryango w\'Abahiriwe' ),
 			'join_text'        => array( 'Read, share, discuss, vote and celebrate people doing great work. Members can write hero stories too.', 'Soma, sangiza, ganira, tora kandi wishimire abantu bakora neza. Abanyamuryango bashobora no kwandika inkuru z\'intwari.' ),
 			'create_account'   => array( 'Create free account', 'Fungura konti ku buntu' ),
