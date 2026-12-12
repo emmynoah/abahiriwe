@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AB_VERSION', '0.4.0' );
+define( 'AB_VERSION', '0.5.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/icons.php';
@@ -16,6 +16,7 @@ require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/contributors.php';
 require_once __DIR__ . '/inc/story.php';
 require_once __DIR__ . '/inc/country.php';
+require_once __DIR__ . '/inc/gallery.php';
 require_once __DIR__ . '/inc/avatar.php';
 require_once __DIR__ . '/inc/speed.php';
 require_once __DIR__ . '/inc/submit.php';
@@ -177,6 +178,7 @@ function ab_nav_fallback() {
 	$items      = array(
 		'home'      => home_url( '/' ),
 		'stories'   => $posts_page ? get_permalink( $posts_page ) : home_url( '/stories/' ),
+		'galleries' => ab_galleries_url(),
 		'learn'     => ab_page_url( 'learn' ),
 		'community' => ab_page_url( 'community' ),
 		'map'       => ab_page_url( 'map' ),
@@ -188,7 +190,9 @@ function ab_nav_fallback() {
 		if ( 'home' === $key ) {
 			$current = is_front_page();
 		} elseif ( 'stories' === $key ) {
-			$current = is_home() || is_singular( 'post' ) || is_category();
+			$current = ( is_home() || is_singular( 'post' ) ) && ! ab_gallery_type();
+		} elseif ( 'galleries' === $key ) {
+			$current = (bool) ab_gallery_type();
 		} else {
 			$current = is_page( $key );
 		}

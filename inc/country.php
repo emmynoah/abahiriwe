@@ -350,16 +350,25 @@ function ab_flag( $code, $class = 'ab-flag' ) {
 
 /**
  * Country tag: flag + name for each country ("[AU] Australia [RW] Rwanda"), nationality first.
- * $variant: '' (light, on white) or 'dark' (on the slider).
+ * Each flag links to that country's gallery (Heroes in Rwanda...).
+ * $variant: '' (light, on white), 'dark' (on the slider) or 'big' (story page).
+ * $link: false inside another link.
  */
-function ab_country_tag( $post = null, $variant = '' ) {
+function ab_country_tag( $post = null, $variant = '', $link = true ) {
 	$codes = ab_story_countries( $post );
 	if ( ! $codes ) {
 		return '';
 	}
 	$html = '<span class="ab-country' . ( $variant ? ' ab-country--' . esc_attr( $variant ) : '' ) . '">';
-	foreach ( $codes as $i => $code ) {
-		$html .= '<span class="ab-country__item">' . ab_flag( $code ) . '<span>' . esc_html( ab_country_name( $code ) ) . '</span></span>';
+	foreach ( $codes as $code ) {
+		$inner = ab_flag( $code ) . '<span>' . esc_html( ab_country_name( $code ) ) . '</span>';
+		$url   = ( $link && function_exists( 'ab_country_url' ) ) ? ab_country_url( $code ) : '';
+		if ( $url ) {
+			$label = function_exists( 'ab_heroes_in' ) ? ab_heroes_in( $code ) : '';
+			$html .= '<a class="ab-country__item" href="' . esc_url( $url ) . '" title="' . esc_attr( $label ) . '">' . $inner . '</a>';
+		} else {
+			$html .= '<span class="ab-country__item">' . $inner . '</span>';
+		}
 	}
 	return $html . '</span>';
 }

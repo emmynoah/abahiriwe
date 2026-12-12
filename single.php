@@ -88,8 +88,9 @@ while ( have_posts() ) :
 				<?php else : ?>
 					<span class="ab-byline__author"><?php echo get_avatar( get_the_author_meta( 'ID' ), 32, '', '' ); ?><?php ab_e( 'told_by' ); ?> <a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"><strong><?php the_author(); ?></strong></a></span>
 				<?php endif; ?>
-				<?php if ( $hero ) : ?>
-					<span><?php echo esc_html( 'rw' === ab_lang() ? 'Intwari' : 'Hero' ); ?>: <strong><?php echo esc_html( $hero ); ?></strong><?php echo $place ? esc_html( ', ' . $place ) : ''; ?></span>
+				<?php $hero_term = ab_post_hero(); ?>
+				<?php if ( $hero || $hero_term ) : // Hero name links to the hero's gallery (all their stories and films). ?>
+					<span><?php echo esc_html( 'rw' === ab_lang() ? 'Intwari' : 'Hero' ); ?>: <?php if ( $hero_term ) : ?><a href="<?php echo esc_url( get_term_link( $hero_term ) ); ?>" title="<?php echo esc_attr( ab_t( 'hero_gallery' ) ); ?>"><strong><?php echo esc_html( $hero ? $hero : $hero_term->name ); ?></strong></a><?php else : ?><strong><?php echo esc_html( $hero ); ?></strong><?php endif; ?><?php echo $place ? esc_html( ', ' . $place ) : ''; ?></span>
 				<?php endif; ?>
 				<span><?php echo esc_html( get_the_date() ); ?> · <?php echo esc_html( ab_read_minutes() . ' ' . ab_t( 'min_read' ) ); ?> · <?php echo esc_html( 'rw' === $story_lang ? 'Kinyarwanda' : 'English' ); ?>
 				<?php if ( $translation ) : ?>

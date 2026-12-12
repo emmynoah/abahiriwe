@@ -47,6 +47,7 @@ $ab_posts_page = (int) get_option( 'page_for_posts' );
 $ab_explore    = array(
 	'home'      => home_url( '/' ),
 	'stories'   => $ab_posts_page ? get_permalink( $ab_posts_page ) : home_url( '/stories/' ),
+	'galleries' => ab_galleries_url(),
 	'learn'     => ab_page_url( 'learn' ),
 	'community' => ab_page_url( 'community' ),
 	'map'       => ab_page_url( 'map' ),
