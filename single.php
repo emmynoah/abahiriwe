@@ -45,7 +45,7 @@ while ( have_posts() ) :
 			<?php if ( $yt ) : // Featured video: a light click-to-play poster; the YouTube player loads only on click. ?>
 				<?php $poster = has_post_thumbnail() ? get_the_post_thumbnail_url( null, ab_is_portrait( get_the_ID() ) ? 'large' : 'ab-wide' ) : 'https://i.ytimg.com/vi/' . $yt . '/hqdefault.jpg'; ?>
 				<div class="ab-video">
-					<button type="button" class="ab-video__btn" data-ab-yt="<?php echo esc_attr( $yt ); ?>" aria-label="<?php echo esc_attr( ab_t( 'watch_film' ) . ': ' . $title ); ?>">
+					<button type="button" class="ab-video__btn" data-ab-yt="<?php echo esc_attr( $yt ); ?>"<?php $yt_start = ab_youtube_start( get_the_ID() ); echo $yt_start ? ' data-ab-start="' . (int) $yt_start . '"' : ''; ?> aria-label="<?php echo esc_attr( ab_t( 'watch_film' ) . ': ' . $title ); ?>">
 						<img src="<?php echo esc_url( $poster ); ?>" alt="" loading="eager" fetchpriority="high"<?php echo ab_is_portrait( get_the_ID() ) ? ' class="is-portrait"' : ''; ?>>
 						<span class="ab-video__play"><?php echo ab_icon( 'play', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 					</button>

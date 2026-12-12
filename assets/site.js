@@ -49,11 +49,13 @@
 		btn.addEventListener('click', function () {
 			var id = btn.getAttribute('data-ab-yt');
 			if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { return; }
+			// Optional start time (seconds) from the film link, so the film opens on the hero, not on intros.
+			var start = parseInt(btn.getAttribute('data-ab-start') || '0', 10) || 0;
 			var box = btn.parentNode;
 			var end = box.querySelector('.ab-video__end');
 			var f = document.createElement('iframe');
 			// rel=0: suggestions only from the same channel; iv_load_policy=3: no annotations.
-			f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3' + (end ? '&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '');
+			f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3' + (start ? '&start=' + start : '') + (end ? '&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '');
 			f.title = btn.getAttribute('aria-label') || 'Video';
 			f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 			f.allowFullscreen = true;
@@ -77,7 +79,7 @@
 				end.querySelector('[data-ab-replay]').addEventListener('click', function () {
 					end.hidden = true;
 					box.classList.remove('is-ended');
-					player.seekTo(0, true);
+					player.seekTo(start, true);
 					player.playVideo();
 				});
 			});
