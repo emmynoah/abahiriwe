@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="screen-reader-text" href="#main">Skip to content</a>
+<?php ab_ad( 'ad-header' ); // Top banner above the header, like news sites. ?>
 <header class="ab-header" id="ab-header">
 	<div class="ab-wrap ab-header__in">
 		<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
@@ -57,4 +58,3 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</div>
 </header>
-<?php ab_ad( 'ad-header' ); ?>

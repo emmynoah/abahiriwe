@@ -58,17 +58,17 @@ add_action(
 	'widgets_init',
 	function () {
 		$slots = array(
-			'ad-header'  => 'Ad: below the header (728 × 90)',
+			'ad-header'  => 'Ad: top banner above the header (728 × 90, mobile 320 × 100)',
 			'ad-sidebar' => 'Ad: story sidebar (300 × 250)',
-			'ad-story'   => 'Ad: inside stories, after part 3',
-			'ad-home'    => 'Ad: homepage, between sections',
+			'ad-story'   => 'Ad: inside stories, after The Obstacles (728 × 90, mobile 300 × 250)',
+			'ad-home'    => 'Ad: homepage, between sections (970 × 250, mobile 300 × 250)',
 		);
 		foreach ( $slots as $id => $name ) {
 			register_sidebar(
 				array(
 					'id'            => $id,
 					'name'          => $name,
-					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. While empty, our own house ad (Wamenta) shows here if one is booked for this slot.',
+					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. While empty, our own house ad (Wamenta) shows here.',
 					'before_widget' => '<div class="ab-ad__item">',
 					'after_widget'  => '</div><!--/ab-ad__item-->',
 				)

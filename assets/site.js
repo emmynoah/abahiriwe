@@ -110,7 +110,7 @@
 			vids.forEach(function (v) {
 				v.muted = true;
 				io.observe(v);
-				var btn = v.closest('.ab-hadv__media').querySelector('[data-ab-hpause]');
+				var btn = v.closest('.ab-banner').querySelector('[data-ab-hpause]');
 				if (!btn) { return; }
 				btn.hidden = false;
 				btn.addEventListener('click', function () {

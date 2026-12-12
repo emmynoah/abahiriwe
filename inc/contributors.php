@@ -99,7 +99,7 @@ add_action(
 		remove_meta_box( 'dashboard_quick_press', 'dashboard', 'side' );
 		remove_meta_box( 'dashboard_site_health', 'dashboard', 'normal' );
 		remove_meta_box( 'dashboard_activity', 'dashboard', 'normal' );
-		wp_add_dashboard_widget( 'ab_welcome', 'Welcome, Abahiriwe Creator', 'ab_dashboard_welcome' );
+		wp_add_dashboard_widget( 'ab_welcome', 'Welcome, Abahiriwe Contributor', 'ab_dashboard_welcome' );
 	}
 );
 
