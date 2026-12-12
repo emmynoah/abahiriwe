@@ -1,4 +1,4 @@
-/* Abahiriwe: mobile menu, copy link, print-to-PDF, language memory. */
+/* Abahiriwe: mobile menu, copy link, print-to-PDF, language memory, house-ad video. */
 (function () {
 	// Remember EN/RW in the browser too: a cached page cannot set the cookie from the server.
 	var m = /[?&]lang=(en|rw)\b/.exec(location.search);
@@ -83,4 +83,45 @@
 			});
 		});
 	});
+
+	// House-ad videos: muted, nothing downloaded until the ad is on screen, paused when it leaves.
+	// Visitors who ask for less motion or less data only see the still picture.
+	(function () {
+		var vids = document.querySelectorAll('video[data-ab-hvideo]');
+		if (!vids.length || !('IntersectionObserver' in window)) { return; }
+		var conn = navigator.connection || {};
+		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (calm || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) { return; }
+		var labels = window.abSite || {};
+		var start = function () {
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (e) {
+					var v = e.target;
+					if (v.abStopped) { return; }
+					if (e.isIntersecting) {
+						if (!v.src) { v.src = v.getAttribute('data-src'); }
+						var p = v.play();
+						if (p && p.catch) { p.catch(function () {}); }
+					} else if (!v.paused) {
+						v.pause();
+					}
+				});
+			}, { threshold: 0.5 });
+			vids.forEach(function (v) {
+				v.muted = true;
+				io.observe(v);
+				var btn = v.closest('.ab-hadv__media').querySelector('[data-ab-hpause]');
+				if (!btn) { return; }
+				btn.hidden = false;
+				btn.addEventListener('click', function () {
+					v.abStopped = !v.abStopped;
+					if (v.abStopped) { v.pause(); } else { if (!v.src) { v.src = v.getAttribute('data-src'); } v.play(); }
+					btn.classList.toggle('is-paused', v.abStopped);
+					btn.setAttribute('aria-label', v.abStopped ? (labels.playAd || 'Play') : (labels.pauseAd || 'Pause'));
+				});
+			});
+		};
+		// Start only after the page itself has loaded, so the ad never slows down the story.
+		if (document.readyState === 'complete') { start(); } else { window.addEventListener('load', start); }
+	})();
 })();

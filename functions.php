@@ -18,6 +18,7 @@ require_once __DIR__ . '/inc/story.php';
 require_once __DIR__ . '/inc/avatar.php';
 require_once __DIR__ . '/inc/speed.php';
 require_once __DIR__ . '/inc/submit.php';
+require_once __DIR__ . '/inc/ads.php';
 
 add_action(
 	'after_setup_theme',
@@ -45,7 +46,7 @@ add_action(
 	function () {
 		wp_enqueue_style( 'ab-style', get_stylesheet_uri(), array(), AB_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
 		wp_enqueue_script( 'ab-site', get_template_directory_uri() . '/assets/site.js', array(), AB_VERSION . '.' . filemtime( get_template_directory() . '/assets/site.js' ), true );
-		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ) ) );
+		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ), 'pauseAd' => ab_t( 'pause_ad' ), 'playAd' => ab_t( 'play_ad' ) ) );
 		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
 		}
@@ -67,7 +68,7 @@ add_action(
 				array(
 					'id'            => $id,
 					'name'          => $name,
-					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. Leave empty to hide.',
+					'description'   => 'Add a Custom HTML widget with your AdSense or sponsor code. While empty, our own house ad (Wamenta) shows here if one is booked for this slot.',
 					'before_widget' => '<div class="ab-ad__item">',
 					'after_widget'  => '</div><!--/ab-ad__item-->',
 				)
@@ -78,9 +79,22 @@ add_action(
 
 /** Print an ad slot if it has content. */
 function ab_ad( $id ) {
-	if ( ! is_active_sidebar( $id ) ) {
+	$items = is_active_sidebar( $id ) ? ab_ad_items( $id ) : array();
+	if ( ! $items ) {
+		// No AdSense or sponsor ad here yet: show our own house ad (e.g. Wamenta), if one is booked for this slot.
+		$house = ab_house_ad( $id );
+		if ( $house ) {
+			$items = array( $house );
+		}
+	}
+	if ( ! $items ) {
 		return;
 	}
+	echo '<div class="ab-ad ab-ad--' . esc_attr( $id ) . '"><div class="ab-ad__label">' . esc_html( ab_t( 'advertisement' ) ) . '</div>' . implode( '', $items ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/** The real ads (widgets) placed in a slot, without WordPress's default non-ad widgets. */
+function ab_ad_items( $id ) {
 	ob_start();
 	dynamic_sidebar( $id );
 	$html = (string) ob_get_clean();
@@ -97,10 +111,7 @@ function ab_ad( $id ) {
 		}
 		$items[] = $item;
 	}
-	if ( ! $items ) {
-		return;
-	}
-	echo '<div class="ab-ad"><div class="ab-ad__label">' . esc_html( ab_t( 'advertisement' ) ) . '</div>' . implode( '', $items ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	return $items;
 }
 
 /** Topic categories with icon and Kinyarwanda name (draft). */

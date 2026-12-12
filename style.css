@@ -90,6 +90,50 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 /* ---------- Ads ---------- */
 .ab-ad { margin: 20px auto; text-align: center; }
 .ab-ad__label { font-size: 11px; color: var(--ab-muted); text-transform: uppercase; letter-spacing: .5px; }
+.ab-aside .ab-ad, .ab-story .ab-ad { margin: 0; }
+.ab-story .ab-ad--ad-story { margin: 0 0 24px; }
+.ab-ad__item img, .ab-ad__item iframe { max-width: 100%; height: auto; }
+
+/* House ads (our own adverts, e.g. Wamenta): a dark card so it never looks like a story. */
+.ab-hadv { margin-top: 6px; display: grid; background: #141416; color: #FFFFFF; border-radius: var(--ab-radius); overflow: hidden; text-align: left; box-shadow: 0 1px 2px rgba(20, 20, 22, .12); }
+.ab-hadv__media { position: relative; background: #0B0B0C; aspect-ratio: 16 / 9; }
+.ab-hadv__media a { display: block; height: 100%; }
+.ab-hadv__media video, .ab-hadv__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab-hadv__body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; color: #FFFFFF; }
+.ab-hadv__body:hover { color: #FFFFFF; }
+.ab-hadv__body:hover .ab-hadv__cta { background: #E09500; }
+.ab-hadv__brand { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--ab-amber); }
+.ab-hadv__title { font-family: var(--ab-head); font-size: 19px; line-height: 1.25; }
+.ab-hadv__text { font-size: 14px; line-height: 1.5; color: #C9C6D2; }
+.ab-hadv__cta { align-self: flex-start; margin-top: 6px; min-height: 40px; padding: 0 16px; font-size: 14px; }
+.ab-hadv__pause { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); cursor: pointer; padding: 0; }
+.ab-hadv__pause::before, .ab-hadv__pause::after { content: ""; position: absolute; top: 10px; width: 4px; height: 12px; background: #FFFFFF; border-radius: 1px; }
+.ab-hadv__pause::before { left: 11px; }
+.ab-hadv__pause::after { left: 17px; }
+.ab-hadv__pause.is-paused::after { display: none; }
+.ab-hadv__pause.is-paused::before { left: 12px; top: 9px; width: 0; height: 0; background: none; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #FFFFFF; border-radius: 0; }
+.ab-hadv__pause:focus-visible { outline: 2px solid var(--ab-amber); outline-offset: 2px; }
+/* Homepage band and in-story card: picture beside the text. */
+.ab-hadv--wide, .ab-hadv--compact { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.ab-hadv--wide .ab-hadv__body { padding: 28px 32px; }
+.ab-hadv--wide .ab-hadv__title { font-size: 26px; }
+.ab-hadv--wide .ab-hadv__text { font-size: 15px; }
+.ab-hadv--compact { grid-template-columns: 180px minmax(0, 1fr); }
+.ab-hadv--compact .ab-hadv__media img { object-position: 50% 30%; }
+.ab-hadv--compact .ab-hadv__media { height: 100%; aspect-ratio: auto; min-height: 150px; }
+.ab-hadv--compact .ab-hadv__title { font-size: 17px; }
+@media (max-width: 700px) {
+	.ab-hadv--wide { grid-template-columns: 1fr; }
+	.ab-hadv--wide .ab-hadv__body { padding: 18px; }
+	.ab-hadv--wide .ab-hadv__title { font-size: 20px; }
+}
+@media (max-width: 560px) {
+	.ab-hadv--compact { grid-template-columns: 110px minmax(0, 1fr); }
+	.ab-hadv--compact .ab-hadv__text { display: none; }
+	.ab-hadv--compact .ab-hadv__body { padding: 12px 14px; }
+	.ab-hadv--compact .ab-hadv__title { font-size: 15px; }
+	.ab-hadv--compact .ab-hadv__cta { min-height: 34px; font-size: 13px; padding: 0 12px; }
+}
 
 /* ---------- Homepage ---------- */
 .ab-top { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 24px; padding-top: 24px; }
