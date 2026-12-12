@@ -210,6 +210,29 @@ function ab_youtube_id( $post_id ) {
 	return '';
 }
 
+/**
+ * Start time in seconds from a story's film link: t= or start= in the YouTube URL
+ * (e.g. ?t=11s, &t=90, ?t=1m30s, ?start=45, #t=2m). 0 when there is none.
+ */
+function ab_youtube_start( $post_id ) {
+	$url = trim( (string) get_post_meta( $post_id, 'ab_film', true ) );
+	$url = str_replace( '&amp;', '&', $url );
+	if ( ! $url || ! preg_match( '~[?&#](?:t|start)=([0-9hms]+)~i', $url, $m ) ) {
+		return 0;
+	}
+	$v = strtolower( $m[1] );
+	if ( ctype_digit( $v ) ) {
+		return (int) $v;
+	}
+	$secs = 0;
+	if ( preg_match_all( '~(\d+)([hms])~', $v, $parts, PREG_SET_ORDER ) ) {
+		foreach ( $parts as $p ) {
+			$secs += (int) $p[1] * ( 'h' === $p[2] ? 3600 : ( 'm' === $p[2] ? 60 : 1 ) );
+		}
+	}
+	return $secs;
+}
+
 /** True when a story's featured photo is taller than it is wide (a portrait). */
 function ab_is_portrait( $post_id ) {
 	$meta = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
