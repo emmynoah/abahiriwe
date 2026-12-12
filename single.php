@@ -21,6 +21,18 @@ while ( have_posts() ) :
 	$title       = get_the_title();
 	$split       = ab_story_parts( apply_filters( 'the_content', get_the_content() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$posts_page  = (int) get_option( 'page_for_posts' );
+	// More hero stories: same topic first, then the latest. Used by the sidebar and the video end screen.
+	$related = get_posts(
+		array(
+			'numberposts'  => 4,
+			'exclude'      => array( get_the_ID() ),
+			'category__in' => $topic ? array( $topic->term_id ) : array(),
+		)
+	);
+	if ( count( $related ) < 4 ) {
+		$more    = get_posts( array( 'numberposts' => 4 - count( $related ), 'exclude' => array_merge( array( get_the_ID() ), wp_list_pluck( $related, 'ID' ) ) ) );
+		$related = array_merge( $related, $more );
+	}
 	?>
 <main id="main" class="ab-wrap ab-story">
 	<div class="ab-story__main">
@@ -37,6 +49,22 @@ while ( have_posts() ) :
 						<img src="<?php echo esc_url( $poster ); ?>" alt="" loading="eager" fetchpriority="high"<?php echo ab_is_portrait( get_the_ID() ) ? ' class="is-portrait"' : ''; ?>>
 						<span class="ab-video__play"><?php echo ab_icon( 'play', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 					</button>
+					<?php if ( $related ) : // Our own end screen: replay + more Abahiriwe stories, instead of YouTube suggestions. ?>
+						<div class="ab-video__end" hidden>
+							<button type="button" class="ab-video__replay" data-ab-replay><?php echo ab_icon( 'play', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'watch_again' ); ?></button>
+							<p class="ab-video__next"><?php ab_e( 'more_stories' ); ?></p>
+							<div class="ab-video__cards">
+								<?php foreach ( array_slice( $related, 0, 3 ) as $r ) : ?>
+									<a class="ab-video__card" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
+										<?php if ( has_post_thumbnail( $r ) ) : ?>
+											<?php echo get_the_post_thumbnail( $r, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+										<?php endif; ?>
+										<strong><?php echo esc_html( get_the_title( $r ) ); ?></strong>
+									</a>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 			<nav class="ab-crumbs" aria-label="Breadcrumb">
@@ -125,19 +153,6 @@ while ( have_posts() ) :
 
 	<aside class="ab-aside">
 		<?php ab_ad( 'ad-sidebar' ); ?>
-		<?php
-		$related = get_posts(
-			array(
-				'numberposts'  => 4,
-				'exclude'      => array( get_the_ID() ),
-				'category__in' => $topic ? array( $topic->term_id ) : array(),
-			)
-		);
-		if ( count( $related ) < 4 ) {
-			$more    = get_posts( array( 'numberposts' => 4 - count( $related ), 'exclude' => array_merge( array( get_the_ID() ), wp_list_pluck( $related, 'ID' ) ) ) );
-			$related = array_merge( $related, $more );
-		}
-		?>
 		<?php if ( $related ) : ?>
 			<section class="ab-more" aria-label="<?php echo esc_attr( ab_t( 'more_stories' ) ); ?>">
 				<h3><?php ab_e( 'more_stories' ); ?></h3>
