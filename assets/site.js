@@ -45,6 +45,23 @@
 		s.async = true;
 		document.head.appendChild(s);
 	}
+	// Story film: YouTube plays inside our own frame. YouTube's own controls are off (controls=0) and a clear
+	// layer sits over the player, so clicks never open YouTube's title, channel or "More videos" links.
+	// Our bar gives play/pause, seek, sound and full screen. When paused or finished, our own panel
+	// (continue / watch again + more Abahiriwe stories) covers the player instead of YouTube's suggestions.
+	var L = window.abSite || {};
+	var SVG = {
+		play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',
+		pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
+		sound: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+		muted: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+		full: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+	};
+	function fmt(t) {
+		t = Math.max(0, Math.floor(t || 0));
+		var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+		return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+	}
 	document.querySelectorAll('[data-ab-yt]').forEach(function (btn) {
 		btn.addEventListener('click', function () {
 			var id = btn.getAttribute('data-ab-yt');
@@ -52,35 +69,116 @@
 			// Optional start time (seconds) from the film link, so the film opens on the hero, not on intros.
 			var start = parseInt(btn.getAttribute('data-ab-start') || '0', 10) || 0;
 			var box = btn.parentNode;
-			var end = box.querySelector('.ab-video__end');
+			var panel = box.querySelector('.ab-video__end');
 			var f = document.createElement('iframe');
-			// rel=0: suggestions only from the same channel; iv_load_policy=3: no annotations.
-			f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3' + (start ? '&start=' + start : '') + (end ? '&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '');
+			// controls=0: our own controls; rel=0: no other channels' suggestions; iv_load_policy=3: no annotations; fs=0: our full screen keeps our layers.
+			f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (start ? '&start=' + start : '');
 			f.title = btn.getAttribute('aria-label') || 'Video';
-			f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-			f.allowFullscreen = true;
+			f.allow = 'autoplay; encrypted-media; picture-in-picture';
 			box.replaceChild(f, btn);
-			if (!end) { return; }
+			box.classList.add('is-on');
+
+			var shield = document.createElement('div');
+			shield.className = 'ab-video__shield';
+			var bar = document.createElement('div');
+			bar.className = 'ab-video__bar';
+			bar.innerHTML = '<button type="button" class="ab-video__ctl" data-v="play" aria-label="' + (L.vPause || 'Pause') + '">' + SVG.pause + '</button>' +
+				'<span class="ab-video__time">0:00</span>' +
+				'<input type="range" class="ab-video__seek" min="0" max="1000" value="0" step="1" aria-label="' + (L.vSeek || 'Video position') + '">' +
+				'<span class="ab-video__time ab-video__dur">0:00</span>' +
+				'<button type="button" class="ab-video__ctl" data-v="mute" aria-label="' + (L.vMute || 'Mute') + '">' + SVG.sound + '</button>' +
+				((box.requestFullscreen || box.webkitRequestFullscreen) ? '<button type="button" class="ab-video__ctl" data-v="full" aria-label="' + (L.vFull || 'Full screen') + '">' + SVG.full + '</button>' : '');
+			box.insertBefore(shield, panel || null);
+			box.insertBefore(bar, panel || null);
+			var playBtn = bar.querySelector('[data-v="play"]');
+			var muteBtn = bar.querySelector('[data-v="mute"]');
+			var fullBtn = bar.querySelector('[data-v="full"]');
+			var seek = bar.querySelector('.ab-video__seek');
+			var now = bar.querySelector('.ab-video__time');
+			var dur = bar.querySelector('.ab-video__dur');
+			var replay = panel && panel.querySelector('[data-ab-replay]');
+			var replayHtml = replay ? replay.innerHTML : '';
+			var mode = '';
+			var seeking = false;
+			var player = null;
+
+			function showPanel(m) {
+				mode = m;
+				if (!panel) { return; }
+				if (replay) {
+					replay.innerHTML = m === 'ended' ? replayHtml : SVG.play + '<span>' + (L.vContinue || 'Continue watching') + '</span>';
+				}
+				panel.hidden = !m;
+				box.classList.toggle('is-ended', !!m);
+				box.classList.toggle('is-paused', m === 'paused');
+				box.classList.toggle('is-finished', m === 'ended');
+			}
+			function setPlaying(on) {
+				playBtn.innerHTML = on ? SVG.pause : SVG.play;
+				playBtn.setAttribute('aria-label', on ? (L.vPause || 'Pause') : (L.vPlay || 'Play'));
+				box.classList.toggle('is-playing', on);
+			}
+			function toggle() {
+				if (!player || !player.getPlayerState) { return; }
+				if (player.getPlayerState() === 1) { player.pauseVideo(); } else { showPanel(''); player.playVideo(); }
+			}
+			shield.addEventListener('click', toggle);
+			playBtn.addEventListener('click', toggle);
+			muteBtn.addEventListener('click', function () {
+				if (!player) { return; }
+				if (player.isMuted()) { player.unMute(); } else { player.mute(); }
+				var m = !player.isMuted();
+				muteBtn.innerHTML = m ? SVG.muted : SVG.sound;
+				muteBtn.setAttribute('aria-label', m ? (L.vUnmute || 'Sound on') : (L.vMute || 'Mute'));
+			});
+			if (fullBtn) {
+				fullBtn.addEventListener('click', function () {
+					var fs = document.fullscreenElement || document.webkitFullscreenElement;
+					if (fs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+					(box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+				});
+			}
+			seek.addEventListener('input', function () { seeking = true; if (player && player.getDuration) { now.textContent = fmt(player.getDuration() * seek.value / 1000); } });
+			seek.addEventListener('change', function () {
+				seeking = false;
+				if (player && player.getDuration) { player.seekTo(player.getDuration() * seek.value / 1000, true); }
+			});
+			// Keyboard: space/k play-pause, arrows skip 5 s, while focus is inside the film.
+			box.addEventListener('keydown', function (e) {
+				if (!player || e.target === seek) { return; }
+				if (e.key === ' ' || e.key === 'k') { if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') { return; } e.preventDefault(); toggle(); }
+				if (e.key === 'ArrowRight') { player.seekTo(player.getCurrentTime() + 5, true); }
+				if (e.key === 'ArrowLeft') { player.seekTo(Math.max(0, player.getCurrentTime() - 5), true); }
+			});
+			if (replay) {
+				replay.addEventListener('click', function () {
+					if (!player) { return; }
+					if (mode === 'ended') { player.seekTo(start, true); }
+					showPanel('');
+					player.playVideo();
+				});
+			}
+			setInterval(function () {
+				if (!player || !player.getDuration || seeking) { return; }
+				var d = player.getDuration() || 0, t = player.getCurrentTime() || 0;
+				now.textContent = fmt(t);
+				dur.textContent = fmt(d);
+				seek.value = d ? Math.round(t / d * 1000) : 0;
+			}, 500);
+
 			withYT(function () {
-				var player = new YT.Player(f, {
+				player = new YT.Player(f, {
 					events: {
 						onStateChange: function (e) {
-							if (e.data === 0) { // ended
+							if (e.data === 1) { setPlaying(true); showPanel(''); }
+							else if (e.data === 2) { setPlaying(false); showPanel('paused'); }
+							else if (e.data === 0) {
+								setPlaying(false);
 								if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen(); }
-								end.hidden = false;
-								box.classList.add('is-ended');
-							} else if (e.data === 1) { // playing
-								end.hidden = true;
-								box.classList.remove('is-ended');
+								showPanel('ended');
 							}
 						}
 					}
-				});
-				end.querySelector('[data-ab-replay]').addEventListener('click', function () {
-					end.hidden = true;
-					box.classList.remove('is-ended');
-					player.seekTo(start, true);
-					player.playVideo();
 				});
 			});
 		});

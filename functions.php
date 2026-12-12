@@ -47,7 +47,7 @@ add_action(
 	function () {
 		wp_enqueue_style( 'ab-style', get_stylesheet_uri(), array(), AB_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
 		wp_enqueue_script( 'ab-site', get_template_directory_uri() . '/assets/site.js', array(), AB_VERSION . '.' . filemtime( get_template_directory() . '/assets/site.js' ), true );
-		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ), 'pauseAd' => ab_t( 'pause_ad' ), 'playAd' => ab_t( 'play_ad' ) ) );
+		wp_localize_script( 'ab-site', 'abSite', array( 'copied' => ab_t( 'copied' ), 'pauseAd' => ab_t( 'pause_ad' ), 'playAd' => ab_t( 'play_ad' ), 'vPlay' => ab_t( 'v_play' ), 'vPause' => ab_t( 'v_pause' ), 'vMute' => ab_t( 'v_mute' ), 'vUnmute' => ab_t( 'v_unmute' ), 'vFull' => ab_t( 'v_full' ), 'vSeek' => ab_t( 'v_seek' ), 'vContinue' => ab_t( 'v_continue' ), 'watchAgain' => ab_t( 'watch_again' ) ) );
 		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
 		}
