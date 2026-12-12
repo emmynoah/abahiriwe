@@ -2,12 +2,15 @@
 /**
  * House ads: our own adverts (Teebah products such as Wamenta) that fill an ad
  * slot while it has no AdSense or sponsor widget. As soon as a real ad is added
- * to a slot under Appearance > Widgets, it takes the slot and the house ad stops
- * showing there.
+ * to a slot under Appearance > Widgets, it takes the slot over.
  *
- * Video ads stay light: muted, no sound ever, nothing downloaded until the ad
- * scrolls into view (preload="none"), paused when it leaves the screen, and not
- * played at all for visitors who ask for reduced motion or data saving.
+ * Every ad is a plain banner at a standard size (IAB), like on news sites: the
+ * advertiser's own picture or video and nothing styled by Abahiriwe, so readers
+ * can always tell an ad from our stories.
+ *
+ * Video banners are muted, never have sound, download nothing until they are on
+ * screen (preload="none"), pause when they leave it, and are not played at all
+ * for visitors who ask for reduced motion or data saving.
  *
  * @package Abahiriwe
  */
@@ -15,37 +18,64 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The house ads. Add a new advertiser by adding an entry here (or through the
- * ab_house_ads filter). 'slots' maps each ad slot to a layout:
- *   video   = video card (sidebar)
- *   wide    = video beside the text (homepage band)
- *   compact = poster image beside the text, no video (inside stories)
+ * The house ads. For each slot, 'desktop' and 'mobile' (screens under 760px)
+ * give a creative in assets/ads: [ file, width, height ]. A file ending in .mp4
+ * is a video banner; its poster is the same name in .webp.
  */
 function ab_house_ads() {
-	$base = get_template_directory_uri() . '/assets/ads/';
-	$ads  = array(
+	$ads = array(
 		'wamenta' => array(
-			'brand'    => 'Wamenta',
-			'url'      => 'https://wamenta.com/',
-			'video'    => $base . 'wamenta.mp4',
-			'poster'   => $base . 'wamenta-poster.webp',
-			'poster_w' => 854,
-			'poster_h' => 480,
-			// Still picture for the small in-story card (no video there).
-			'card'     => $base . 'wamenta-card.webp',
-			'card_w'   => 330,
-			'card_h'   => 400,
-			'title'    => array( 'Turn what you know into what pays you.', 'Hindura ibyo uzi bikwinjirize amafaranga.' ),
-			'text'     => array( 'Create posts, books and courses in your own voice, then build and run your business with your team.', 'Kora inyandiko, ibitabo n\'amasomo mu ijwi ryawe, hanyuma wubake kandi uyobore ubucuruzi bwawe n\'ikipe yawe.' ),
-			'cta'      => array( 'Start free on Wamenta', 'Tangira ku buntu kuri Wamenta' ),
-			'slots'    => array(
-				'ad-sidebar' => 'video',
-				'ad-home'    => 'wide',
-				'ad-story'   => 'compact',
+			'brand' => 'Wamenta',
+			'url'   => 'https://wamenta.com/',
+			'slots' => array(
+				'ad-header'  => array(
+					'desktop' => array( 'wamenta-728x90.webp', 728, 90 ),
+					'mobile'  => array( 'wamenta-320x100.webp', 320, 100 ),
+				),
+				'ad-home'    => array(
+					'desktop' => array( 'wamenta-970x250.mp4', 970, 250 ),
+					'mobile'  => array( 'wamenta-300x250.mp4', 300, 250 ),
+				),
+				'ad-sidebar' => array(
+					'desktop' => array( 'wamenta-300x250.mp4', 300, 250 ),
+				),
+				'ad-story'   => array(
+					'desktop' => array( 'wamenta-728x90.webp', 728, 90 ),
+					'mobile'  => array( 'wamenta-300x250.webp', 300, 250 ),
+				),
 			),
 		),
 	);
 	return apply_filters( 'ab_house_ads', $ads );
+}
+
+/** One creative (image or muted video), as a link to the advertiser. */
+function ab_house_creative( $c, $url, $brand, $class ) {
+	$base = get_template_directory_uri() . '/assets/ads/';
+	list( $file, $w, $h ) = $c;
+	$pause = '';
+	if ( '.mp4' === substr( $file, -4 ) ) {
+		$media = sprintf(
+			'<video muted loop playsinline preload="none" disablepictureinpicture poster="%s" width="%d" height="%d" data-ab-hvideo data-src="%s"></video>',
+			esc_url( $base . substr( $file, 0, -4 ) . '.webp' ),
+			(int) $w,
+			(int) $h,
+			esc_url( $base . $file )
+		);
+		// A moving ad longer than 5 seconds needs a way to stop it (WCAG 2.2.2). Kept outside the link.
+		$pause = sprintf( '<button type="button" class="ab-banner__pause" data-ab-hpause hidden aria-label="%s"></button>', esc_attr( ab_t( 'pause_ad' ) ) );
+	} else {
+		$media = sprintf( '<img src="%s" width="%d" height="%d" alt="" loading="lazy" decoding="async">', esc_url( $base . $file ), (int) $w, (int) $h );
+	}
+	return sprintf(
+		'<div class="ab-banner %s" style="max-width:%dpx"><a href="%s" target="_blank" rel="sponsored noopener" aria-label="%s">%s</a>%s</div>',
+		esc_attr( $class ),
+		(int) $w,
+		esc_url( $url ),
+		esc_attr( $brand ),
+		$media,
+		$pause
+	);
 }
 
 /** HTML of the house ad for a slot, or '' if none is booked there. */
@@ -54,9 +84,8 @@ function ab_house_ad( $slot ) {
 		if ( empty( $ad['slots'][ $slot ] ) ) {
 			continue;
 		}
-		$layout = $ad['slots'][ $slot ];
-		$i      = 'rw' === ab_lang() ? 1 : 0;
-		$url    = add_query_arg(
+		$s   = $ad['slots'][ $slot ];
+		$url = add_query_arg(
 			array(
 				'utm_source'   => 'abahiriwe',
 				'utm_medium'   => 'house_ad',
@@ -65,44 +94,10 @@ function ab_house_ad( $slot ) {
 			),
 			$ad['url']
 		);
-		$href  = esc_url( $url );
-		$pause = '';
-		if ( 'compact' === $layout || empty( $ad['video'] ) ) {
-			$media = sprintf(
-				'<img src="%s" width="%d" height="%d" alt="" loading="lazy" decoding="async">',
-				esc_url( empty( $ad['card'] ) ? $ad['poster'] : $ad['card'] ),
-				(int) ( empty( $ad['card'] ) ? $ad['poster_w'] : $ad['card_w'] ),
-				(int) ( empty( $ad['card'] ) ? $ad['poster_h'] : $ad['card_h'] )
-			);
-		} else {
-			$media = sprintf(
-				'<video muted loop playsinline preload="none" disablepictureinpicture poster="%s" width="%d" height="%d" data-ab-hvideo data-src="%s"></video>',
-				esc_url( $ad['poster'] ),
-				(int) $ad['poster_w'],
-				(int) $ad['poster_h'],
-				esc_url( $ad['video'] )
-			);
-			// A moving ad longer than 5 seconds needs a way to stop it (WCAG 2.2.2).
-			$pause = sprintf( '<button type="button" class="ab-hadv__pause" data-ab-hpause hidden aria-label="%s"></button>', esc_attr( ab_t( 'pause_ad' ) ) );
+		if ( empty( $s['mobile'] ) ) {
+			return ab_house_creative( $s['desktop'], $url, $ad['brand'], 'is-all' );
 		}
-
-		return sprintf(
-			'<div class="ab-hadv ab-hadv--%1$s ab-hadv--%2$s">'
-			// The picture is a second link to the same place, hidden from screen readers and the Tab key.
-			. '<div class="ab-hadv__media"><a href="%3$s" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">%4$s</a>%5$s</div>'
-			. '<a class="ab-hadv__body" href="%3$s" target="_blank" rel="sponsored noopener">'
-			. '<span class="ab-hadv__brand">%6$s</span><strong class="ab-hadv__title">%7$s</strong><span class="ab-hadv__text">%8$s</span>'
-			. '<span class="ab-btn ab-btn--amber ab-hadv__cta">%9$s</span></a></div>',
-			esc_attr( $layout ),
-			esc_attr( $key ),
-			$href,
-			$media,
-			$pause,
-			esc_html( $ad['brand'] ),
-			esc_html( $ad['title'][ $i ] ),
-			esc_html( $ad['text'][ $i ] ),
-			esc_html( $ad['cta'][ $i ] ) . ' &rarr;'
-		);
+		return ab_house_creative( $s['desktop'], $url, $ad['brand'], 'is-desktop' ) . ab_house_creative( $s['mobile'], $url, $ad['brand'], 'is-mobile' );
 	}
 	return '';
 }
