@@ -110,6 +110,7 @@ add_action(
 /** Render the hero details box. */
 function ab_story_box( $post ) {
 	wp_nonce_field( 'ab_story', 'ab_story_nonce' );
+	do_action( 'ab_story_box_top', $post );
 	echo '<table class="form-table" role="presentation"><tbody>';
 	foreach ( ab_story_fields() as $key => $f ) {
 		$val = get_post_meta( $post->ID, $key, true );

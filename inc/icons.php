@@ -69,6 +69,8 @@ function ab_icon( $name, $size = 24 ) {
 		'menu'      => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'map'       => '<path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/>',
+		'clock'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'camera'    => '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return '';

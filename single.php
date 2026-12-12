@@ -81,7 +81,12 @@ while ( have_posts() ) :
 				<p class="ab-dek"><?php echo esc_html( get_the_excerpt() ); ?></p>
 			<?php endif; ?>
 			<div class="ab-byline">
-				<span class="ab-byline__author"><?php echo get_avatar( get_the_author_meta( 'ID' ), 32, '', '' ); ?><?php ab_e( 'told_by' ); ?> <a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"><strong><?php the_author(); ?></strong></a></span>
+				<?php $teller = ab_story_teller(); ?>
+				<?php if ( $teller ) : ?>
+					<span class="ab-byline__author"><span class="ab-byline__initial" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $teller, 0, 1 ) ) ); ?></span><?php ab_e( 'told_by' ); ?> <strong><?php echo esc_html( $teller ); ?></strong></span>
+				<?php else : ?>
+					<span class="ab-byline__author"><?php echo get_avatar( get_the_author_meta( 'ID' ), 32, '', '' ); ?><?php ab_e( 'told_by' ); ?> <a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"><strong><?php the_author(); ?></strong></a></span>
+				<?php endif; ?>
 				<?php if ( $hero ) : ?>
 					<span><?php echo esc_html( 'rw' === ab_lang() ? 'Intwari' : 'Hero' ); ?>: <strong><?php echo esc_html( $hero ); ?></strong><?php echo $place ? esc_html( ', ' . $place ) : ''; ?></span>
 				<?php endif; ?>

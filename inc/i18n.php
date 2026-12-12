@@ -86,7 +86,7 @@ function ab_t( $key ) {
 			'award_hero_s'     => array( 'The service provider', 'Utanga serivisi' ),
 			'award_cta'        => array( 'About the award', 'Ibyerekeye igihembo' ),
 			'know_someone'     => array( 'Know someone who serves well?', 'Hari uwo uzi utanga serivisi neza?' ),
-			'know_text'        => array( 'Tell their story. Create a free account, write it in English or Kinyarwanda, add photos, and our editors will review it before it goes live.', 'Andika inkuru ye. Fungura konti ku buntu, uyandike mu Cyongereza cyangwa mu Kinyarwanda, ushyiremo amafoto, abanditsi bacu bazayisuzuma mbere y\'uko isohoka.' ),
+			'know_text'        => array( 'Tell their story in about 5 minutes. No account needed: answer a few short questions in English or Kinyarwanda, add a photo, and our editors will review it with you before it goes live.', 'Bara inkuru ye mu minota nka 5. Ntukeneye konti: subiza ibibazo bike mu Cyongereza cyangwa mu Kinyarwanda, wongeremo ifoto, abanditsi bacu bazayisuzumana nawe mbere y\'uko isohoka.' ),
 			'write_story'      => array( 'Write a hero story', 'Andika inkuru y\'intwari' ),
 			'become_creator'   => array( 'Become an Abahiriwe Creator', 'Ba Umuhanzi w\'Abahiriwe' ),
 			'creator_text'     => array( 'Write, photograph or film hero stories. Creators are credited on every story and can win the Heroes Award.', 'Andika, fotora cyangwa ufate amashusho y\'inkuru z\'intwari. Abahanzi bashimirwa kuri buri nkuru kandi bashobora gutsindira igihembo.' ),
