@@ -76,6 +76,7 @@ while ( have_posts() ) :
 					<span>&raquo;</span><?php echo esc_html( $place ); ?>
 				<?php endif; ?>
 			</nav>
+			<?php echo ab_country_tag( null, 'big' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<h1><?php the_title(); ?></h1>
 			<?php if ( has_excerpt() ) : ?>
 				<p class="ab-dek"><?php echo esc_html( get_the_excerpt() ); ?></p>

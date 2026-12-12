@@ -24,6 +24,7 @@ $film  = get_post_meta( $p->ID, 'ab_film', true );
 	</div>
 	<h3><?php echo esc_html( get_the_title( $p ) ); ?></h3>
 	<span class="ab-meta">
+		<?php echo ab_country_tag( $p ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<?php if ( $topic ) : ?>
 			<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $topic ) ); ?></span>
 		<?php endif; ?>

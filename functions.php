@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/brand.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/contributors.php';
 require_once __DIR__ . '/inc/story.php';
+require_once __DIR__ . '/inc/country.php';
 require_once __DIR__ . '/inc/avatar.php';
 require_once __DIR__ . '/inc/speed.php';
 require_once __DIR__ . '/inc/submit.php';

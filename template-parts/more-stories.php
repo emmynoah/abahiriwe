@@ -21,9 +21,12 @@ $more_posts = isset( $args['posts'] ) ? (array) $args['posts'] : array();
 						<?php echo ab_is_portrait( $r->ID ) ? get_the_post_thumbnail( $r, 'medium_large', array( 'loading' => 'lazy', 'alt' => '', 'class' => 'is-portrait' ) ) : get_the_post_thumbnail( $r, 'ab-card', array( 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</span>
 				<?php endif; ?>
-				<?php if ( $rtopic ) : ?>
-					<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $rtopic ) ); ?></span>
-				<?php endif; ?>
+				<span class="ab-meta">
+					<?php echo ab_country_tag( $r ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php if ( $rtopic ) : ?>
+						<span class="ab-kicker"><?php echo esc_html( ab_cat_name( $rtopic ) ); ?></span>
+					<?php endif; ?>
+				</span>
 				<strong class="ab-more__title"><?php echo esc_html( get_the_title( $r ) ); ?></strong>
 			</a>
 		<?php endforeach; ?>

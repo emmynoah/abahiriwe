@@ -93,6 +93,8 @@ function ab_story_fields() {
 	return array(
 		'ab_hero'        => array( 'Hero (name and role)', 'e.g. Nurse Aline, medical ward. Only with the hero\'s consent.' ),
 		'ab_place'       => array( 'Place', 'e.g. Huye district' ),
+		'ab_country'     => array( 'Nationality (flag)', 'The hero\'s nationality. Its flag and name show on cards, the slider and the story page. Leave empty only if the hero might not want it shown.' ),
+		'ab_serves_in'   => array( 'Country where the hero serves (second flag)', 'Only when it differs from the nationality, e.g. an Australian chef in Rwanda: Nationality Australia, serves in Rwanda.' ),
 		'ab_film'        => array( 'Film link (optional)', 'A YouTube link plays at the top of the story. Facebook or Instagram links show a Watch film button.' ),
 		'ab_lang'        => array( 'Story language', '' ),
 		'ab_translation' => array( 'Link to the same story in the other language (optional)', '' ),
@@ -119,6 +121,12 @@ function ab_story_box( $post ) {
 			echo '<select id="ab_lang" name="ab_lang">';
 			foreach ( array( 'en' => 'English', 'rw' => 'Kinyarwanda' ) as $k => $label ) {
 				printf( '<option value="%s"%s>%s</option>', esc_attr( $k ), selected( $val ? $val : 'en', $k, false ), esc_html( $label ) );
+			}
+			echo '</select>';
+		} elseif ( 'ab_country' === $key || 'ab_serves_in' === $key ) {
+			printf( '<select id="%1$s" name="%1$s"><option value="">(none)</option>', esc_attr( $key ) );
+			foreach ( ab_country_names() as $code => $label ) {
+				printf( '<option value="%s"%s>%s</option>', esc_attr( $code ), selected( $val, $code, false ), esc_html( $label ) );
 			}
 			echo '</select>';
 		} elseif ( 'ab_consent' === $key ) {
@@ -155,6 +163,8 @@ add_action(
 				$val = 'rw' === $raw ? 'rw' : 'en';
 			} elseif ( 'ab_consent' === $key ) {
 				$val = $raw ? '1' : '';
+			} elseif ( 'ab_country' === $key || 'ab_serves_in' === $key ) {
+				$val = ab_clean_country( $raw );
 			} else {
 				$val = sanitize_text_field( $raw );
 			}
