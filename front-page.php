@@ -203,7 +203,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		'book'   => '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
 		'video'  => '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
 		'people' => '<circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0z"/><path d="M1.5 19a4 4 0 0 1 5-3.8M22.5 19a4 4 0 0 0-5-3.8"/>',
-		'camera' => '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
 		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 	);
 	$ab_svg = function ( $name, $size = 24 ) use ( $ab_ico ) {
@@ -228,7 +227,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 	<section class="ab-take">
 		<div class="ab-take__card ab-take__card--purple">
 			<img class="ab-take__img" src="<?php echo esc_url( $ab_img . 'kili.jpg' ); ?>" width="1258" height="360" alt="" loading="lazy" decoding="async">
-			<div class="ab-take__icon"><span class="ab-take__star">&#9733;</span><?php echo $ab_svg( 'people', 76 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+			<div class="ab-take__icon"><span class="ab-take__num">01</span></div>
 			<div class="ab-take__body">
 				<span class="ab-take__pill"><?php ab_e( 'take_part' ); ?> &middot; 01</span>
 				<h2><?php ab_e( 'know_someone' ); ?></h2>
@@ -238,7 +237,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</div>
 		<div class="ab-take__card ab-take__card--gold">
 			<img class="ab-take__img" src="<?php echo esc_url( $ab_img . 'camera.jpg' ); ?>" width="1018" height="352" alt="" loading="lazy" decoding="async">
-			<div class="ab-take__icon"><?php echo $ab_svg( 'camera', 72 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+			<div class="ab-take__icon"><span class="ab-take__num">02</span></div>
 			<div class="ab-take__body">
 				<span class="ab-take__pill"><?php ab_e( 'take_part' ); ?> &middot; 02</span>
 				<h2><?php ab_e( 'become_creator' ); ?></h2>

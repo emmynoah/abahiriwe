@@ -321,7 +321,8 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-take__card { position: relative; overflow: hidden; border-radius: var(--ab-radius); display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; min-height: 196px; }
 .ab-take__img { position: absolute; right: 0; top: 0; height: 100%; width: 62%; object-fit: cover; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
 .ab-take__icon { position: relative; align-self: stretch; display: flex; align-items: center; justify-content: center; margin: 22px 0; border-right: 2px solid currentColor; }
-.ab-take__star { position: absolute; top: calc(50% - 60px); left: 50%; transform: translateX(-50%); color: #F9B208; font-size: 30px; line-height: 1; }
+.ab-take__num { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 84px; line-height: 1; letter-spacing: -2px; }
+.ab-take__card--purple .ab-take__num { color: #F9B208; }
 .ab-take__body { position: relative; padding: 22px 32px 24px; max-width: 700px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ab-take__pill { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; border: 2px solid currentColor; border-radius: 999px; padding: 2px 12px; }
 .ab-take__card h2 { margin: 0; font-size: 32px; line-height: 1.15; }
