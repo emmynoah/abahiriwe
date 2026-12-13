@@ -51,9 +51,9 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 			<div class="ab-account">
 				<?php if ( is_user_logged_in() ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'edit.php?author=' . get_current_user_id() ) ); ?>" title="<?php echo esc_attr( ab_t( 'my_stories' ) ); ?>"><?php echo get_avatar( get_current_user_id(), 36, '', '' ); ?></a>
+					<a href="<?php echo esc_url( ab_page_url( 'community' ) ); ?>" title="<?php echo esc_attr( ab_ct( 'title' ) ); ?>"><?php echo ab_comm_avatar( get_current_user_id(), 36 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 				<?php else : ?>
-					<a class="ab-tool" href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>" title="<?php echo esc_attr( ab_t( 'sign_in' ) ); ?>"><?php echo ab_icon( 'user', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ab-tool__label"><?php ab_e( 'sign_in' ); ?></span></a>
+					<a class="ab-tool" href="<?php echo esc_url( ab_account_url( 'in' ) . '#join' ); ?>" title="<?php echo esc_attr( ab_t( 'sign_in' ) ); ?>"><?php echo ab_icon( 'user', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ab-tool__label"><?php ab_e( 'sign_in' ); ?></span></a>
 				<?php endif; ?>
 			</div>
 		</div>
