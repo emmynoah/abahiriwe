@@ -13,6 +13,22 @@
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		});
 	}
+	// Search icon in the header opens the search field.
+	var sBtn = document.querySelector('.ab-search-toggle');
+	if (header && sBtn) {
+		sBtn.addEventListener('click', function () {
+			var open = header.classList.toggle('is-search');
+			sBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (open) { var q = document.getElementById('ab-q'); if (q) { q.focus(); } }
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && header.classList.contains('is-search')) {
+				header.classList.remove('is-search');
+				sBtn.setAttribute('aria-expanded', 'false');
+				sBtn.focus();
+			}
+		});
+	}
 	document.querySelectorAll('[data-ab-copy]').forEach(function (btn) {
 		btn.addEventListener('click', function (e) {
 			e.preventDefault();
@@ -135,6 +151,7 @@
 	if (!root) { return; }
 	var slides = root.querySelectorAll('.ab-slide');
 	var tabs = root.querySelectorAll('.ab-slider__tab');
+	var dots = root.querySelectorAll('.ab-hero__dot');
 	var n = slides.length;
 	if (n < 2) { return; }
 	var pauseBtn = root.querySelector('[data-ab-pause]');
@@ -159,6 +176,9 @@
 			t.setAttribute('aria-selected', j === i ? 'true' : 'false');
 			t.tabIndex = j === i ? 0 : -1;
 		});
+		dots.forEach(function (d, j) {
+			if (j === i) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+		});
 		// Warm up the next photo so it is ready before it slides in.
 		var next = slides[(i + 1) % n].querySelector('img[loading="lazy"]');
 		if (next) { next.loading = 'eager'; }
@@ -175,6 +195,7 @@
 	root.querySelector('[data-ab-prev]').addEventListener('click', function () { show(i - 1, true); });
 	root.querySelector('[data-ab-next]').addEventListener('click', function () { show(i + 1, true); });
 	if (pauseBtn) { pauseBtn.addEventListener('click', function () { setPaused(!paused); }); }
+	dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j, true); }); });
 	tabs.forEach(function (t, j) {
 		t.addEventListener('click', function () { show(j, true); });
 		t.addEventListener('keydown', function (e) {

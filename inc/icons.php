@@ -37,9 +37,10 @@ function ab_logo_svg( $variant = 'color' ) {
  */
 function ab_logo_img( $variant = 'color' ) {
 	$white = ( 'white' === $variant );
+	$file  = $white ? 'logo-white.png' : ( 'black' === $variant ? 'logo-black.png' : 'logo.png' );
 	return sprintf(
 		'<img class="ab-logo__img" src="%s" width="%d" height="160" alt="%s">',
-		esc_url( get_template_directory_uri() . '/assets/brand/' . ( $white ? 'logo-white.png' : 'logo.png' ) . '?v=' . AB_VERSION ),
+		esc_url( get_template_directory_uri() . '/assets/brand/' . $file . '?v=' . AB_VERSION ),
 		$white ? 558 : 575,
 		esc_attr__( 'Abahiriwe, The Heroes of Service', 'abahiriwe' )
 	);
@@ -73,6 +74,8 @@ function ab_icon( $name, $size = 24 ) {
 		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'map'       => '<path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/>',
 		'clock'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'user'      => '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.6a6.6 6.6 0 0111.6 0"/>',
+		'heart-pulse' => '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0112 7.3a4.2 4.2 0 017.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M4.5 12h4l1.5-3 2.5 5 1.5-2h5.5"/>',
 		'camera'    => '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {

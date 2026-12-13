@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 <header class="ab-header" id="ab-header">
 	<div class="ab-wrap ab-header__in">
 		<a class="ab-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<?php echo ab_logo_img(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php echo ab_logo_img( 'black' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</a>
 		<button class="ab-menu-toggle" type="button" aria-controls="ab-header" aria-expanded="false" aria-label="<?php echo esc_attr( ab_t( 'menu' ) ); ?>"><?php echo ab_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		<nav class="ab-nav" aria-label="Main">
@@ -39,7 +39,8 @@ defined( 'ABSPATH' ) || exit;
 			?>
 		</nav>
 		<div class="ab-tools">
-			<form class="ab-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<button class="ab-tool ab-search-toggle" type="button" aria-controls="ab-search" aria-expanded="false" aria-label="<?php echo esc_attr( ab_t( 'search' ) ); ?>"><?php echo ab_icon( 'search', 26 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			<form class="ab-search" id="ab-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="screen-reader-text" for="ab-q"><?php ab_e( 'search' ); ?></label>
 				<?php echo ab_icon( 'search', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<input id="ab-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( ab_t( 'search_ph' ) ); ?>">
@@ -52,7 +53,7 @@ defined( 'ABSPATH' ) || exit;
 				<?php if ( is_user_logged_in() ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'edit.php?author=' . get_current_user_id() ) ); ?>" title="<?php echo esc_attr( ab_t( 'my_stories' ) ); ?>"><?php echo get_avatar( get_current_user_id(), 36, '', '' ); ?></a>
 				<?php else : ?>
-					<a href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>"><?php ab_e( 'sign_in' ); ?></a>
+					<a class="ab-tool" href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>" title="<?php echo esc_attr( ab_t( 'sign_in' ) ); ?>"><?php echo ab_icon( 'user', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ab-tool__label"><?php ab_e( 'sign_in' ); ?></span></a>
 				<?php endif; ?>
 			</div>
 		</div>
