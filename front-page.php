@@ -204,10 +204,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		'video'  => '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
 		'people' => '<circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.4"/><circle cx="19" cy="10" r="2.4"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0z"/><path d="M1.5 19a4 4 0 0 1 5-3.8M22.5 19a4 4 0 0 0-5-3.8"/>',
 		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
-		// Take part 01: a hero's medal with a star (recognising someone who serves well).
-		'medal'  => '<path d="M8.6 10.6 5.4 2.5h4.1l2.5 6"/><path d="M15.4 10.6l3.2-8.1h-4.1L13 6.3"/><circle cx="12" cy="15.6" r="6"/><path class="ab-take__fill" d="M12 11.9l1.13 2.29 2.53.37-1.83 1.78.43 2.52L12 17.67l-2.26 1.19.43-2.52-1.83-1.78 2.53-.37z" stroke-width="1"/>',
-		// Take part 02: a story page with a pen (contributors write the stories).
-		'story'  => '<path d="M13 3H5.5A1.5 1.5 0 0 0 4 4.5v15A1.5 1.5 0 0 0 5.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M7.5 8h4M7.5 11.5h3M7.5 15h5"/><path d="M19.6 2.6a1.7 1.7 0 0 1 2.4 2.4l-6.6 6.6-3.2.8.8-3.2z"/>',
 	);
 	$ab_svg = function ( $name, $size = 24 ) use ( $ab_ico ) {
 		return '<svg width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $ab_ico[ $name ] . '</svg>';
@@ -231,7 +227,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 	<section class="ab-take">
 		<div class="ab-take__card ab-take__card--purple">
 			<img class="ab-take__img" src="<?php echo esc_url( $ab_img . 'kili.jpg' ); ?>" width="1258" height="360" alt="" loading="lazy" decoding="async">
-			<div class="ab-take__icon"><?php echo $ab_svg( 'medal', 96 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+			<div class="ab-take__icon"><span class="ab-take__num">01</span></div>
 			<div class="ab-take__body">
 				<span class="ab-take__pill"><?php ab_e( 'take_part' ); ?> &middot; 01</span>
 				<h2><?php ab_e( 'know_someone' ); ?></h2>
@@ -241,7 +237,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</div>
 		<div class="ab-take__card ab-take__card--gold">
 			<img class="ab-take__img" src="<?php echo esc_url( $ab_img . 'camera.jpg' ); ?>" width="1018" height="352" alt="" loading="lazy" decoding="async">
-			<div class="ab-take__icon"><?php echo $ab_svg( 'story', 88 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+			<div class="ab-take__icon"><span class="ab-take__num">02</span></div>
 			<div class="ab-take__body">
 				<span class="ab-take__pill"><?php ab_e( 'take_part' ); ?> &middot; 02</span>
 				<h2><?php ab_e( 'become_creator' ); ?></h2>
