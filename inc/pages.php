@@ -231,139 +231,387 @@ function ab_pages_copy() {
 		'editorial-standards' => array(
 			'en' => array(
 				'kicker'   => 'How we work',
-				'title'    => 'Editorial standards',
-				'lead'     => 'A hero story is only worth learning from if it is true. These are the rules every Abahiriwe story follows, whether our editors write it or a Contributor tells it.',
+				'title'    => 'Abahiriwe Editorial Standards',
+				'lead'     => '<strong>Our commitment:</strong> Document service truthfully. Tell stories compellingly. Preserve contributions for generations.',
 				'sections' => array(
 					array(
-						'h'    => 'The bar for a hero story',
-						'p'    => array( 'Doing a normal job well is not enough. We publish a story when:' ),
-						'list' => array(
-							'the hero is based in Africa and serves other people through their work;',
-							'the hero faces an impossible mission: strong obstacles stacked against them, the kind that make most people in the same role give up;',
-							'the hero keeps serving well anyway, and someone they served can say so.',
+						'h' => '',
+						'p' => array(
+							'Abahiriwe is a gallery and documentation platform celebrating people whose work makes a meaningful difference in the lives of others across Africa.',
+							'We publish evergreen stories about people, their work, achievements, challenges, initiatives and ideas. Our aim is not simply to tell readers that someone is a hero, but to show what they do, how they do it, what they overcome and what others can learn from their example.',
+							'These standards apply to every publication, whether written by our editorial team or submitted by a Contributor.',
 						),
 					),
 					array(
-						'h'    => 'Facts and sources',
-						'list' => array(
-							'Every fact is checked before publication.',
-							'Facts link to their source inside the text: notable media, official websites, the hero\'s verified social accounts, or the Contributor\'s own video.',
-							'Anything we could not confirm is left out.',
-							'Heroes do not need to be famous. When a story is new to the public, we check it with the hero and, where possible, a witness.',
+						'h'     => '1. What makes someone a hero of service?',
+						'p'     => array(
+							'Being employed, holding a professional title or performing an ordinary job is not, by itself, enough to qualify someone for a hero story.',
+							'We look for people whose service demonstrates meaningful commitment, excellence, courage, initiative, perseverance or an exceptional contribution to others. A compelling hero story should demonstrate:',
+						),
+						'list'  => array(
+							'<strong>Meaningful service:</strong> The person uses their work, skills, knowledge or resources to serve others or address a real need.',
+							'<strong>Character and commitment:</strong> Their actions demonstrate values and qualities worth learning from.',
+							'<strong>Challenges and obstacles:</strong> The story explores the difficulties they face and how they respond to them.',
+							'<strong>Demonstrable contribution:</strong> There is credible evidence that their work has made a difference.',
+							'<strong>A lesson worth sharing:</strong> Readers can learn something from their experiences and apply it in their own lives or communities.',
+						),
+						'after' => array( 'Heroes do not have to be famous, wealthy or influential. Their contribution, not their public recognition, is what matters.' ),
+					),
+					array(
+						'h'     => '2. Stories should outlive the moment',
+						'p'     => array( 'Abahiriwe is not a breaking-news publication. We focus on feature stories, evergreen content and meaningful documentation. We publish stories that remain relevant beyond the day they are published. Our editorial formats include:' ),
+						'list'  => array(
+							'<strong>The Hero\'s Journey:</strong> A seven-part narrative exploring the hero, their calling, obstacles, breaking point, approach, witnesses and lessons.',
+							'<strong>Profiles and Biographies:</strong> Documenting who someone is, their background, career, character and contribution.',
+							'<strong>Achievements and Milestones:</strong> Exploring significant accomplishments and the work behind them.',
+							'<strong>Initiatives and Enterprises:</strong> Documenting businesses, projects and solutions addressing real problems.',
+							'<strong>Ideas and Lessons:</strong> Exploring useful ideas, principles and approaches that others can understand and apply.',
+							'<strong>Photo Stories and Films:</strong> Using visual storytelling to document people, their work, communities and contributions.',
+						),
+						'after' => array( 'Events and important developments can also be documented when they reveal a significant achievement, turning point or contribution. We avoid publishing event coverage that has no enduring value.' ),
+					),
+					array(
+						'h'     => '3. Show, don\'t just tell',
+						'p'     => array( 'We believe a compelling story demonstrates heroism rather than simply describing it. We encourage Contributors and Editors to use:' ),
+						'list'  => array(
+							'Real examples and demonstrations of the person\'s work.',
+							'First-hand experiences and testimonies.',
+							'Interviews and direct quotations.',
+							'Evidence of achievements and community impact.',
+							'Photographs, films and relevant visual documentation.',
+							'Specific experiences that reveal the person\'s character and approach.',
+						),
+						'after' => array(
+							'Avoid exaggerated praise, unsupported superlatives and generic descriptions. Instead of simply saying someone is hardworking, show what they do, the challenges they face and the results of their efforts.',
+							'Every story should leave readers with a clearer understanding of the person\'s service and something meaningful to learn.',
 						),
 					),
 					array(
-						'h'    => 'Consent, photos and privacy',
-						'list' => array(
-							'The hero agrees to the story and the photos before they are published.',
-							'Personal details (family, health, money) are shared only with the hero\'s consent.',
-							'People who made the mission hard are never named or shown in a way that identifies them.',
+						'h'     => '4. Facts, verification and sources',
+						'p'     => array( 'Credibility is essential. Every material factual claim must be checked before publication. Acceptable sources include:' ),
+						'list'  => array(
+							'Reputable media publications.',
+							'Official websites, documents and institutional records.',
+							'The hero\'s verified social media accounts and direct statements.',
+							'First-hand interviews and testimony.',
+							'Contributor-produced videos and original documentation.',
+							'Independent witnesses and other credible sources.',
+						),
+						'after' => array(
+							'Important claims should link to their supporting sources within the article or in accompanying source notes.',
+							'Where a story is new to the public, Editors should seek direct information from the hero and, where possible, independent witnesses.',
+							'Anything that cannot be reasonably verified must be omitted or clearly identified as unconfirmed.',
+							'When a claim could seriously affect someone\'s reputation, the relevant person should be given a reasonable opportunity to respond.',
 						),
 					),
 					array(
-						'h'    => 'No politics',
-						'list' => array(
-							'We tell stories of service heroes, not of political debate.',
-							'We do not profile politicians, office-holders or party figures. Frontline public workers, such as nurses and teachers, are welcome.',
-							'Controversies and disputes stay out of hero stories.',
+						'h'     => '5. Hero profiles and updating information',
+						'p'     => array(
+							'Every documented hero can have a permanent profile on Abahiriwe. The profile is different from an individual article. It provides a central record of the person\'s identity, biography, career, achievements, works and published stories.',
+							'Profiles may be updated as new, verifiable information becomes available. For example, Editors may document:',
+						),
+						'list'  => array(
+							'New achievements and career milestones.',
+							'New businesses, projects or initiatives.',
+							'Major life and professional developments.',
+							'Additional contributions and recognitions.',
+							'Corrections to previously published information.',
+						),
+						'after' => array( 'Profile updates must be reviewed and supported by credible information. The aim is to build a reliable record of people\'s contributions over time.' ),
+					),
+					array(
+						'h'     => '6. Consent, dignity and privacy',
+						'p'     => array( 'Every person deserves to be represented accurately and respectfully.' ),
+						'list'  => array(
+							'We seek the hero\'s participation and consent when documenting their personal experiences.',
+							'Private details about family, health, finances and personal circumstances are published only with informed consent and when relevant to the story.',
+							'Photographs and recordings supplied by other people require appropriate permission or a valid licence.',
+							'We avoid exposing people to unnecessary harm, humiliation or harassment.',
+							'Individuals involved in conflicts or allegations are not identified without verification and a clear editorial justification.',
+						),
+						'after' => array( 'Our objective is to celebrate meaningful service without compromising human dignity.' ),
+					),
+					array(
+						'h'     => '7. Photography, films and copyright',
+						'p'     => array( 'Images and films are important parts of Abahiriwe\'s storytelling. Every visual asset must have a legitimate source and appropriate usage rights. We accept:' ),
+						'list'  => array(
+							'Original photographs and films produced by Contributors.',
+							'Images supplied with permission from the copyright holder.',
+							'Properly licensed images from Wikimedia Commons and other legitimate sources.',
+						),
+						'after' => array(
+							'<strong>Wikimedia Commons:</strong> each file there has its own licence. Before using one, open the file\'s page, check its licence, and credit it exactly as the licence asks: the author\'s name, the licence (for example CC BY-SA 4.0) and a link to the file. If the licence is unclear, or the file is marked non-free, do not use it.',
+							'We do not assume that an image is free to use simply because it appears on Google or social media.',
+							'Image credits, licensing information and permissions should be recorded before publication.',
 						),
 					),
 					array(
-						'h'    => 'Identity and flags',
-						'list' => array(
-							'A hero\'s nationality is shown with their flag. Heroes from elsewhere who serve in another African country carry two flags: where they come from and where they serve.',
-							'We leave a flag out only if a hero would not want it shown.',
+						'h'     => '8. Non-partisan publishing',
+						'p'     => array( 'Abahiriwe documents service, not political debate.' ),
+						'list'  => array(
+							'We do not publish political campaigning, partisan propaganda or political endorsements.',
+							'We do not profile politicians, political office-holders or party figures simply because of their positions or influence.',
+							'Frontline public servants, including nurses, teachers and other professionals serving communities, are welcome.',
+							'Stories involving public institutions must focus on verifiable service and contribution, not political promotion.',
+							'Controversies and personal disputes are not treated as hero stories.',
+						),
+						'after' => array( 'Our editorial focus remains on service and its impact on people.' ),
+					),
+					array(
+						'h'     => '9. Identity, nationality and flags',
+						'p'     => array( 'We identify heroes and the places where they serve accurately.' ),
+						'list'  => array(
+							'A hero\'s country of origin or nationality should be represented correctly.',
+							'Where someone serves in a different African country from their country of origin, both countries may be shown.',
+							'National flags must represent the relevant country accurately.',
+							'A flag may be omitted where the person has a legitimate privacy or safety concern.',
+						),
+						'after' => array( 'We celebrate service across borders while respecting people\'s identities.' ),
+					),
+					array(
+						'h' => '10. Contributors and Editors',
+						'p' => array(
+							'Abahiriwe is built by a community of people with different responsibilities.',
+							'<strong>Contributors tell the stories.</strong> They research, write, photograph or film people and their contributions. Contributors are credited on published stories as the people who documented or told them. <a href="{contributors}">Become a Contributor</a>.',
+							'<strong>Editors protect quality and credibility.</strong> Every submitted article is reviewed before publication. Editors may verify facts, correct inaccuracies, improve structure, request additional information, shorten or complete an article, and approve or decline publication. Contributors should be informed about significant editorial changes.',
+							'Each role contributes to making Abahiriwe a reliable and discoverable library of human service.',
 						),
 					),
 					array(
-						'h'    => 'Contributors and credit',
-						'list' => array(
-							'Stories sent by Contributors are reviewed by an editor before anything is published.',
-							'The Contributor is credited on the story as the person who told it.',
-							'Editors may shorten, correct or complete a story, and will contact the Contributor about important changes.',
+						'h'     => '11. Recognition and the Heroes Award',
+						'p'     => array( 'Abahiriwe celebrates both the people who serve and the people who document their contributions. The <a href="{awards}">Abahiriwe Heroes Award</a> should recognize meaningful service and storytelling that makes a difference. Recognition should consider:' ),
+						'list'  => array(
+							'The significance and consistency of the hero\'s contribution.',
+							'The quality and credibility of the documented story.',
+							'The lessons readers can learn and apply.',
+							'Evidence of positive influence on individuals or communities.',
+							'Reader feedback and testimonies describing how the story inspired meaningful action.',
+						),
+						'after' => array(
+							'Views, likes and shares may help us understand audience interest, but popularity alone does not determine heroism.',
+							'Sponsors cannot purchase recognition, influence editorial selections or buy a place in the awards.',
 						),
 					),
 					array(
-						'h'    => 'Advertising is kept apart',
-						'list' => array(
-							'Ads look like ads, are marked "Advertisement", and are never placed inside the text of a story as if they were part of it.',
-							'Sponsored content is always labelled. Sponsors cannot buy a place in a story or in the Abahiriwe Heroes Award.',
+						'h'     => '12. Advertising and sponsored content',
+						'p'     => array( 'Advertising must remain separate from editorial content.' ),
+						'list'  => array(
+							'Advertisements are clearly labelled Advertisement.',
+							'Sponsored content is explicitly identified as sponsored.',
+							'Advertisers and sponsors cannot buy favourable editorial coverage.',
+							'Commercial partnerships cannot influence factual verification or editorial decisions.',
+							'Sponsorship does not guarantee inclusion in a hero profile, gallery or award.',
+						),
+						'after' => array( 'Readers should always be able to distinguish editorial content from advertising.' ),
+					),
+					array(
+						'h' => '13. Corrections and accountability',
+						'p' => array(
+							'We take accuracy seriously, even after publication. If you discover an error, write to {email} with the story or profile link and an explanation of the issue.',
+							'Our Editors will review the request, verify the information and make appropriate corrections. Significant corrections will be acknowledged through an editorial note. We aim to maintain a trustworthy public record rather than silently changing important information.',
 						),
 					),
 					array(
-						'h' => 'Corrections',
-						'p' => array( 'If you see a mistake in a story, write to {email} with the story link and what is wrong. We check every request and correct the story, with a note when the change matters.' ),
+						'h' => 'Our editorial promise',
+						'p' => array(
+							'We document people, not just their achievements. We show service, not just success. We preserve experiences, not just events. And we publish lessons that people can carry into their own lives and communities.',
+							'<strong>Abahiriwe: The Heroes of Service.</strong>',
+						),
 					),
 				),
-				'cta'      => array( $cta_write_en, array( 'Become a Contributor', '{contributors}', 'line' ) ),
+				'cta'      => array( array( 'Share a hero story', '{write}', 'cta' ), array( 'Become a Contributor', '{contributors}', 'line' ) ),
 			),
 			'rw' => array(
 				'kicker'   => 'Uko dukora',
-				'title'    => 'Amahame y\'ubwanditsi',
-				'lead'     => 'Inkuru y\'intwari igira akamaro ari uko ari ukuri. Aya ni amahame buri nkuru ya Abahiriwe ikurikiza, yaba yanditswe n\'abanditsi bacu cyangwa itanzwe n\'umwe mu batanga inkuru.',
+				'title'    => 'Amahame y\'ubwanditsi ya Abahiriwe',
+				'lead'     => '<strong>Icyo twiyemeje:</strong> Kwandika serivisi uko iri koko. Kuvuga inkuru mu buryo bukora ku mutima. Kubika umusanzu w\'abantu ku bw\'ibisekuru bizaza.',
 				'sections' => array(
 					array(
-						'h'    => 'Icyo inkuru y\'intwari isabwa',
-						'p'    => array( 'Gukora akazi gasanzwe neza ntibihagije. Dusohora inkuru iyo:' ),
-						'list' => array(
-							'intwari ikorera muri Afurika kandi ikorera abandi binyuze mu kazi kayo;',
-							'intwari ihura n\'ubutumwa busa n\'ubudashoboka: imbogamizi zikomeye kandi nyinshi, zatuma abandi benshi bakora nk\'ibyayo bareka;',
-							'intwari ikomeza gutanga serivisi nziza, kandi umwe mu bo yakoreye ashobora kubihamya.',
+						'h' => '',
+						'p' => array(
+							'Abahiriwe ni urubuga rw\'amafoto n\'inyandiko ruha agaciro abantu bafite umurimo uhindura ubuzima bw\'abandi muri Afurika.',
+							'Dutangaza inkuru zitazasaza ku bantu, umurimo wabo, ibyo bagezeho, imbogamizi bahura nazo, ibikorwa n\'ibitekerezo byabo. Intego yacu si ukubwira abasomyi gusa ko umuntu ari intwari, ahubwo ni ukwerekana icyo akora, uko abikora, ibyo atsinda n\'icyo abandi bamwigiraho.',
+							'Aya mahame akurikizwa kuri buri nyandiko, yaba yanditswe n\'ikipe yacu y\'ubwanditsi cyangwa yoherejwe n\'umwe mu batanga inkuru.',
 						),
 					),
 					array(
-						'h'    => 'Ukuri n\'aho amakuru aturuka',
-						'list' => array(
-							'Buri kintu kigenzurwa mbere y\'uko inkuru isohoka.',
-							'Amakuru ahuzwa n\'aho yavuye imbere mu nkuru: ibitangazamakuru bizwi, imbuga z\'inzego, konti zemewe z\'intwari, cyangwa videwo y\'uwatanze inkuru.',
-							'Icyo tutashoboye kwemeza ntigishyirwamo.',
-							'Intwari ntigomba kuba izwi n\'abantu benshi. Iyo inkuru ari nshya, tuyigenzura n\'intwari ubwayo, kandi aho bishoboka n\'umuhamya.',
+						'h'     => '1. Intwari ya serivisi ni nde?',
+						'p'     => array(
+							'Kugira akazi, kugira izina ry\'umwuga cyangwa gukora akazi gasanzwe ntibihagije ngo umuntu yandikweho inkuru y\'intwari.',
+							'Dushaka abantu serivisi yabo igaragaza ubwitange, ubuhanga, ubutwari, guhanga udushya, kwihangana cyangwa umusanzu udasanzwe ku bandi. Inkuru y\'intwari ikomeye igomba kugaragaza:',
+						),
+						'list'  => array(
+							'<strong>Serivisi ifite agaciro:</strong> Umuntu akoresha akazi ke, ubumenyi, ubushobozi cyangwa umutungo we gukorera abandi cyangwa gukemura ikibazo nyacyo.',
+							'<strong>Imico n\'ubwitange:</strong> Ibikorwa bye bigaragaza indangagaciro n\'imico ikwiye kwigirwaho.',
+							'<strong>Ingorane n\'imbogamizi:</strong> Inkuru igaragaza ingorane ahura nazo n\'uko azitwaramo.',
+							'<strong>Umusanzu ugaragara:</strong> Hari ibimenyetso byizewe ko umurimo we wagize icyo uhindura.',
+							'<strong>Isomo rikwiye gusangizwa:</strong> Abasomyi bashobora kugira icyo bigira ku byamubayeho bakagikoresha mu buzima bwabo cyangwa mu baturage babo.',
+						),
+						'after' => array( 'Intwari ntigomba kuba izwi, ikize cyangwa ikomeye. Igifite agaciro ni umusanzu wayo, si uko izwi n\'abantu.' ),
+					),
+					array(
+						'h'     => '2. Inkuru zigomba kurenga igihe zandikiwemo',
+						'p'     => array( 'Abahiriwe si ikinyamakuru cy\'amakuru ashyushye. Twibanda ku nkuru zicukumbuye, inyandiko zitazasaza n\'ububiko bufite agaciro. Dutangaza inkuru zikomeza kugira akamaro nyuma y\'umunsi zasohokeyeho. Uburyo bwacu bwo kwandika burimo:' ),
+						'list'  => array(
+							'<strong>Urugendo rw\'intwari:</strong> Inkuru y\'ibice birindwi ivuga ku ntwari, umuhamagaro wayo, imbogamizi, igihe byenda kunanirana, uburyo ikoresha, abahamya n\'amasomo.',
+							'<strong>Imyirondoro n\'amateka y\'ubuzima:</strong> Kwandika uwo umuntu ari we, aho akomoka, umwuga we, imico ye n\'umusanzu we.',
+							'<strong>Ibyagezweho n\'intambwe zikomeye:</strong> Gusobanura ibikorwa bikomeye n\'umurimo wabibyaye.',
+							'<strong>Ibikorwa n\'imishinga:</strong> Kwandika ubucuruzi, imishinga n\'ibisubizo bikemura ibibazo nyabyo.',
+							'<strong>Ibitekerezo n\'amasomo:</strong> Gusobanura ibitekerezo, amahame n\'uburyo bufite akamaro abandi bashobora kumva no gukoresha.',
+							'<strong>Inkuru mu mafoto no muri filime:</strong> Gukoresha amashusho mu kwandika abantu, umurimo wabo, abaturage babo n\'umusanzu wabo.',
+						),
+						'after' => array( 'Ibirori n\'ibintu bikomeye na byo bishobora kwandikwa iyo bigaragaza igikorwa gikomeye, impinduka cyangwa umusanzu. Twirinda gutangaza inkuru z\'ibirori zidafite agaciro kirambye.' ),
+					),
+					array(
+						'h'     => '3. Erekana, ntuvuge gusa',
+						'p'     => array( 'Twemera ko inkuru ikomeye yerekana ubutwari aho kubusobanura gusa. Dushishikariza abatanga inkuru n\'abanditsi gukoresha:' ),
+						'list'  => array(
+							'Ingero nyazo n\'ibigaragaza umurimo w\'umuntu.',
+							'Ibyo abantu biboneye n\'ubuhamya.',
+							'Ibiganiro n\'amagambo yavuzwe nyirizina.',
+							'Ibimenyetso by\'ibyagezweho n\'uruhare ku baturage.',
+							'Amafoto, filime n\'andi mashusho abifitiye akamaro.',
+							'Ibyabaye byihariye bigaragaza imico n\'uburyo bw\'umuntu.',
+						),
+						'after' => array(
+							'Irinde ibisingizo birenze urugero, amagambo akomeye adafite gihamya n\'ibisobanuro rusange. Aho kuvuga gusa ko umuntu akora cyane, erekana icyo akora, ingorane ahura nazo n\'umusaruro w\'imbaraga ze.',
+							'Buri nkuru igomba gusiga abasomyi basobanukiwe neza serivisi y\'umuntu kandi bafite icyo bigiyemo gifite agaciro.',
 						),
 					),
 					array(
-						'h'    => 'Uburenganzira, amafoto n\'ibanga',
-						'list' => array(
-							'Intwari yemera inkuru n\'amafoto mbere y\'uko bisohoka.',
-							'Ibijyanye n\'ubuzima bwite (umuryango, ubuzima, amafaranga) bitangazwa gusa intwari ibyemeye.',
-							'Abantu bagoye intwari ntibavugwa amazina kandi ntibagaragazwa ku buryo bamenyekana.',
+						'h'     => '4. Ukuri, igenzura n\'aho amakuru aturuka',
+						'p'     => array( 'Kwizerwa ni ingenzi. Buri kintu gikomeye kivugwa kigomba kugenzurwa mbere yo gutangazwa. Aho amakuru yemewe aturuka harimo:' ),
+						'list'  => array(
+							'Ibitangazamakuru byubashywe.',
+							'Imbuga z\'inzego, inyandiko n\'ububiko bw\'ibigo.',
+							'Konti zemewe z\'intwari ku mbuga nkoranyambaga n\'ibyo yivugiye.',
+							'Ibiganiro n\'ubuhamya bw\'ababyiboneye.',
+							'Videwo n\'inyandiko by\'umwimerere by\'abatanga inkuru.',
+							'Abahamya bigenga n\'andi masoko yizewe.',
+						),
+						'after' => array(
+							'Ibivugwa by\'ingenzi bigomba guhuzwa n\'aho byavuye imbere mu nkuru cyangwa mu bisobanuro biyiherekeje.',
+							'Iyo inkuru ari nshya ku bantu, abanditsi bagomba gushaka amakuru ku ntwari ubwayo kandi, aho bishoboka, ku bahamya bigenga.',
+							'Icyo bidashoboka kugenzura mu buryo bwumvikana kigomba gukurwamo cyangwa kikagaragazwa nk\'ikitaremezwa.',
+							'Iyo ikivugwa gishobora kwangiza cyane izina ry\'umuntu, uwo bireba agomba guhabwa umwanya uhagije wo kugira icyo abivugaho.',
 						),
 					),
 					array(
-						'h'    => 'Nta politiki',
-						'list' => array(
-							'Tuvuga inkuru z\'intwari za serivisi, si impaka za politiki.',
-							'Ntitwandika ku banyapolitiki, abayobozi bari mu myanya cyangwa abo mu mashyaka. Abakozi ba Leta bakorera abaturage ku murongo w\'imbere, nk\'abaforomo n\'abarimu, barakirwa.',
-							'Amakimbirane n\'impaka ntibishyirwa mu nkuru z\'intwari.',
+						'h'     => '5. Imyirondoro y\'intwari no kuvugurura amakuru',
+						'p'     => array(
+							'Buri ntwari yanditsweho ishobora kugira umwirondoro uhoraho kuri Abahiriwe. Umwirondoro utandukanye n\'inkuru imwe. Ni ububiko bukuru bw\'uwo muntu: uwo ari we, amateka ye, umwuga we, ibyo yagezeho, ibikorwa bye n\'inkuru zamwanditsweho.',
+							'Imyirondoro ishobora kuvugururwa uko amakuru mashya kandi agenzurwa aboneka. Urugero, abanditsi bashobora kwandika:',
+						),
+						'list'  => array(
+							'Ibyagezweho bishya n\'intambwe nshya mu mwuga.',
+							'Ubucuruzi, imishinga cyangwa ibikorwa bishya.',
+							'Impinduka zikomeye mu buzima no mu mwuga.',
+							'Undi musanzu n\'ibihembo bishya.',
+							'Ikosorwa ry\'amakuru yatangajwe mbere.',
+						),
+						'after' => array( 'Ivugurura ry\'imyirondoro rigomba gusuzumwa kandi rigashingira ku makuru yizewe. Intego ni ukubaka ububiko bwizewe bw\'umusanzu w\'abantu uko imyaka igenda.' ),
+					),
+					array(
+						'h'     => '6. Uburenganzira, agaciro k\'umuntu n\'ibanga',
+						'p'     => array( 'Buri muntu akwiye kugaragazwa uko ari koko kandi yubashywe.' ),
+						'list'  => array(
+							'Dusaba uruhare n\'uburenganzira bw\'intwari iyo twandika ibyayibayeho.',
+							'Ibijyanye n\'umuryango, ubuzima, amafaranga n\'imibereho bwite bitangazwa gusa nyirabyo yabyemeye abisobanukiwe kandi bifitiye inkuru akamaro.',
+							'Amafoto n\'amajwi bitanzwe n\'abandi bisaba uruhushya rukwiye cyangwa uburenganzira bwemewe.',
+							'Twirinda gushyira abantu mu kaga, mu isoni cyangwa mu itotezwa bidakenewe.',
+							'Abantu bari mu makimbirane cyangwa bashinjwa ibintu ntibagaragazwa hatabanje igenzura n\'impamvu ifatika y\'ubwanditsi.',
+						),
+						'after' => array( 'Intego yacu ni uguha agaciro serivisi ifite akamaro tutabangamiye icyubahiro cya muntu.' ),
+					),
+					array(
+						'h'     => '7. Amafoto, filime n\'uburenganzira bw\'umuhanzi',
+						'p'     => array( 'Amafoto na filime ni igice cy\'ingenzi cy\'uko Abahiriwe ivuga inkuru. Buri shusho igomba kugira aho ikomoka hemewe n\'uburenganzira bukwiye bwo kuyikoresha. Twakira:' ),
+						'list'  => array(
+							'Amafoto na filime by\'umwimerere byakozwe n\'abatanga inkuru.',
+							'Amafoto atanzwe ku ruhushya rwa nyir\'uburenganzira.',
+							'Amafoto afite uruhushya rwemewe aturuka kuri Wikimedia Commons n\'ahandi hemewe.',
+						),
+						'after' => array(
+							'<strong>Wikimedia Commons:</strong> buri foto iri yo igira uruhushya rwayo. Mbere yo kuyikoresha, fungura urupapuro rwayo, urebe uruhushya, maze uyandike nk\'uko uruhushya rubisaba: izina ry\'uwayifashe, uruhushya (urugero CC BY-SA 4.0) n\'umurongo ujya kuri iyo foto. Niba uruhushya rutumvikana cyangwa ifoto yanditseho ko itemewe gukoreshwa ku buntu, ntuyikoreshe.',
+							'Ntitwemera ko ifoto ari ubuntu kubera gusa ko igaragara kuri Google cyangwa ku mbuga nkoranyambaga.',
+							'Uwafashe ifoto, uruhushya n\'uburenganzira bigomba kwandikwa mbere yo gutangaza.',
 						),
 					),
 					array(
-						'h'    => 'Ubwenegihugu n\'amabendera',
-						'list' => array(
-							'Ubwenegihugu bw\'intwari bugaragazwa n\'ibendera ryayo. Intwari ikomoka ahandi ikorera mu kindi gihugu cya Afurika igira amabendera abiri: aho ikomoka n\'aho ikorera.',
-							'Ibendera rikurwamo gusa iyo intwari itabyifuza.',
+						'h'     => '8. Nta ruhande rwa politiki',
+						'p'     => array( 'Abahiriwe yandika serivisi, si impaka za politiki.' ),
+						'list'  => array(
+							'Ntidutangaza ibikorwa byo kwiyamamaza, poropaganda y\'amashyaka cyangwa gushyigikira abanyapolitiki.',
+							'Ntitwandika ku banyapolitiki, abayobozi bari mu myanya ya politiki cyangwa abo mu mashyaka kubera gusa imyanya yabo cyangwa ububasha bwabo.',
+							'Abakozi ba Leta bakorera abaturage ku murongo w\'imbere, nk\'abaforomo, abarimu n\'abandi banyamwuga, barakirwa.',
+							'Inkuru zirebana n\'inzego za Leta zigomba kwibanda kuri serivisi n\'umusanzu bigenzurwa, si ku kwamamaza politiki.',
+							'Amakimbirane n\'impaka bwite ntibifatwa nk\'inkuru z\'intwari.',
+						),
+						'after' => array( 'Ubwanditsi bwacu bukomeza kwibanda kuri serivisi n\'uruhare rwayo ku bantu.' ),
+					),
+					array(
+						'h'     => '9. Umwirondoro, ubwenegihugu n\'amabendera',
+						'p'     => array( 'Tugaragaza neza intwari n\'aho zikorera.' ),
+						'list'  => array(
+							'Igihugu intwari ikomokamo cyangwa ubwenegihugu bwayo bigomba kugaragazwa neza.',
+							'Iyo umuntu akorera mu kindi gihugu cya Afurika kitari icyo akomokamo, ibihugu byombi bishobora kugaragazwa.',
+							'Amabendera y\'ibihugu agomba kugaragaza neza igihugu kirebwa.',
+							'Ibendera rishobora gukurwamo iyo umuntu afite impamvu zifatika z\'ibanga cyangwa umutekano.',
+						),
+						'after' => array( 'Duha agaciro serivisi irenga imipaka twubaha umwirondoro w\'abantu.' ),
+					),
+					array(
+						'h' => '10. Abatanga inkuru n\'abanditsi',
+						'p' => array(
+							'Abahiriwe yubakwa n\'abantu bafite inshingano zitandukanye.',
+							'<strong>Abatanga inkuru bavuga inkuru.</strong> Bakora ubushakashatsi, bandika, bafata amafoto cyangwa filime z\'abantu n\'umusanzu wabo. Bandikwa ku nkuru zatangajwe nk\'abazanditse cyangwa abazivuze. <a href="{contributors}">Ba umwe mu batanga inkuru</a>.',
+							'<strong>Abanditsi barinda ubwiza n\'ukwizerwa.</strong> Buri nyandiko yoherejwe isuzumwa mbere yo gutangazwa. Abanditsi bashobora kugenzura ukuri, gukosora amakosa, kunoza imiterere, gusaba andi makuru, kugabanya cyangwa kuzuza inyandiko, no kwemeza cyangwa kwanga ko isohoka. Abatanga inkuru bagomba kumenyeshwa impinduka zikomeye z\'ubwanditsi.',
+							'Buri ruhare rufasha Abahiriwe kuba isomero ryizewe kandi ryoroshye kubonamo serivisi z\'abantu.',
 						),
 					),
 					array(
-						'h'    => 'Abatanga inkuru n\'uko bashimirwa',
-						'list' => array(
-							'Inkuru zitanzwe n\'abasomyi zisuzumwa n\'umwanditsi mbere y\'uko hagira igisohoka.',
-							'Uwatanze inkuru yandikwa ku nkuru nk\'uwayivuze.',
-							'Abanditsi bashobora kugabanya, gukosora cyangwa kuzuza inkuru, kandi bavugana n\'uwayitanze ku mpinduka zikomeye.',
+						'h'     => '11. Gushimira n\'Igihembo cy\'Intwari',
+						'p'     => array( 'Abahiriwe iha agaciro abantu batanga serivisi n\'abantu bandika umusanzu wabo. <a href="{awards}">Igihembo cy\'Intwari z\'Abahiriwe</a> kigomba gushimira serivisi ifite agaciro n\'inkuru zigira icyo zihindura. Gushimira bigomba kureba:' ),
+						'list'  => array(
+							'Uburemere n\'ihame ry\'umusanzu w\'intwari.',
+							'Ubwiza n\'ukwizerwa kw\'inkuru yanditswe.',
+							'Amasomo abasomyi bashobora kwiga no gukoresha.',
+							'Ibimenyetso by\'uruhare rwiza ku bantu cyangwa ku baturage.',
+							'Ibitekerezo n\'ubuhamya bw\'abasomyi bivuga uko inkuru yabateye gukora igikorwa gifite agaciro.',
+						),
+						'after' => array(
+							'Umubare w\'abayirebye, abayikunze n\'abayisangije bishobora kudufasha kumenya icyo abasomyi bakunda, ariko kumenyekana kwonyine ntikugena ubutwari.',
+							'Abaterankunga ntibashobora kugura ishimwe, kugira uruhare ku mahitamo y\'ubwanditsi cyangwa kugura umwanya mu bihembo.',
 						),
 					),
 					array(
-						'h'    => 'Kwamamaza bitandukanywa n\'inkuru',
-						'list' => array(
-							'Kwamamaza bigaragara nko kwamamaza, byanditseho "Kwamamaza", kandi ntibishyirwa mu nyandiko y\'inkuru nk\'aho ari igice cyayo.',
-							'Ibyamamajwe n\'abaterankunga bihora byanditseho. Nta muterankunga ugura umwanya mu nkuru cyangwa mu Gihembo cy\'Intwari z\'Abahiriwe.',
+						'h'     => '12. Kwamamaza n\'inkuru z\'abaterankunga',
+						'p'     => array( 'Kwamamaza bigomba gukomeza gutandukana n\'inkuru z\'ubwanditsi.' ),
+						'list'  => array(
+							'Ibyamamazwa byandikwaho neza "Kwamamaza".',
+							'Inkuru z\'abaterankunga zigaragazwa neza ko zatewe inkunga.',
+							'Abamamaza n\'abaterankunga ntibashobora kugura inkuru zibavuga neza.',
+							'Ubufatanye bw\'ubucuruzi ntibugira uruhare ku igenzura ry\'ukuri cyangwa ku byemezo by\'ubwanditsi.',
+							'Gutera inkunga ntibyemeza kujya mu mwirondoro w\'intwari, mu cyumba cy\'amafoto cyangwa mu bihembo.',
+						),
+						'after' => array( 'Abasomyi bagomba guhora bashobora gutandukanya inkuru z\'ubwanditsi no kwamamaza.' ),
+					),
+					array(
+						'h' => '13. Gukosora no kubazwa inshingano',
+						'p' => array(
+							'Twita cyane ku kuri, ndetse na nyuma yo gutangaza. Nubona ikosa, andikira {email} wohereze umurongo w\'inkuru cyangwa w\'umwirondoro n\'ibisobanuro by\'ikibazo.',
+							'Abanditsi bacu bazasuzuma ubusabe, bagenzure amakuru kandi bakore ikosorwa rikwiye. Ikosorwa rikomeye rizamenyeshwa binyuze mu cyitonderwa cy\'ubwanditsi. Duharanira kugira ububiko rusange bwizewe aho guhindura amakuru y\'ingenzi bucece.',
 						),
 					),
 					array(
-						'h' => 'Gukosora',
-						'p' => array( 'Nubona ikosa mu nkuru, andikira {email} wohereze umurongo w\'inkuru n\'icyo kitari cyo. Dusuzuma buri busabe tugakosora inkuru, tukongeraho icyitonderwa iyo impinduka ikomeye.' ),
+						'h' => 'Isezerano ryacu ry\'ubwanditsi',
+						'p' => array(
+							'Twandika abantu, si ibyo bagezeho gusa. Twerekana serivisi, si intsinzi gusa. Tubika ibyabaye ku bantu, si ibirori gusa. Kandi dutangaza amasomo abantu bashobora kujyana mu buzima bwabo no mu baturage babo.',
+							'<strong>Abahiriwe: Intwari za Serivisi.</strong>',
+						),
 					),
 				),
-				'cta'      => array( $cta_write_rw, array( 'Ba umwe mu batanga inkuru', '{contributors}', 'line' ) ),
+				'cta'      => array( array( 'Sangiza inkuru y\'intwari', '{write}', 'cta' ), array( 'Ba umwe mu batanga inkuru', '{contributors}', 'line' ) ),
 			),
 		),
 
