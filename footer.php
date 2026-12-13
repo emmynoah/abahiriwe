@@ -63,7 +63,7 @@ foreach ( array_keys( ab_topics() ) as $ab_slug ) {
 }
 $ab_takepart   = array(
 	'write_story' => ab_write_url(),
-	'creators'    => ab_page_url( 'write' ),
+	'creators'    => ab_page_url( 'contributors' ),
 	'advertise'   => ab_page_url( 'advertise' ),
 );
 $ab_about      = array(
