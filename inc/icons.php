@@ -64,6 +64,7 @@ function ab_icon( $name, $size = 24 ) {
 		'mic'       => '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>',
 		'pen'       => '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
 		'play'      => '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',
+		'chat'      => '<path d="M4 5h16v11H9l-5 4z"/>',
 		'search'    => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 		'link'      => '<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
 		'download'  => '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/>',

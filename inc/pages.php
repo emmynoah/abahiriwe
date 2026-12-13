@@ -34,7 +34,6 @@ function ab_info_pages() {
 		'advertise'           => 'mic',
 		'contributors'        => 'pen',
 		'learn'               => 'book',
-		'community'           => 'people',
 		'map'                 => 'map',
 		'awards'              => 'trophy',
 	);
@@ -679,62 +678,6 @@ function ab_pages_copy() {
 				'lead'     => 'Buri nkuru y\'intwari yerekana uko ibigeraho kandi ikarangirana n\'isomo rimwe buri wese yagerageza. Amasomo yose ari hano. Soma rimwe, urigerageze ejo.',
 				'sections' => array(),
 				'cta'      => array( $cta_read_rw, $cta_write_rw ),
-			),
-		),
-
-		/* ---------------- Community ---------------- */
-		'community'           => array(
-			'en' => array(
-				'kicker'   => 'Coming soon',
-				'title'    => 'Community',
-				'lead'     => 'The Abahiriwe Community will bring together people who serve, the people they serve, and the Contributors who tell their stories.',
-				'soon'     => true,
-				'sections' => array(
-					array(
-						'h'    => 'What is coming',
-						'list' => array(
-							'<strong>Groups by field of service</strong>: nurses, teachers, referees and coaches, hospitality teams, journalists, entrepreneurs, sharing what works.',
-							'<strong>A Contributors circle</strong> for people who tell hero stories.',
-							'<strong>Your voice</strong> in choosing the heroes of the year for the Abahiriwe Heroes Award.',
-						),
-					),
-					array(
-						'h'    => 'What you can do today',
-						'list' => array(
-							'Read a story and leave a message for the hero at the bottom of the page.',
-							'Share a story on WhatsApp or Facebook with the share buttons on every story.',
-							'Tell us about a hero you know with our <a href="{write}">story form</a>.',
-							'Explore heroes by country and field of service in the <a href="{galleries}">galleries</a>.',
-						),
-					),
-				),
-				'cta'      => array( $cta_write_en, array( 'Explore the galleries', '{galleries}', 'line' ) ),
-			),
-			'rw' => array(
-				'kicker'   => 'Biraje vuba',
-				'title'    => 'Umuryango',
-				'lead'     => 'Umuryango wa Abahiriwe uzahuza abatanga serivisi, abo bakorera, n\'abatanga inkuru zabo.',
-				'soon'     => true,
-				'sections' => array(
-					array(
-						'h'    => 'Ibiri kuza',
-						'list' => array(
-							'<strong>Amatsinda ku nzego za serivisi</strong>: abaforomo, abarimu, abasifuzi n\'abatoza, abakira abantu, abanyamakuru, ba rwiyemezamirimo, basangira ibikora.',
-							'<strong>Itsinda ry\'abatanga inkuru</strong> ku bavuga inkuru z\'intwari.',
-							'<strong>Ijwi ryawe</strong> mu guhitamo intwari z\'umwaka mu Gihembo cy\'Intwari z\'Abahiriwe.',
-						),
-					),
-					array(
-						'h'    => 'Ibyo wakora uyu munsi',
-						'list' => array(
-							'Soma inkuru usigire intwari ubutumwa hasi ku rupapuro.',
-							'Sangiza inkuru kuri WhatsApp cyangwa Facebook ukoresheje utubuto two gusangiza turi kuri buri nkuru.',
-							'Tubwire intwari uzi ukoresheje <a href="{write}">ifishi y\'inkuru</a>.',
-							'Reba intwari ku gihugu no ku rwego rwa serivisi mu <a href="{galleries}">byumba by\'amafoto</a>.',
-						),
-					),
-				),
-				'cta'      => array( $cta_write_rw, array( 'Reba ibyumba by\'amafoto', '{galleries}', 'line' ) ),
 			),
 		),
 
