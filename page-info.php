@@ -164,7 +164,7 @@ get_header();
 			<?php if ( $ab_copy['cta'] ) : ?>
 				<div class="ab-info__cta">
 					<?php foreach ( $ab_copy['cta'] as $ab_b ) : ?>
-						<?php $ab_href = 'mailto' === $ab_b[1] ? 'mailto:' . ab_contact_email() : strtr( $ab_b[1], ab_page_links() ); ?>
+						<?php $ab_href = 'mailto-ads' === $ab_b[1] ? 'mailto:' . ab_ads_email() : ( 'mailto' === $ab_b[1] ? 'mailto:' . ab_contact_email() : strtr( $ab_b[1], ab_page_links() ) ); ?>
 						<a class="ab-btn <?php echo 'cta' === $ab_b[2] ? 'ab-btn--amber' : 'ab-btn--line'; ?>" href="<?php echo esc_url( $ab_href ); ?>"><?php echo esc_html( $ab_b[0] ); ?></a>
 					<?php endforeach; ?>
 				</div>

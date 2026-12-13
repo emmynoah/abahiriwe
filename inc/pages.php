@@ -19,6 +19,12 @@ function ab_contact_email() {
 	return is_email( $email ) ? $email : 'info@abahiriwe.com';
 }
 
+/** Advertising email shown on Advertise with us (option "ab_ads_email"). Same inbox as info@ (alias). */
+function ab_ads_email() {
+	$email = get_option( 'ab_ads_email' );
+	return is_email( $email ) ? $email : 'ads@abahiriwe.com';
+}
+
 /** Pages drawn by page-info.php: slug => icon. */
 function ab_info_pages() {
 	return array(
@@ -88,6 +94,7 @@ function ab_page_links() {
 		'{advertise}'    => esc_url( ab_page_url( 'advertise' ) ),
 		'{about}'        => esc_url( ab_page_url( 'about' ) ),
 		'{email}'        => '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>',
+		'{ads_email}'    => '<a href="mailto:' . esc_attr( ab_ads_email() ) . '">' . esc_html( ab_ads_email() ) . '</a>',
 	);
 }
 
@@ -511,10 +518,10 @@ function ab_pages_copy() {
 					),
 					array(
 						'h' => 'Talk to us',
-						'p' => array( 'For rates and available dates, write to {email} with your brand, the format you are interested in and your campaign dates.' ),
+						'p' => array( 'For rates and available dates, write to {ads_email} with your brand, the format you are interested in and your campaign dates.' ),
 					),
 				),
-				'cta'      => array( array( 'Email us', 'mailto', 'cta' ) ),
+				'cta'      => array( array( 'Email us', 'mailto-ads', 'cta' ) ),
 			),
 			'rw' => array(
 				'kicker'   => 'Abafatanyabikorwa',
@@ -556,10 +563,10 @@ function ab_pages_copy() {
 					),
 					array(
 						'h' => 'Tuvugane',
-						'p' => array( 'Ku biciro n\'amatariki ahari, andikira {email} uvuge ikirango cyawe, uburyo ushaka n\'amatariki y\'ubukangurambaga bwawe.' ),
+						'p' => array( 'Ku biciro n\'amatariki ahari, andikira {ads_email} uvuge ikirango cyawe, uburyo ushaka n\'amatariki y\'ubukangurambaga bwawe.' ),
 					),
 				),
-				'cta'      => array( array( 'Twandikire', 'mailto', 'cta' ) ),
+				'cta'      => array( array( 'Twandikire', 'mailto-ads', 'cta' ) ),
 			),
 		),
 
