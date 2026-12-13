@@ -94,7 +94,7 @@ get_header();
 			<div class="ab-info__body">
 				<?php foreach ( $ab_copy['sections'] as $ab_sec ) : ?>
 					<section class="ab-info__sec">
-						<h2><?php echo esc_html( $ab_sec['h'] ); ?></h2>
+						<?php if ( '' !== $ab_sec['h'] ) : ?><h2><?php echo esc_html( $ab_sec['h'] ); ?></h2><?php endif; ?>
 						<?php foreach ( isset( $ab_sec['p'] ) ? $ab_sec['p'] : array() as $ab_para ) : ?>
 							<p><?php echo ab_page_line( $ab_para ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 						<?php endforeach; ?>
@@ -105,6 +105,9 @@ get_header();
 								<?php endforeach; ?>
 							</ul>
 						<?php endif; ?>
+						<?php foreach ( isset( $ab_sec['after'] ) ? $ab_sec['after'] : array() as $ab_para ) : ?>
+							<p><?php echo ab_page_line( $ab_para ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+						<?php endforeach; ?>
 						<?php if ( ! empty( $ab_sec['steps'] ) ) : ?>
 							<ol class="ab-info__steps">
 								<?php foreach ( $ab_sec['steps'] as $ab_li ) : ?>
