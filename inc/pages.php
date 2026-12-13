@@ -932,14 +932,13 @@ function ab_pages_copy() {
 		/* ---------------- Map ---------------- */
 		'map'                 => array(
 			'en' => array(
-				'kicker'   => 'Coming soon',
+				'kicker'   => 'Heroes across Africa',
 				'title'    => 'The Abahiriwe Map',
-				'lead'     => 'Soon you will find heroes of service on a map of Africa: where they serve, what they do, and how to reach their service.',
-				'soon'     => true,
+				'lead'     => 'Every hero of service on the map of Africa. Each pin shows how many heroes we have told in that country. Click a country to meet them.',
 				'sections' => array(
 					array(
-						'h' => 'Heroes near you',
-						'p' => array( 'The map will place every hero where they serve, country by country and town by town, so you can find a great nurse, teacher, coach or business near you, and so travellers can find the people who make a place work.' ),
+						'h' => 'Town by town, next',
+						'p' => array( 'Today the map shows heroes country by country. Next it will place them town by town, so you can find a great nurse, teacher, coach or business near you, and so travellers can find the people who make a place work.' ),
 					),
 					array(
 						'h' => 'Put a hero on the map',
@@ -949,14 +948,13 @@ function ab_pages_copy() {
 				'cta'      => array( $cta_write_en, array( 'Explore the galleries', '{galleries}', 'line' ) ),
 			),
 			'rw' => array(
-				'kicker'   => 'Biraje vuba',
+				'kicker'   => 'Intwari muri Afurika',
 				'title'    => 'Ikarita ya Abahiriwe',
-				'lead'     => 'Vuba aha uzabona intwari za serivisi ku ikarita ya Afurika: aho zikorera, icyo zikora, n\'uko wagera kuri serivisi zabo.',
-				'soon'     => true,
+				'lead'     => 'Intwari za serivisi zose ku ikarita ya Afurika. Buri kimenyetso cyerekana umubare w\'intwari twanditse muri icyo gihugu. Kanda ku gihugu uzimenye.',
 				'sections' => array(
 					array(
-						'h' => 'Intwari zikuri hafi',
-						'p' => array( 'Ikarita izashyira buri ntwari aho ikorera, igihugu ku kindi n\'umujyi ku wundi, kugira ngo ubone umuforomo, umwarimu, umutoza cyangwa ubucuruzi bwiza bukuri hafi, kandi abagenzi babone abantu batuma ahantu hagenda neza.' ),
+						'h' => 'Umujyi ku wundi, vuba',
+						'p' => array( 'Uyu munsi ikarita yerekana intwari igihugu ku kindi. Vuba izazishyira umujyi ku wundi, kugira ngo ubone umuforomo, umwarimu, umutoza cyangwa ubucuruzi bwiza bukuri hafi, kandi abagenzi babone abantu batuma ahantu hagenda neza.' ),
 					),
 					array(
 						'h' => 'Shyira intwari ku ikarita',

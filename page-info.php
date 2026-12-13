@@ -31,6 +31,10 @@ get_header();
 
 			<p class="ab-info__lead"><?php echo ab_page_line( $ab_copy['lead'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 
+			<?php if ( 'map' === $ab_slug ) : ?>
+				<?php echo ab_render_map(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php endif; ?>
+
 			<?php if ( 'awards' === $ab_slug ) : ?>
 				<div class="ab-info__trio">
 					<div><?php echo ab_icon( 'book', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><b><?php ab_e( 'award_story' ); ?></b><span><?php ab_e( 'award_story_s' ); ?></span></div>
@@ -122,7 +126,7 @@ get_header();
 			<?php if ( 'map' === $ab_slug && ab_country_index() ) : ?>
 				<section class="ab-sec ab-gsec">
 					<div class="ab-sec__head">
-						<h2><?php echo esc_html( $ab_rw ? 'Uyu munsi: intwari ku gihugu' : 'Today: heroes by country' ); ?></h2>
+						<h2><?php echo esc_html( $ab_rw ? 'Intwari ku gihugu' : 'Heroes by country' ); ?></h2>
 						<a href="<?php echo esc_url( ab_galleries_url() ); ?>"><?php ab_e( 'all_galleries' ); ?> &rarr;</a>
 					</div>
 					<div class="ab-gcountries">
