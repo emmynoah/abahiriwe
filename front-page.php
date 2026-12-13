@@ -43,7 +43,9 @@ $topic_secs = array_slice( $topic_secs, 0, 4 );
 $posts_page = (int) get_option( 'page_for_posts' );
 $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 ?>
-<main id="main" class="ab-home">
+<main id="main" class="ab-wrap ab-home">
+	<section class="ab-top">
+		<div class="ab-maincol">
 	<?php if ( $slides ) : ?>
 		<?php $n = count( $slides ); ?>
 		<div class="ab-slider" data-ab-slider>
@@ -107,14 +109,14 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 
 			<?php if ( $n > 1 ) : // Featured Heroes: one numbered avatar per slide; the one on screen is highlighted. ?>
 				<section class="ab-featured" aria-label="<?php echo esc_attr( ab_t( 'featured_heroes' ) ); ?>">
-					<div class="ab-wrap ab-featured__in">
+					<div class="ab-featured__in">
 						<a class="ab-featured__title" href="<?php echo esc_url( ab_galleries_url() ); ?>">
 							<span><?php ab_e( 'featured_heroes' ); ?></span>
 							<i aria-hidden="true"><?php echo ab_icon( 'chev-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></i>
 						</a>
 						<div class="ab-featured__list ab-slider__tabs" role="tablist" aria-label="<?php echo esc_attr( ab_t( 'featured_heroes' ) ); ?>">
 							<?php foreach ( $slides as $i => $s ) : ?>
-								<?php $name = ab_hero_name( $s ); ?>
+								<?php $name = trim( strtok( ab_short_title( $s ), ',' ) ); // Name only ("Jimmy Gatete"), never a role after a comma or the long Hero field. ?>
 								<button type="button" role="tab" class="ab-slider__tab" id="ab-tab-<?php echo (int) $i; ?>" aria-controls="ab-slide-<?php echo (int) $i; ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>>
 									<span class="ab-featured__face">
 										<?php if ( has_post_thumbnail( $s ) ) : ?>
@@ -122,7 +124,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 										<?php endif; ?>
 									</span>
 									<b><?php echo (int) ( $i + 1 ); ?></b>
-									<span class="ab-featured__name"><?php echo esc_html( $name ? $name : ab_short_title( $s ) ); ?></span>
+									<span class="ab-featured__name"><?php echo esc_html( $name ); ?></span>
 								</button>
 							<?php endforeach; ?>
 						</div>
@@ -131,7 +133,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 			<?php endif; ?>
 		</div>
 	<?php else : ?>
-		<div class="ab-wrap">
+		<div>
 			<article class="ab-feature">
 				<div class="ab-feature__body">
 					<span class="ab-pill"><?php ab_e( 'tagline' ); ?></span>
@@ -143,7 +145,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</div>
 	<?php endif; ?>
 
-	<div class="ab-wrap">
 	<nav class="ab-explore" aria-label="<?php echo esc_attr( ab_t( 'explore_fields' ) ); ?>">
 		<div class="ab-explore__title"><b><?php ab_e( 'explore' ); ?></b><span><?php ab_e( 'explore_fields' ); ?></span></div>
 		<div class="ab-explore__list">
@@ -157,8 +158,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 		</div>
 	</nav>
 
-	<section class="ab-top">
-		<div class="ab-maincol">
 		<section class="ab-sec">
 			<div class="ab-sec__head">
 				<h2><?php ab_e( 'latest' ); ?></h2>
@@ -248,7 +247,6 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 			</div>
 		</div>
 	</section>
-	</div>
 </main>
 <?php
 get_footer();
