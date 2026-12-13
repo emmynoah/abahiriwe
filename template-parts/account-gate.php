@@ -77,7 +77,7 @@ $field = function ( $key, $type, $req, $o = array() ) use ( $v ) {
 					<?php foreach ( ab_nl_editions() as $k => $name ) : ?>
 						<label class="ab-edition">
 							<input type="radio" name="ab_edition" value="<?php echo esc_attr( $k ); ?>" <?php checked( $edition, $k ); ?>>
-							<span><b><?php echo esc_html( $name ); ?></b><small><?php ab_ae( 'edition_' . $k ); ?></small></span>
+							<span><b><?php ab_ae( 'edition_' . $k ); ?></b></span>
 						</label>
 					<?php endforeach; ?>
 				</div>
