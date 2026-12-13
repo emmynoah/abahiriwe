@@ -43,17 +43,16 @@ $topic_secs = array_slice( $topic_secs, 0, 4 );
 $posts_page = (int) get_option( 'page_for_posts' );
 $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 ?>
-<main id="main" class="ab-wrap">
-	<section class="ab-top">
-		<div class="ab-maincol">
-		<?php if ( $slides ) : ?>
-			<?php $n = count( $slides ); ?>
-			<section class="ab-slider" aria-roledescription="carousel" aria-label="<?php echo esc_attr( ab_t( 'top_stories' ) ); ?>" data-ab-slider>
+<main id="main" class="ab-home">
+	<?php if ( $slides ) : ?>
+		<?php $n = count( $slides ); ?>
+		<div class="ab-slider" data-ab-slider>
+			<section class="ab-hero" aria-roledescription="carousel" aria-label="<?php echo esc_attr( ab_t( 'top_stories' ) ); ?>">
 				<div class="ab-slider__stage">
 					<?php foreach ( $slides as $i => $s ) : ?>
 						<?php $topic = ab_post_topic( $s->ID ); ?>
 						<article class="ab-slide<?php echo 0 === $i ? ' is-on' : ''; ?>" id="ab-slide-<?php echo (int) $i; ?>" role="tabpanel" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( ab_t( 'story_n_of' ), $i + 1, $n ) ); ?>"<?php echo 0 === $i ? '' : ' aria-hidden="true"'; ?>>
-							<?php if ( has_post_thumbnail( $s ) ) : // Blurred copy of the photo fills the whole slide behind the text. ?>
+							<?php if ( has_post_thumbnail( $s ) ) : // Blurred copy of the photo fills the whole banner behind the text. ?>
 								<span class="ab-slide__bg" aria-hidden="true"><?php echo get_the_post_thumbnail( $s, 'medium', array( 'alt' => '', 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); ?></span>
 							<?php endif; ?>
 							<a class="ab-slide__media" href="<?php echo esc_url( get_permalink( $s ) ); ?>" tabindex="-1" aria-hidden="true" style="--ab-slide-pos: <?php echo esc_attr( ab_slide_focus( $s ) ); ?>; --ab-slide-zoom: <?php echo esc_attr( ab_slide_zoom( $s ) ); ?>">
@@ -64,13 +63,13 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 									<?php
 									echo get_the_post_thumbnail(
 										$s,
-										'large',
+										'full',
 										array(
 											'class'         => 'ab-slide__img',
 											'alt'           => '',
 											'loading'       => 0 === $i ? 'eager' : 'lazy',
 											'fetchpriority' => 0 === $i ? 'high' : 'low',
-											'sizes'         => '(max-width: 900px) 100vw, 800px',
+											'sizes'         => '(max-width: 640px) 100vw, 60vw',
 										)
 									);
 									?>
@@ -82,32 +81,57 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 										<span class="ab-pill"><?php echo esc_html( ab_cat_name( $topic ) ); ?></span>
 									<?php endif; ?>
 									<?php echo ab_country_tag( $s, 'dark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-									<span class="ab-slide__count"><?php echo esc_html( sprintf( ab_t( 'top_story_n_of' ), $i + 1, $n ) ); ?></span>
 								</div>
 								<h2><a href="<?php echo esc_url( get_permalink( $s ) ); ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( get_the_title( $s ) ); ?></a></h2>
-								<a class="ab-btn ab-btn--amber" href="<?php echo esc_url( get_permalink( $s ) ); ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>><?php ab_e( 'read_full' ); ?> <?php echo ab_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+								<?php $dek = ab_feature_dek( $s ); ?>
+								<?php if ( $dek ) : ?>
+									<p class="ab-slide__dek"><?php echo esc_html( $dek ); ?></p>
+								<?php endif; ?>
+								<?php // One button only: readers open the article (Emmanuel, 2026-12-13: no "Watch highlights"). ?>
+								<a class="ab-btn ab-btn--amber ab-slide__cta" href="<?php echo esc_url( get_permalink( $s ) ); ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>><?php ab_e( 'read_full' ); ?> <?php echo ab_icon( 'arrow', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 							</div>
 						</article>
 					<?php endforeach; ?>
 					<?php if ( $n > 1 ) : ?>
-						<div class="ab-slider__ctl">
-							<button type="button" class="ab-slider__btn" data-ab-prev aria-label="<?php echo esc_attr( ab_t( 'prev_story' ) ); ?>"><?php echo ab_icon( 'chev-left', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
-							<button type="button" class="ab-slider__btn" data-ab-pause aria-label="<?php echo esc_attr( ab_t( 'pause_slides' ) ); ?>" data-label-pause="<?php echo esc_attr( ab_t( 'pause_slides' ) ); ?>" data-label-play="<?php echo esc_attr( ab_t( 'play_slides' ) ); ?>"><span class="ab-i-pause"><?php echo ab_icon( 'pause', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="ab-i-play"><?php echo ab_icon( 'play', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></button>
-							<button type="button" class="ab-slider__btn" data-ab-next aria-label="<?php echo esc_attr( ab_t( 'next_story' ) ); ?>"><?php echo ab_icon( 'chev-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+						<div class="ab-hero__ctl">
+							<button type="button" class="ab-hero__arrow" data-ab-prev aria-label="<?php echo esc_attr( ab_t( 'prev_story' ) ); ?>"><?php echo ab_icon( 'chev-left', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+							<?php foreach ( $slides as $i => $s ) : ?>
+								<button type="button" class="ab-hero__dot" aria-controls="ab-slide-<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( sprintf( ab_t( 'story_n_of' ), $i + 1, $n ) ); ?>"<?php echo 0 === $i ? ' aria-current="true"' : ''; ?>></button>
+							<?php endforeach; ?>
+							<button type="button" class="ab-hero__arrow" data-ab-next aria-label="<?php echo esc_attr( ab_t( 'next_story' ) ); ?>"><?php echo ab_icon( 'chev-right', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+							<button type="button" class="ab-hero__arrow ab-slider__btn" data-ab-pause aria-label="<?php echo esc_attr( ab_t( 'pause_slides' ) ); ?>" data-label-pause="<?php echo esc_attr( ab_t( 'pause_slides' ) ); ?>" data-label-play="<?php echo esc_attr( ab_t( 'play_slides' ) ); ?>"><span class="ab-i-pause"><?php echo ab_icon( 'pause', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="ab-i-play"><?php echo ab_icon( 'play', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></button>
 						</div>
 					<?php endif; ?>
 				</div>
-				<?php if ( $n > 1 ) : ?>
-					<div class="ab-slider__tabs" role="tablist" aria-label="<?php echo esc_attr( ab_t( 'top_stories' ) ); ?>">
-						<?php foreach ( $slides as $i => $s ) : ?>
-							<button type="button" role="tab" class="ab-slider__tab" id="ab-tab-<?php echo (int) $i; ?>" aria-controls="ab-slide-<?php echo (int) $i; ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>>
-								<b><?php echo (int) ( $i + 1 ); ?></b><span><?php echo esc_html( ab_short_title( $s ) ); ?></span>
-							</button>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
 			</section>
-		<?php else : ?>
+
+			<?php if ( $n > 1 ) : // Featured Heroes: one numbered avatar per slide; the one on screen is highlighted. ?>
+				<section class="ab-featured" aria-label="<?php echo esc_attr( ab_t( 'featured_heroes' ) ); ?>">
+					<div class="ab-wrap ab-featured__in">
+						<a class="ab-featured__title" href="<?php echo esc_url( ab_galleries_url() ); ?>">
+							<span><?php ab_e( 'featured_heroes' ); ?></span>
+							<i aria-hidden="true"><?php echo ab_icon( 'chev-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></i>
+						</a>
+						<div class="ab-featured__list ab-slider__tabs" role="tablist" aria-label="<?php echo esc_attr( ab_t( 'featured_heroes' ) ); ?>">
+							<?php foreach ( $slides as $i => $s ) : ?>
+								<?php $name = ab_hero_name( $s ); ?>
+								<button type="button" role="tab" class="ab-slider__tab" id="ab-tab-<?php echo (int) $i; ?>" aria-controls="ab-slide-<?php echo (int) $i; ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?>>
+									<span class="ab-featured__face">
+										<?php if ( has_post_thumbnail( $s ) ) : ?>
+											<?php echo get_the_post_thumbnail( $s, 'thumbnail', array( 'alt' => '', 'loading' => 'lazy', 'style' => 'object-position: ' . esc_attr( ab_slide_focus( $s ) ) ) ); ?>
+										<?php endif; ?>
+									</span>
+									<b><?php echo (int) ( $i + 1 ); ?></b>
+									<span class="ab-featured__name"><?php echo esc_html( $name ? $name : ab_short_title( $s ) ); ?></span>
+								</button>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				</section>
+			<?php endif; ?>
+		</div>
+	<?php else : ?>
+		<div class="ab-wrap">
 			<article class="ab-feature">
 				<div class="ab-feature__body">
 					<span class="ab-pill"><?php ab_e( 'tagline' ); ?></span>
@@ -116,19 +140,25 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 					<div class="ab-feature__cta"><a class="ab-btn ab-btn--amber" href="<?php echo esc_url( ab_write_url() ); ?>"><?php ab_e( 'write_first' ); ?></a></div>
 				</div>
 			</article>
-		<?php endif; ?>
+		</div>
+	<?php endif; ?>
 
-		<nav class="ab-topics" aria-label="<?php echo esc_attr( ab_t( 'topics' ) ); ?>">
-			<a class="is-on" href="<?php echo esc_url( $stories_url ); ?>"><?php echo ab_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'all_stories' ); ?></a>
+	<div class="ab-wrap">
+	<nav class="ab-explore" aria-label="<?php echo esc_attr( ab_t( 'explore_fields' ) ); ?>">
+		<div class="ab-explore__title"><b><?php ab_e( 'explore' ); ?></b><span><?php ab_e( 'explore_fields' ); ?></span></div>
+		<div class="ab-explore__list">
+			<a class="is-on" href="<?php echo esc_url( $stories_url ); ?>"><?php echo ab_icon( 'grid', 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php ab_e( 'all_stories' ); ?></span></a>
 			<?php foreach ( ab_topics() as $slug => $t ) : ?>
 				<?php $term = get_category_by_slug( $slug ); ?>
 				<?php if ( $term ) : ?>
-					<a href="<?php echo esc_url( get_category_link( $term ) ); ?>"><?php echo ab_icon( $t[2] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( ab_cat_name( $term ) ); ?></a>
+					<a href="<?php echo esc_url( get_category_link( $term ) ); ?>"><?php echo ab_icon( 'heart' === $t[2] ? 'heart-pulse' : ( 'mic' === $t[2] ? 'camera' : $t[2] ), 28 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( ab_cat_name( $term ) ); ?></span></a>
 				<?php endif; ?>
 			<?php endforeach; ?>
-			<a href="<?php echo esc_url( ab_page_url( 'community' ) ); ?>"><?php echo ab_icon( 'people' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php ab_e( 'community' ); ?></a>
-		</nav>
+		</div>
+	</nav>
 
+	<section class="ab-top">
+		<div class="ab-maincol">
 		<section class="ab-sec">
 			<div class="ab-sec__head">
 				<h2><?php ab_e( 'latest' ); ?></h2>
@@ -218,6 +248,7 @@ $stories_url = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
 			</div>
 		</div>
 	</section>
+	</div>
 </main>
 <?php
 get_footer();

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AB_VERSION', '0.5.0' );
+define( 'AB_VERSION', '0.6.0' );
 
 require_once __DIR__ . '/inc/i18n.php';
 require_once __DIR__ . '/inc/icons.php';
