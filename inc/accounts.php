@@ -8,8 +8,9 @@
  * - New accounts are Members (WordPress role "subscriber"). Editors make a
  *   member a Contributor under Users when they start writing stories.
  * - Every new account joins one edition of the newsletter in MailPoet:
- *   English "Higher Self Room" or Kinyarwanda "Ubwami bw'Abahiriwe" (two
- *   separately written newsletters, so two MailPoet lists).
+ *   English "Higher Self Room" or Kinyarwanda "Amakuru y'Abahiriwe" (two
+ *   separately written newsletters, so two MailPoet lists). People only pick
+ *   a language; they get a thank-you email in that language at once.
  * - Members and Contributors never see wp-admin or the WordPress toolbar.
  * - Admins see the account details as columns under Users.
  *
@@ -24,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 function ab_nl_editions() {
 	return array(
 		'en' => 'Higher Self Room',
-		'rw' => 'Ubwami bw\'Abahiriwe',
+		'rw' => 'Amakuru y\'Abahiriwe',
 	);
 }
 
@@ -48,10 +49,10 @@ function ab_at( $key ) {
 			'job_ph'        => array( 'e.g. Student, nurse, journalist', 'urugero: Umunyeshuri, umuforomo, umunyamakuru' ),
 			'password'      => array( 'Password', 'Ijambo ry\'ibanga' ),
 			'password_help' => array( 'At least 8 characters.', 'Nibura inyuguti 8.' ),
-			'edition'       => array( 'Your newsletter', 'Ikinyamakuru cyawe' ),
-			'edition_help'  => array( 'Every member receives our newsletter. Choose your edition; each is written separately.', 'Buri munyamuryango ahabwa ikinyamakuru cyacu. Hitamo icyo ushaka; buri kimwe cyandikwa ukwacyo.' ),
-			'edition_en'    => array( 'English', 'Icyongereza' ),
-			'edition_rw'    => array( 'Kinyarwanda', 'Ikinyarwanda' ),
+			'edition'       => array( 'Newsletter language', 'Ururimi rw\'ikinyamakuru' ),
+			'edition_help'  => array( 'We will email you our newsletter in this language.', 'Tuzakoherereza ikinyamakuru cyacu muri uru rurimi.' ),
+			'edition_en'    => array( 'English', 'English' ),
+			'edition_rw'    => array( 'Kinyarwanda', 'Kinyarwanda' ),
 			'agree'         => array( 'I agree to the editorial standards and the privacy policy, and to receive the newsletter. I can unsubscribe at any time.', 'Nemeye amahame y\'ubwanditsi n\'amabwiriza y\'ibanga, kandi nemeye guhabwa ikinyamakuru. Nshobora kucyivanamo igihe cyose.' ),
 			'create'        => array( 'Create my account', 'Fungura konti yanjye' ),
 			'login_id'      => array( 'Email', 'Imeyili' ),
@@ -118,6 +119,10 @@ function ab_nl_list_id( $edition ) {
 		foreach ( $mp->getLists() as $list ) {
 			if ( ( $id && (int) $list['id'] === $id ) || ( ! $id && $name === $list['name'] ) ) {
 				update_option( $opt, (int) $list['id'] );
+				// The list was renamed in the theme (e.g. "Ubwami bw'Abahiriwe" -> "Amakuru y'Abahiriwe"): rename it in MailPoet too.
+				if ( $name !== $list['name'] && method_exists( $mp, 'updateList' ) ) {
+					$mp->updateList( array( 'id' => (int) $list['id'], 'name' => $name ) );
+				}
 				return (int) $list['id'];
 			}
 		}
@@ -140,8 +145,9 @@ add_action(
 	function () {
 		if ( ab_mailpoet() && current_user_can( 'manage_options' ) ) {
 			foreach ( array_keys( ab_nl_editions() ) as $edition ) {
-				if ( ! get_option( 'ab_nl_list_' . $edition ) ) {
+				if ( ! get_option( 'ab_nl_list_' . $edition ) || ab_nl_editions()[ $edition ] !== get_option( 'ab_nl_name_' . $edition ) ) {
 					ab_nl_list_id( $edition );
+					update_option( 'ab_nl_name_' . $edition, ab_nl_editions()[ $edition ], false );
 				}
 			}
 		}
@@ -285,6 +291,7 @@ function ab_account_signup() {
 		return $fail( 'e_generic' );
 	}
 	ab_nl_subscribe( $v['email'], $first, $last, $v['edition'] );
+	ab_send_welcome( $user_id, $v['edition'] );
 
 	// Tell the admin someone joined (WordPress's own notice), without the password email to the user.
 	wp_new_user_notification( $user_id, null, 'admin' );
