@@ -93,6 +93,7 @@ function ab_story_fields() {
 	return array(
 		'ab_hero'        => array( 'Hero (name and role)', 'e.g. Nurse Aline, medical ward. Only with the hero\'s consent.' ),
 		'ab_place'       => array( 'Place', 'e.g. Huye district' ),
+		'ab_town'        => array( 'Town or city (for the map)', 'Where the hero serves, e.g. Kigali or Huye. Will place the hero on the Abahiriwe Map town by town. Leave empty if not sure.' ),
 		'ab_country'     => array( 'Nationality (flag)', 'The hero\'s nationality. Its flag and name show on cards, the slider and the story page. Leave empty only if the hero might not want it shown.' ),
 		'ab_serves_in'   => array( 'Country where the hero serves (second flag)', 'Only when it differs from the nationality, e.g. an Australian chef in Rwanda: Nationality Australia, serves in Rwanda.' ),
 		'ab_film'        => array( 'Film link (optional)', 'A YouTube link plays at the top of the story. Facebook or Instagram links show a Watch film button.' ),
