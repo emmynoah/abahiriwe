@@ -134,6 +134,7 @@ function ab_topics() {
 		'innovation'     => array( 'Innovation', 'Udushya', 'bulb' ),
 		'sport'          => array( 'Sport', 'Imikino', 'ball' ),
 		'media'          => array( 'Media', 'Itangazamakuru', 'mic' ),
+		'arts-music'     => array( 'Arts & Music', 'Ubuhanzi n\'Umuziki', 'music' ),
 	);
 }
 
