@@ -11,12 +11,12 @@ defined( 'ABSPATH' ) || exit;
 
 /** The site's one-line description for search results and link previews (EN; no Kinyarwanda version yet). */
 function ab_site_line() {
-	return 'Stories of people based in Africa who serve well in what they do.';
+	return 'Stories of people anywhere in the world who have mastered what they do and serve others with it.';
 }
 
-/** The homepage title in search results, browser tabs and link previews (his final wording, 2026-12-12). */
+/** The homepage title in search results, browser tabs and link previews (worldwide since 2026-12-31). */
 function ab_home_title() {
-	return "Abahiriwe: Africa's Role Models, Heroes of Service";
+	return "Abahiriwe: The World's Role Models, Heroes of Service";
 }
 
 /** Homepage <title>; other pages keep WordPress's own titles. Steps aside for SEO plugins like the tags below. */

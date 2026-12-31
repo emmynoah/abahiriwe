@@ -130,12 +130,12 @@ function ab_pages_copy() {
 			'en' => array(
 				'kicker'   => 'The Heroes of Service',
 				'title'    => 'About Abahiriwe',
-				'lead'     => 'Abahiriwe tells the stories of people based in Africa who serve well in what they do, and shows how they do it, so that anyone can learn from them.',
+				'lead'     => 'Abahiriwe tells the stories of people anywhere in the world who have mastered what they do and serve others with it, and shows how they do it, so that anyone can learn from them.',
 				'sections' => array(
 					array(
-						'h' => 'Africa\'s role models, in one place',
+						'h' => 'The world\'s role models, in one place',
 						'p' => array(
-							'Every day, across Africa, someone keeps serving well when most people in the same role would give up: the nurse who stays, the teacher who comes early, the referee who stays fair when no one claps, the builder who brings success back home. Their work changes lives, yet their stories are rarely told.',
+							'Every day, somewhere in the world, someone keeps serving well when most people in the same role would give up: the nurse who stays, the teacher who comes early, the referee who stays fair when no one claps, the builder who brings success back home. Their work changes lives, yet their stories are rarely told.',
 							'Abahiriwe finds these people, documents their journey with photos and film, and puts their stories where everyone can find them: by hero, by country and by field of service in our <a href="{galleries}">galleries</a>.',
 						),
 					),
@@ -149,7 +149,8 @@ function ab_pages_copy() {
 						'h'    => 'Who is a hero of service?',
 						'p'    => array( 'Service is not only hospitality. It is what anyone does with their work, every day, for other people. A hero of service:' ),
 						'list' => array(
-							'is based in Africa, whatever their nationality;',
+							'can come from any country and serve anywhere in the world;',
+							'has mastered what they do through years of dedication;',
 							'faces an impossible mission: obstacles stacked so high that most people in the same role would quit or stop caring;',
 							'keeps serving well anyway, and the people they serve are better for it.',
 						),
@@ -179,12 +180,12 @@ function ab_pages_copy() {
 			'rw' => array(
 				'kicker'   => 'Intwari za Serivisi',
 				'title'    => 'Ibyerekeye Abahiriwe',
-				'lead'     => 'Abahiriwe itangaza inkuru z\'abantu bakorera muri Afurika batanga serivisi nziza mu byo bakora, ikerekana uko babigeraho, kugira ngo buri wese abigireho.',
+				'lead'     => 'Abahiriwe itangaza inkuru z\'abantu bo hirya no hino ku isi bageze ku buhanga buhanitse mu byo bakora kandi bakabukoresha bakorera abandi, ikerekana uko babigeraho, kugira ngo buri wese abigireho.',
 				'sections' => array(
 					array(
-						'h' => 'Ingero nziza za Afurika, ahantu hamwe',
+						'h' => 'Ingero nziza zo ku isi yose, ahantu hamwe',
 						'p' => array(
-							'Buri munsi, hirya no hino muri Afurika, hari umuntu ukomeza gutanga serivisi nziza aho abandi benshi bakora nk\'ibye bari kurekera: umuforomo udata abarwayi, umwarimu uza kare, umusifuzi ukomeza kuba indakemwa n\'iyo ntawe umukomera amashyi, uwubaka ugarura iwabo ibyo yagezeho. Umurimo wabo uhindura ubuzima, nyamara inkuru zabo ntizikunze kuvugwa.',
+							'Buri munsi, hirya no hino ku isi, hari umuntu ukomeza gutanga serivisi nziza aho abandi benshi bakora nk\'ibye bari kurekera: umuforomo udata abarwayi, umwarimu uza kare, umusifuzi ukomeza kuba indakemwa n\'iyo ntawe umukomera amashyi, uwubaka ugarura iwabo ibyo yagezeho. Umurimo wabo uhindura ubuzima, nyamara inkuru zabo ntizikunze kuvugwa.',
 							'Abahiriwe ibashakisha, ikandika urugendo rwabo ifashishije amafoto na filime, maze inkuru zabo zigashyirwa aho buri wese azisanga: ku ntwari, ku gihugu no ku rwego rwa serivisi, mu <a href="{galleries}">byumba by\'amafoto</a>.',
 						),
 					),
@@ -198,7 +199,8 @@ function ab_pages_copy() {
 						'h'    => 'Intwari ya serivisi ni nde?',
 						'p'    => array( 'Serivisi si ukwakira abantu gusa. Ni icyo buri wese akora mu kazi ke, buri munsi, ku bw\'abandi. Intwari ya serivisi:' ),
 						'list' => array(
-							'ikorera muri Afurika, uko ubwenegihugu bwayo bwaba bumeze kose;',
+							'ishobora gukomoka mu gihugu icyo ari cyo cyose no gukorera aho ari ho hose ku isi;',
+							'yageze ku buhanga buhanitse mu byo ikora kubera imyaka myinshi y\'umurava;',
 							'ihura n\'ubutumwa busa n\'ubudashoboka: imbogamizi nyinshi zatuma abandi benshi bakora nk\'ibyayo bareka cyangwa bakabicamo;',
 							'ikomeza gutanga serivisi nziza, kandi abo ikorera bakabyungukiramo.',
 						),
@@ -237,7 +239,7 @@ function ab_pages_copy() {
 					array(
 						'h' => '',
 						'p' => array(
-							'Abahiriwe is a gallery and documentation platform celebrating people whose work makes a meaningful difference in the lives of others across Africa.',
+							'Abahiriwe is a gallery and documentation platform celebrating people whose work makes a meaningful difference in the lives of others, anywhere in the world.',
 							'We publish evergreen stories about people, their work, achievements, challenges, initiatives and ideas. Our aim is not simply to tell readers that someone is a hero, but to show what they do, how they do it, what they overcome and what others can learn from their example.',
 							'These standards apply to every publication, whether written by our editorial team or submitted by a Contributor.',
 						),
@@ -362,7 +364,7 @@ function ab_pages_copy() {
 						'p'     => array( 'We identify heroes and the places where they serve accurately.' ),
 						'list'  => array(
 							'A hero\'s country of origin or nationality should be represented correctly.',
-							'Where someone serves in a different African country from their country of origin, both countries may be shown.',
+							'Where someone serves in a different country from their country of origin, both countries may be shown.',
 							'National flags must represent the relevant country accurately.',
 							'A flag may be omitted where the person has a legitimate privacy or safety concern.',
 						),
@@ -429,7 +431,7 @@ function ab_pages_copy() {
 					array(
 						'h' => '',
 						'p' => array(
-							'Abahiriwe ni urubuga rw\'amafoto n\'inyandiko ruha agaciro abantu bafite umurimo uhindura ubuzima bw\'abandi muri Afurika.',
+							'Abahiriwe ni urubuga rw\'amafoto n\'inyandiko ruha agaciro abantu bafite umurimo uhindura ubuzima bw\'abandi, aho ari ho hose ku isi.',
 							'Dutangaza inkuru zitazasaza ku bantu, umurimo wabo, ibyo bagezeho, imbogamizi bahura nazo, ibikorwa n\'ibitekerezo byabo. Intego yacu si ukubwira abasomyi gusa ko umuntu ari intwari, ahubwo ni ukwerekana icyo akora, uko abikora, ibyo atsinda n\'icyo abandi bamwigiraho.',
 							'Aya mahame akurikizwa kuri buri nyandiko, yaba yanditswe n\'ikipe yacu y\'ubwanditsi cyangwa yoherejwe n\'umwe mu batanga inkuru.',
 						),
@@ -554,7 +556,7 @@ function ab_pages_copy() {
 						'p'     => array( 'Tugaragaza neza intwari n\'aho zikorera.' ),
 						'list'  => array(
 							'Igihugu intwari ikomokamo cyangwa ubwenegihugu bwayo bigomba kugaragazwa neza.',
-							'Iyo umuntu akorera mu kindi gihugu cya Afurika kitari icyo akomokamo, ibihugu byombi bishobora kugaragazwa.',
+							'Iyo umuntu akorera mu kindi gihugu kitari icyo akomokamo, ibihugu byombi bishobora kugaragazwa.',
 							'Amabendera y\'ibihugu agomba kugaragaza neza igihugu kirebwa.',
 							'Ibendera rishobora gukurwamo iyo umuntu afite impamvu zifatika z\'ibanga cyangwa umutekano.',
 						),
@@ -735,7 +737,7 @@ function ab_pages_copy() {
 						'list' => array(
 							'Young people looking for role models and practical lessons.',
 							'Professionals in healthcare, education, sport, media, hospitality and business who want to serve better.',
-							'Families and communities sharing stories of people they are proud of, in Rwanda and across Africa.',
+							'Families and communities sharing stories of people they are proud of, in Rwanda and beyond.',
 						),
 					),
 					array(
@@ -780,7 +782,7 @@ function ab_pages_copy() {
 						'list' => array(
 							'Urubyiruko rushakisha ingero nziza n\'amasomo afatika.',
 							'Abakora mu buvuzi, uburezi, imikino, itangazamakuru, kwakira abantu n\'ubucuruzi bashaka gutanga serivisi nziza kurushaho.',
-							'Imiryango n\'abaturage basangiza inkuru z\'abantu babateye ishema, mu Rwanda no muri Afurika yose.',
+							'Imiryango n\'abaturage basangiza inkuru z\'abantu babateye ishema, mu Rwanda no hanze yarwo.',
 						),
 					),
 					array(
@@ -822,12 +824,12 @@ function ab_pages_copy() {
 			'en' => array(
 				'kicker'   => 'Take part',
 				'title'    => 'Abahiriwe Contributors',
-				'lead'     => 'You know a hero. Abahiriwe Contributors are readers who tell the stories of people who serve well around them, so the rest of Africa can learn from them.',
+				'lead'     => 'You know a hero. Abahiriwe Contributors are readers who tell the stories of people who serve well around them, so the rest of the world can learn from them.',
 				'sections' => array(
 					array(
 						'h'     => 'How it works',
 						'steps' => array(
-							'<strong>Find a hero.</strong> Someone based in Africa who keeps serving well when most people in the same role would give up.',
+							'<strong>Find a hero.</strong> Someone, anywhere in the world, who has mastered what they do and keeps serving well when most people in the same role would give up.',
 							'<strong>Ask their permission.</strong> The hero must agree to the story and the photos.',
 							'<strong>Tell the story.</strong> Use our <a href="{write}">story form</a>: four short steps, in English or Kinyarwanda, with at least one photo. A YouTube film link is welcome.',
 							'<strong>An editor checks it with you.</strong> We check the facts and may contact you or the hero before publishing.',
@@ -867,12 +869,12 @@ function ab_pages_copy() {
 			'rw' => array(
 				'kicker'   => 'Gira uruhare',
 				'title'    => 'Abatanga inkuru ba Abahiriwe',
-				'lead'     => 'Uzi intwari. Abatanga inkuru ba Abahiriwe ni abasomyi bavuga inkuru z\'abantu batanga serivisi nziza aho batuye, kugira ngo Afurika yose ibigireho.',
+				'lead'     => 'Uzi intwari. Abatanga inkuru ba Abahiriwe ni abasomyi bavuga inkuru z\'abantu batanga serivisi nziza aho batuye, kugira ngo isi yose ibigireho.',
 				'sections' => array(
 					array(
 						'h'     => 'Uko bikorwa',
 						'steps' => array(
-							'<strong>Shaka intwari.</strong> Umuntu ukorera muri Afurika ukomeza gutanga serivisi nziza aho abandi benshi bakora nk\'ibye bari kureka.',
+							'<strong>Shaka intwari.</strong> Umuntu, aho yaba ari hose ku isi, wageze ku buhanga buhanitse mu byo akora kandi ukomeza gutanga serivisi nziza aho abandi benshi bakora nk\'ibye bari kureka.',
 							'<strong>Saba uburenganzira.</strong> Intwari igomba kwemera inkuru n\'amafoto.',
 							'<strong>Vuga inkuru.</strong> Koresha <a href="{write}">ifishi y\'inkuru</a>: intambwe enye ngufi, mu Cyongereza cyangwa mu Kinyarwanda, n\'ifoto nibura imwe. Umurongo wa filime kuri YouTube urakirwa.',
 							'<strong>Umwanditsi ayigenzura nawe.</strong> Tugenzura ukuri, kandi dushobora kukuvugisha cyangwa kuvugisha intwari mbere yo gusohora.',
@@ -932,9 +934,9 @@ function ab_pages_copy() {
 		/* ---------------- Map ---------------- */
 		'map'                 => array(
 			'en' => array(
-				'kicker'   => 'Heroes across Africa',
+				'kicker'   => 'Heroes around the world',
 				'title'    => 'The Abahiriwe Map',
-				'lead'     => 'Every hero of service on the map of Africa. Each pin shows how many heroes we have told in that country. Click a country to meet them.',
+				'lead'     => 'Find our heroes of service by country. Each pin on the map of Africa shows how many heroes we have told in that country, and heroes from the rest of the world are in the list of countries. Click a country to meet them.',
 				'sections' => array(
 					array(
 						'h' => 'Town by town, next',
@@ -948,9 +950,9 @@ function ab_pages_copy() {
 				'cta'      => array( $cta_write_en, array( 'Explore the galleries', '{galleries}', 'line' ) ),
 			),
 			'rw' => array(
-				'kicker'   => 'Intwari muri Afurika',
+				'kicker'   => 'Intwari hirya no hino ku isi',
 				'title'    => 'Ikarita ya Abahiriwe',
-				'lead'     => 'Intwari za serivisi zose ku ikarita ya Afurika. Buri kimenyetso cyerekana umubare w\'intwari twanditse muri icyo gihugu. Kanda ku gihugu uzimenye.',
+				'lead'     => 'Shaka intwari za serivisi ukurikije igihugu. Buri kimenyetso ku ikarita ya Afurika cyerekana umubare w\'intwari twanditse muri icyo gihugu, naho intwari zo mu bindi bice by\'isi ziri ku rutonde rw\'ibihugu. Kanda ku gihugu uzimenye.',
 				'sections' => array(
 					array(
 						'h' => 'Umujyi ku wundi, vuba',
