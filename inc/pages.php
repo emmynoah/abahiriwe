@@ -936,7 +936,7 @@ function ab_pages_copy() {
 			'en' => array(
 				'kicker'   => 'Heroes around the world',
 				'title'    => 'The Abahiriwe Map',
-				'lead'     => 'Find our heroes of service by country. Each pin on the map of Africa shows how many heroes we have told in that country, and heroes from the rest of the world are in the list of countries. Click a country to meet them.',
+				'lead'     => 'Find our heroes of service by country. Each pin on the world map shows how many heroes we have told in that country. Click a country to meet them.',
 				'sections' => array(
 					array(
 						'h' => 'Town by town, next',
@@ -952,7 +952,7 @@ function ab_pages_copy() {
 			'rw' => array(
 				'kicker'   => 'Intwari hirya no hino ku isi',
 				'title'    => 'Ikarita ya Abahiriwe',
-				'lead'     => 'Shaka intwari za serivisi ukurikije igihugu. Buri kimenyetso ku ikarita ya Afurika cyerekana umubare w\'intwari twanditse muri icyo gihugu, naho intwari zo mu bindi bice by\'isi ziri ku rutonde rw\'ibihugu. Kanda ku gihugu uzimenye.',
+				'lead'     => 'Shaka intwari za serivisi ukurikije igihugu. Buri kimenyetso ku ikarita y\'isi cyerekana umubare w\'intwari twanditse muri icyo gihugu. Kanda ku gihugu uzimenye.',
 				'sections' => array(
 					array(
 						'h' => 'Umujyi ku wundi, vuba',
