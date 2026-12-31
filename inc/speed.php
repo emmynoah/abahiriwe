@@ -54,13 +54,18 @@ add_filter( 'emoji_svg_url', '__return_false' );
 /**
  * Page cache and the EN/RW switch. The language comes from ?lang= or the
  * ab_lang cookie, so a cached page must be stored once per language.
- * LiteSpeed (server cache and the LiteSpeed Cache plugin) reads this header.
+ * LiteSpeed (server cache and the LiteSpeed Cache plugin) reads the first header.
+ * Hostinger's CDN ignores cookies: it kept one copy per address and served English
+ * pages to Kinyarwanda readers and the reverse. "private" keeps page HTML out of the
+ * CDN; LiteSpeed still caches it (it follows X-LiteSpeed-Cache-Control), and images,
+ * styles and scripts stay on the CDN.
  */
 add_action(
 	'send_headers',
 	function () {
 		if ( ! headers_sent() ) {
 			header( 'X-LiteSpeed-Vary: cookie=ab_lang', false );
+			header( 'Cache-Control: private, no-cache' );
 		}
 	}
 );
