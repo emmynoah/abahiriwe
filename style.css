@@ -227,6 +227,8 @@ h1, h2, h3, h4 { font-family: var(--ab-head); line-height: 1.2; margin: 0 0 .5em
 .ab-explore__list a.is-on svg { color: var(--ab-cta); }
 .ab-explore__list a.is-on::before, .ab-explore__list a.is-on + a::before { display: none; }
 .ab-explore__list a:hover { background: rgba(255,255,255,.08); color: #FFFFFF; }
+/* Ten topics plus All stories: tighter on laptops so the last topic is not cut off. */
+@media (min-width: 1001px) and (max-width: 1540px) { .ab-explore__list a { min-width: 60px; padding: 10px 3px; font-size: 14px; } }
 
 @media (max-width: 1700px) {
 	.ab-featured__in { flex-direction: column; gap: 8px; padding-top: 22px; }
