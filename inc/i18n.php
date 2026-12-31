@@ -96,7 +96,7 @@ function ab_t( $key ) {
 			'know_text'        => array( 'Tell us about someone whose work is making a difference in their community. Help us bring their story to a wider audience.', 'Tubwire umuntu umurimo we uhindura ubuzima bw\'abo mu muryango we. Udufashe kugeza inkuru ye ku bantu benshi.' ),
 			'take_part'        => array( 'Take part', 'Gira uruhare' ),
 			'tell_their_story' => array( 'Tell us their story', 'Tubwire inkuru ye' ),
-			'creator_text_long' => array( 'Write, photograph or film the stories of people making a difference across Africa. Give their work the attention it deserves and be credited for your contribution.', 'Andika, fotora cyangwa ufate amashusho y\'inkuru z\'abantu bahindura ibintu muri Afurika. Ibikorwa byabo bihabwe agaciro bikwiye, nawe ushimirwe uruhare rwawe.' ),
+			'creator_text_long' => array( 'Write, photograph or film the stories of people making a difference anywhere in the world. Give their work the attention it deserves and be credited for your contribution.', 'Andika, fotora cyangwa ufate amashusho y\'inkuru z\'abantu bahindura ibintu aho ari ho hose ku isi. Ibikorwa byabo bihabwe agaciro bikwiye, nawe ushimirwe uruhare rwawe.' ),
 			'explore_programme' => array( 'Explore the contributor programme', 'Menya gahunda y\'Abatanga inkuru' ),
 			'write_story'      => array( 'Write a hero story', 'Andika inkuru y\'intwari' ),
 			'become_creator'   => array( 'Become an Abahiriwe Contributor', 'Tanga inkuru kuri Abahiriwe' ),

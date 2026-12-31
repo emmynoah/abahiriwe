@@ -16,8 +16,8 @@ function ab_welcome_copy( $lang ) {
 		'subject' => $rw ? 'Murakoze kwiyandikisha kuri Amakuru y\'Abahiriwe' : 'Thank you for subscribing to Higher Self Room',
 		'hello'   => $rw ? 'Muraho %s,' : 'Hi %s,',
 		'p1'      => $rw
-			? 'Murakoze kwinjira muri Abahiriwe no kwiyandikisha ku kinyamakuru cyacu, <strong>Amakuru y\'Abahiriwe</strong>. Kizabagezaho inkuru z\'Intwari mu Gutanga Serivisi muri Afurika, n\'amasomo y\'uko zikora akazi kazo neza.'
-			: 'Thank you for joining Abahiriwe and subscribing to our newsletter, <strong>Higher Self Room</strong>. It brings you the stories of Africa\'s Heroes of Service, and the lessons in how they serve so well.',
+			? 'Murakoze kwinjira muri Abahiriwe no kwiyandikisha ku kinyamakuru cyacu, <strong>Amakuru y\'Abahiriwe</strong>. Kizabagezaho inkuru z\'Intwari mu Gutanga Serivisi hirya no hino ku isi, n\'amasomo y\'uko zikora akazi kazo neza.'
+			: 'Thank you for joining Abahiriwe and subscribing to our newsletter, <strong>Higher Self Room</strong>. It brings you the stories of Heroes of Service from around the world, and the lessons in how they serve so well.',
 		'p2'      => $rw
 			? 'Ubu muri umunyamuryango w\'Umuryango w\'Abahiriwe. Nimuze mudusuhuze, mubaze ibibazo kandi musangize ibyo mwize mu kazi kanyu.'
 			: 'You are now a member of the Abahiriwe Community. Come and say hello, ask questions and share what works in your service.',

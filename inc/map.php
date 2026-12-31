@@ -132,7 +132,7 @@ function ab_render_map() {
 				</ul>
 			<?php endif; ?>
 			<?php if ( $away ) : ?>
-				<h3><?php echo esc_html( $rw ? 'Intwari zaturutse hanze ya Afurika' : 'Heroes from outside Africa' ); ?></h3>
+				<h3><?php echo esc_html( $rw ? 'Intwari zo mu bindi bice by\'isi' : 'Heroes in the rest of the world' ); ?></h3>
 				<ul>
 					<?php foreach ( $away as $code => $n ) : ?>
 						<li><a href="<?php echo esc_url( ab_country_url( $code ) ); ?>"><?php echo ab_flag( $code, 'ab-map__flag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( ab_country_name( $code ) ); ?></span><b><?php echo esc_html( ab_hero_count_label( $n['heroes'] ) ); ?></b></a></li>
